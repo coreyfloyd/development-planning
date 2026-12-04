@@ -4,14 +4,7 @@ import re
 
 import pytest
 
-from test_planning_skill_setup_refs import ROOT, setup_references
-
-
-def test_review_package_has_no_setup_references_including_assets():
-    offenders = []
-    for skill in ("visual-review", "spec-review"):
-        offenders.extend(setup_references(ROOT / 'skills' / skill))
-    assert not offenders, "\n".join(offenders)
+from test_planning_skill_setup_refs import ROOT
 
 
 class KitPage(HTMLParser):

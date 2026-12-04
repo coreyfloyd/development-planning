@@ -1,21 +1,15 @@
 """Exercise real package discovery and installation into isolated tool homes."""
-import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-SKILLS = {'dev-plan', 'strawman', 'grilling', 'grill-me', 'grill-with-docs',
-          'to-spec', 'spec-review', 'to-tickets', 'domain-modeling',
-          'visual-review', 'diagramming'}
+from test_planning_skill_setup_refs import ROOT, SKILLS
 
 
 def install(home, *args):
     return subprocess.run([sys.executable, str(ROOT / 'scripts/install-codex.py'),
                            '--codex-home', str(home), *args], capture_output=True, text=True)
-
-
 
 
 def test_installer_links_all_skills_and_reinstall_is_idempotent(tmp_path):
