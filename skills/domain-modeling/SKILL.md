@@ -51,7 +51,7 @@ When the user uses vague or overloaded terms, propose a precise canonical term. 
 
 ### Name related things so the relation shows
 
-Use consistent names for components (agents, skills, rubrics, config layers): related components share one convention (`gen-*` and `eval-*`, the same platform suffix across a layer); a pair is recognizable from the names alone (`gen-ios` and `eval-ios`); a platform-specific thing says so in its name; and a concept that cannot be told apart from an existing one is merged, not added. The whole set should stay small enough for the user to explain from memory.
+Use consistent names for components (agents, skills, rubrics, config layers): related components share one convention (`gen-*` and `eval-*`, the same platform suffix across a layer); a pair is recognizable from the names alone (`gen-ios` and `eval-ios`); a platform-specific thing says so in its name; and a concept that cannot be told apart from an existing one is merged, not added. A name says what the thing is or does, so the user can tell its meaning without reading the definition. Test each candidate by reading the name alone and saying what it is; if you need the definition to answer, rename it. Prefer a name built from an existing glossary term over a new word. The whole set should stay small enough for the user to explain from memory.
 
 ### Discuss concrete scenarios
 
