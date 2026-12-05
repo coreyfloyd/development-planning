@@ -82,11 +82,14 @@ version tag, excludes untracked files, writes the archive and checksum, and
 copies the public key and verifier. Rebuilding discards any old candidate
 signature, which cannot be assumed valid for rebuilt bytes.
 
-After this unsigned build, post the immutable candidate's repository, version,
-commit, archive and checksum digests, checksum selection, and exact upload list
-including the detached signature. Say **SIGN signs and publishes exactly this
-release.** The maintainer replies exactly **SIGN** in that request's approval
-thread; the signing operation reads that human reply within its deadline. An
+After this unsigned build, run the signing operation. Its first run posts the
+immutable candidate's repository, version, commit, archive and checksum
+digests, checksum selection, and exact upload list including the detached
+signature, ending **SIGN signs and publishes exactly this release.** Only the
+signing operation asks for SIGN: never write that summary or a SIGN request
+yourself, in any channel, because the operation reads SIGN only from its own
+thread. The maintainer replies exactly **SIGN** in that thread; the signing
+operation reads that human reply within its deadline. An
 agent then signs the approved checksum with the dedicated expiring signing-only
 subkey and publishes exactly the approved files plus signature. Any change to
 bytes, checksum selection or upload names needs a new summary and SIGN.
