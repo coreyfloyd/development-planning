@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Link the planning package's eleven skills into a Codex skills directory."""
+"""Link the planning package's skills into a Codex skills directory."""
 from __future__ import annotations
 
 import argparse
@@ -18,7 +18,7 @@ def install(home: Path) -> None:
     sources = ROOT / 'skills'
     found = {p.name for p in sources.iterdir()} if sources.is_dir() else set()
     if found != set(SKILLS) or any(not (sources / n / 'SKILL.md').is_file() for n in SKILLS):
-        raise ValueError('incomplete planning package: expected exactly eleven skills')
+        raise ValueError(f'incomplete planning package: expected exactly {len(SKILLS)} skills')
     destination = home / 'skills'
     for name in SKILLS:
         link = destination / name
@@ -36,7 +36,7 @@ def install(home: Path) -> None:
         for link in reversed(created):
             link.unlink()
         raise
-    print('Installed all 11 planning package skills in Codex: ' + str(destination))
+    print(f'Installed all {len(SKILLS)} planning package skills in Codex: {destination}')
 
 
 def main() -> int:

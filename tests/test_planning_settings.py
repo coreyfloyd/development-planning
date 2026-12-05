@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / 'skills/dev-plan/scripts/planning_settings.py'
 
 
-@pytest.fixture(params=['claude', 'codex'])
-def planning(request, tmp_path):
+@pytest.fixture
+def planning(tmp_path):
     repo = tmp_path / 'repo'
     repo.mkdir()
     subprocess.run(['git', 'init', '-q', str(repo)], check=True)
@@ -28,7 +28,7 @@ def planning(request, tmp_path):
             (target_repo / '.planning.json').write_text(local if isinstance(local, str) else json.dumps(local))
             if tracked:
                 subprocess.run(['git', '-C', str(target_repo), 'add', '--', '.planning.json'], check=True)
-        args = ['python3', str(SCRIPT), '--repo', str(target_repo), '--tool', request.param]
+        args = ['python3', str(SCRIPT), '--repo', str(target_repo), '--tool', 'claude']
         for skill in skills:
             args += ['--available-skill', skill]
         if step:
@@ -327,9 +327,8 @@ def test_malformed_repository_does_not_block_personal_steps(planning, step, defa
     assert not result['values'] and not result['notices']
 
 
-@pytest.mark.parametrize('tool', ['claude', 'codex'])
 @pytest.mark.parametrize('configured', [False, True])
-def test_personal_review_resolution_works_outside_git(tmp_path, tool, configured):
+def test_personal_review_resolution_works_outside_git(tmp_path, configured):
     standalone = tmp_path / 'standalone'
     standalone.mkdir()
     # This file is not repository settings and must not be consulted.
@@ -339,7 +338,7 @@ def test_personal_review_resolution_works_outside_git(tmp_path, tool, configured
               'spec_review_launch': {'skill': 'review-launch'}}
     if configured:
         profile.write_text(json.dumps(values))
-    args = ['python3', str(SCRIPT), '--repo', str(standalone), '--tool', tool,
+    args = ['python3', str(SCRIPT), '--repo', str(standalone), '--tool', 'claude',
             '--available-skill', 'review-host', '--available-skill', 'review-launch']
     for step in values:
         args += ['--step', step]

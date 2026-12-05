@@ -1,6 +1,6 @@
 # Planning package development
 
-All eleven skills are shared by Claude Code and Codex. Keep their behavior equal.
+All skills are shared by Claude Code and Codex. Keep their behavior equal.
 Keep the review page kit offline and retain upstream provenance and MIT notices.
 Run the complete suite before committing:
 

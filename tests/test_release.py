@@ -19,8 +19,6 @@ BUILD = os.path.join(ROOT, "scripts", "build-release.sh")
 VERIFY = os.path.join(ROOT, "scripts", "verify-release.sh")
 PUBLISHED_KEY = os.path.join(ROOT, "keys", "development-planning-release.asc")
 FINGERPRINT_FILE = os.path.join(ROOT, "RELEASE_SIGNING_FINGERPRINT")
-# The fingerprint Hippocampus releases are signed with. Continuity releases use the same key.
-HIPPOCAMPUS_RELEASE_FINGERPRINT = "09674AFF392661238F4ACBD9F32B3A412CD5EFC5"
 SNAPSHOT_IGNORE = shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache", ".DS_Store", "dist", ".worktrees")
 
 @pytest.fixture(autouse=True)

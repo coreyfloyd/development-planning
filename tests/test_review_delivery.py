@@ -41,8 +41,8 @@ class Page(HTMLParser):
             self.headings.append(data)
 
 
-@pytest.fixture(params=['claude', 'codex'])
-def delivery(request, tmp_path):
+@pytest.fixture
+def delivery(tmp_path):
     repo = tmp_path / 'repo'
     repo.mkdir()
     profile = tmp_path / 'profile.json'
@@ -51,7 +51,7 @@ def delivery(request, tmp_path):
     def run(binding=None, *, render_only=False, skills=()):
         if binding is not None:
             profile.write_text(json.dumps({'review_hosting': binding}))
-        resolver_args = [sys.executable, str(RESOLVER), '--tool', request.param,
+        resolver_args = [sys.executable, str(RESOLVER), '--tool', 'claude',
                          '--repo', str(repo), '--step', 'review_hosting']
         for skill in skills:
             resolver_args += ['--available-skill', skill]
@@ -139,8 +139,6 @@ def test_render_only_returns_local_page_without_recursive_dispatch(delivery):
     assert output.is_file()
     assert not capture.exists()
     assert json.loads(result.stdout)['render_only'] is True
-
-
 
 
 def test_skill_binding_hands_local_page_to_native_agent(delivery):

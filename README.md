@@ -18,7 +18,7 @@ git clone https://github.com/coreyfloyd/development-planning.git
 claude --plugin-dir ./development-planning
 ```
 
-The plugin uses Claude Code's standard `skills/` discovery. All eleven skills
+The plugin uses Claude Code's standard `skills/` discovery. All skills
 are available under the `development-planning` namespace; start with
 `/development-planning:dev-plan`. Keep the plugin directory for future sessions
 and pass `--plugin-dir` each time you launch Claude Code with it.
@@ -31,7 +31,7 @@ From the same clone:
 python3 development-planning/scripts/install-codex.py
 ```
 
-This links all eleven skills into `${CODEX_HOME:-~/.codex}/skills`. Restart the
+This links all skills into `${CODEX_HOME:-~/.codex}/skills`. Restart the
 Codex session to refresh discovery, then invoke `$dev-plan`. An alternate home
 can be selected with `--codex-home <directory>`. Keep the clone in place: links
 point to its skill directories. Reinstalling from the same clone is idempotent.

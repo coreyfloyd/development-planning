@@ -1,14 +1,21 @@
 """Scan portable skill assets and the complete shipped package."""
+import importlib.util
 from pathlib import Path
 import re
 import subprocess
 import pytest
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = (
-    'dev-plan', 'strawman', 'grilling', 'grill-me', 'grill-with-docs',
-    'to-spec', 'spec-review', 'to-tickets', 'domain-modeling',
-    'visual-review', 'diagramming',
-)
+
+
+def load_script(name):
+    # The script filenames have hyphens, so they cannot be imported by name.
+    spec = importlib.util.spec_from_file_location(name.replace('-', '_'), ROOT / 'scripts' / f'{name}.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+SKILLS = load_script('install-codex').SKILLS
 
 
 def private_label_pattern():
@@ -105,8 +112,6 @@ def test_skill_entrypoints_and_relative_links_resolve():
         assert (ROOT / 'skills' / target / 'SKILL.md').is_file()
 
 
-
-
 @pytest.mark.parametrize('extension', ['md', 'css', 'html', 'svg', 'py', 'json'])
 @pytest.mark.parametrize('mechanism', [
     'Corey', '\x6dini1', '\x61dmin-panel', 'issue-workflow', 'spec/*',
@@ -149,16 +154,6 @@ def test_counter_does_not_mistake_generic_spec_design_for_a_label(tmp_path):
     assert not setup_references(tmp_path)
 
 
-
-
-
-
-
-
-
-
-
-
 def test_channel_example_exempts_only_the_public_product_name(tmp_path):
     directory = tmp_path / 'visual-review'
     (directory / 'examples').mkdir(parents=True)
@@ -172,11 +167,8 @@ def test_channel_example_exempts_only_the_public_product_name(tmp_path):
     (directory / 'asset.html').write_text('Slack')
     assert len(setup_references(directory)) == 6
 
-# Test fixtures spell restricted identifiers with escapes so the entire public
-# history, including its negative tests, remains clean under a literal range scan.
-PUBLIC_PRIVATE = re.compile(
-    r'admin' + r'-panel|claude' + r'-dotfiles|obsi' + r'dian|/Use' + r'rs/|'
-    r'mini' + r'1|mini' + r'2|tail' + r'scale|100\.[0-9]+\.', re.I)
+# The publish gate's own pattern, so the tree scan and the range scan agree.
+PUBLIC_PRIVATE = load_script('check-public-range').PRIVATE
 
 
 def test_every_shipped_file_has_zero_private_references():
