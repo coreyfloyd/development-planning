@@ -74,6 +74,14 @@ attached check method from the spec; add no new constraints or mandatory costly
 checks. For conversation-only input, use `to-spec`'s Guardrails/check-method guidance
 and return missing material decisions to `grilling`.
 
+Carry the approved `## Checks` section into the ticket bodies, with both
+`### Checked at delivery` and `### Measured later`. Assign each later item to
+exactly one closing ticket; other slices and the epic reference that owner rather
+than copying the item for filing again. Preserve what, how and the first-measurable
+`YYYY-MM-DD` date; use "None" where no later item belongs. The owning ticket's
+closing workflow files one linked measurement follow-up per item before close.
+Do not turn elapsed-time measurements into delivery blockers or invent dates.
+
 **Acceptance criteria describe the deliverable, never a review step.** Do not write "the user reviews X before merge" or any "operator approves the diff" line as a criterion: the evaluator validates the output against the criteria, and decisions the user made during the spec are already settled. If a slice needs a decision only the user can make (a design choice the spec left open), write it as an open question under the ticket's `## Open questions`, one checkbox each: `- [ ]` is open, and `- [x]` is answered, with the answer written on the same line. Follow the resolved tracker's readiness and approval policy; do not treat an unresolved design question as authorization to implement.
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change — rename a column, retype a shared symbol — whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket — green is promised only there.
@@ -168,6 +176,18 @@ Do NOT close or modify any parent issue.
 - [ ] Acceptance criterion 2
   - Check: [Concrete method and expected pass/fail evidence]
 
+## Checks
+
+### Checked at delivery
+
+- [Applicable runnable check, criterion reference, method and pass/fail evidence]
+
+### Measured later
+
+- What: [One measurement owned by this ticket; write "None" instead when empty]
+  - How: [Approved method and expected evidence]
+  - First measurable: [YYYY-MM-DD from the approved spec]
+
 ## Migration strategy and cutover criteria
 
 [Relevant settled decisions from the approved spec, or explicit not applicable;
@@ -202,6 +222,18 @@ Evaluation seam: the seam name and its seam-mates, or `self`.
   - Check: [Concrete method and expected pass/fail evidence]
 - [ ] Criterion 2
   - Check: [Concrete method and expected pass/fail evidence]
+
+## Checks
+
+### Checked at delivery
+
+- [Applicable runnable check, criterion reference, method and pass/fail evidence]
+
+### Measured later
+
+- What: [One measurement owned by this ticket; write "None" instead when empty]
+  - How: [Approved method and expected evidence]
+  - First measurable: [YYYY-MM-DD from the approved spec]
 
 ## Migration strategy and cutover criteria
 
