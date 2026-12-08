@@ -58,7 +58,7 @@ For a ticket-body spec, use a session scratch draft for publishing and optional 
 2. **Read the repo for vocabulary.** Read the repo's `CONTEXT.md` when present; otherwise use the repository’s documented terms. Use those terms, never a word on an `_Avoid_` list, and for a missing term, load `domain-modeling` and propose names that pass its naming test, then raise them with the user — specs are where names enter tickets and code. Respect ADRs in the area (see `grill-with-docs` output if it ran). Do not explore for architecture; the decisions are already made.
 3. **Sketch the test architecture seams** (inherited from mattpocock's to-spec; see `codebase-design` for the definition of an architecture seam): prefer existing architecture seams, at the highest level that exercises the feature; propose new ones only where none exist. Confirm with the user in one message. These become Testing Decisions.
 4. **Write the spec** with the template below. Include the required `## Simplest design` section: the smallest design that meets the acceptance criteria, every part, state, setting and option traced to a requirement, and at least one simpler alternative with the requirement it cannot meet. Use settled decisions; missing material choices return to `grilling`. Include `## Documentation consulted` in every spec: read version-matched documentation for each external or third-party API, library, platform or technique the design relies on; record its link, version or date, and what design decision it grounds. State "None" explicitly when there are no such dependencies. Describe each user story under `## User Stories`, then put its supplied criteria under exactly one canonical `## Acceptance criteria` section. Give each story an ID anchor and make its canonical group heading link back to that story. Keep story groups in source order; preserve each story ID and description. Never duplicate, omit, or invent criteria or scope. Keep criterion text unchanged and attach its check method as subordinate `Check:` text (§Guardrails and check methods). If the supplied spec already has the canonical section, preserve it once rather than creating another. When the spec adds a module, service, controller, store, or process, include `## Existing systems` using the settled planning audit; its names, file evidence, reuse choice, and non-reuse reasons belong only there. Carry the settled migration/cutover decisions from `grilling` into the dedicated template section, including explicit not-applicable decisions and the distinction between before-cutover conditions and after-deploy checks. Do not invent thresholds, observation windows, infrastructure or rollout prerequisites; missing material choices return to `grilling`. Fill Architecture Decisions only if grilling settled architecture; otherwise omit the section entirely.
-5. **Self-check** (from brainstorming): confirm `## Simplest design` justifies every part and explains why the simpler alternative falls short; placeholders or TBDs; sections that contradict each other; scope fits one feature that `to-tickets` can slice; derive the ticket count from the completed acceptance criteria (§Ticket count); any requirement readable two ways; any configuration-owned value written as fixed behavior instead of the setting it follows, or lacking its non-default-setting criterion (§Rules, Configuration stays configuration). For an infrastructure addition, confirm the conditional `## Existing systems` section names every system considered and its file, records reuse, and gives a specific supported reason for every non-reuse. A missing planning decision returns to `grilling`, not a new drafting interview. Fix inline, once.
+5. **Self-check** (from brainstorming): confirm the required `## Checks` section has both `### Checked at delivery` and `### Measured later`, every delivery check is runnable at close, and each later item states what, how and a valid first-measurable calendar date (§Delivery and later checks); confirm `## Simplest design` justifies every part and explains why the simpler alternative falls short; placeholders or TBDs; sections that contradict each other; scope fits one feature that `to-tickets` can slice; derive the ticket count from the completed acceptance criteria (§Ticket count); any requirement readable two ways; any configuration-owned value written as fixed behavior instead of the setting it follows, or lacking its non-default-setting criterion (§Rules, Configuration stays configuration). For an infrastructure addition, confirm the conditional `## Existing systems` section names every system considered and its file, records reuse, and gives a specific supported reason for every non-reuse. A missing planning decision returns to `grilling`, not a new drafting interview. Fix inline, once.
 6. **Save.** Follow the resolved spec location: `issues` keeps the spec in the issue body for either ticket count; a directory receives a dated feature Markdown file. Keep a scratch draft for publication and optional review.
 7. **Publish to the tracker.** Follow the resolved tracker binding and label vocabulary in the shared contract. The generic default creates or updates the target repo's GitHub issue using a body file and explicit `--repo`, after satisfying the target repo’s required label/workflow policy. A default vocabulary adds no restrictions; it does not waive repository requirements. No private labels or board attachment are imposed on other repos. Follow the shared contract’s preflight before creating an issue, and stop on an incompatible explicit vocabulary. Several tickets use an epic body containing the full spec; one ticket uses its own body. Read the published body back. Link a repository spec file when the configured destination produces one.
 8. **Ask the user whether to run `spec-review`.** Ask once with recommendation and cost: "Run one independent spec review on this spec (~N minutes), or go straight to approval?" Never dispatch by default or on a revision without asking again. On yes, use the resolved `spec_review_launch` binding, with `spec_path` and `grilling_decisions_summary`: settled direction and approved decisions, one line each. Read a mapped skill's instructions or invoke the command with that request as JSON on stdin. Follow `spec-review`'s launch/context separation: the default is a fresh subagent of the running tool with a clean brief and the spec-review checklist, never the author's context. The reviewer executes the checklist without resolving or dispatching again. If no fresh-context capability exists, report the blocker. Wait for its full verdict before changing the candidate. Apply Fatal and Significant findings, log Minor findings, re-save and update the issue. On no, record `spec review: not run (the user, YYYY-MM-DD)` and continue.
@@ -95,6 +95,22 @@ attached to that criterion without changing its approved text, story association
 or canonical location. Reuse existing checks when suitable. Do not introduce
 mandatory costly checks or infrastructure; missing material verification choices
 return to `grilling`. Check methods describe verification, not a new approval gate.
+
+## Delivery and later checks
+
+Every spec includes `## Checks` with both parts below, even when no later
+measurement is needed (write "None" in that part). `Checked at delivery` lists
+checks runnable when the ticket closes, with concrete pass/fail evidence; refer
+to the canonical criteria rather than duplicating or changing them. `Measured
+later` records each check that needs elapsed time: what to measure, how to
+measure it and the first calendar date it can be measured (`YYYY-MM-DD`). A
+relative delay alone is insufficient. Use settled dates and observation windows;
+missing material choices return to `grilling`, never an invented date.
+
+Delivery checks determine whether the work can close. At close, file one linked
+measurement follow-up per later item through the tracker's closing workflow,
+carrying its what, how and date; confirm those follow-ups exist before closing.
+Do not hold delivery open until the later date or silently drop later checks.
 
 ## Spec Template
 
@@ -160,6 +176,15 @@ prose (a state machine, a type shape) may be inlined and labeled as such.]
 [The architecture seams from step 3; what makes a good test here (external behavior only);
 prior art for similar tests in the codebase.]
 
+## Checks
+### Checked at delivery
+- [Check runnable at close, criterion reference, method and pass/fail evidence]
+
+### Measured later
+- What: [One measurement that needs time, or write "None" instead of an item]
+  - How: [Method and evidence, including the settled observation window]
+  - First measurable: [YYYY-MM-DD, the first date this measurement can be made]
+
 ## Migration strategy and cutover criteria
 [Carry the settled grilling decisions: applicable backups/recovery, measurements/
 baselines, verification, parallel/shadow testing, rollout sequence, and cutover/
@@ -208,6 +233,7 @@ source omits it, name any restrictions the approved spec states; only say
 | Documentation consulted | "Documentation consulted": documentation links, versions or dates, and the design decisions they ground; or explicit "None" |
 | Existing systems (when present) | "Existing systems": the addition, considered systems and files, reuse decisions, and supported non-reuse reasons |
 | Testing Decisions | "Testing Decisions" section |
+| Checks | "Checks": both "Checked at delivery" and "Measured later", preserving each method, evidence and first-measurable date; or explicit "None" for later measurements |
 | Migration strategy and cutover criteria | Dedicated section preserving settled choices, explicit not-applicable decisions, before-cutover blockers and after-deploy checks |
 | Out of Scope | "Out of Scope" section |
 | Evaluator Rubric | "Evaluator Rubric" section |
