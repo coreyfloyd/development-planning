@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `to-tickets`: every ticket changes exactly one repository. A slice that would
+  change two is split per repository, and a paired change gets its own ticket
+  blocked by the change it depends on.
+
 ## 0.1.10 — 2026-11-24
 
 - `to-tickets` checks the breakdown against the spec before showing it: every
