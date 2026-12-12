@@ -22,6 +22,8 @@ Present two or three directions, each in at most six lines:
 - The key choice that sets it apart.
 - Two or three benefits and costs in total, with both sides represented.
 
+Label each direction by origin: requester (from what the user said), status quo (how it works today), or new. At least one direction is new: a reframe of the problem, not a recombination of what the user said or the status quo.
+
 Follow with a recommendation of at most three lines explaining why it wins. The entire output, including the choice prompt, is at most 25 lines. Stay at the level of shape and user-visible behavior; omit internal mechanics.
 
 The user can pick one, merge several, or supply his own. Wait for that decision, then pass the settled direction and directions not taken into grilling's first round. `to-spec` records them in one line of Solution.
