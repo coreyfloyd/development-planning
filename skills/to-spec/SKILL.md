@@ -80,7 +80,7 @@ approval labels follow the resolved tracker's protocol, never a built-in vocabul
 3. The behavior change, before → after.
 4. The acceptance criteria, verbatim.
 5. Anything that stops working today: each case the spec refuses, removes, or restricts, in plain terms; a summary of the new rule is not enough. When nothing stops working, say so.
-6. Each open question as a self-contained decision ask: context, options with tradeoffs, recommendation.
+6. Each open question as a self-contained decision ask: context, options with tradeoffs, recommendation. Label each option by origin: requester (from what the user said), status quo (how it works today), or new. At least one option is new: a reframe of the problem, not a recombination of what the user said or the status quo.
 7. Your recommendation, and what "approve" does: their answers and approval are recorded through the resolved tracker (step 10).
 
 ## Guardrails and check methods
