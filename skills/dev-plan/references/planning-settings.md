@@ -142,11 +142,11 @@ is not a policy-discovery mechanism.
 `spec_location` may also be an object with exactly `one_ticket` and
 `several_tickets`, each holding `"issues"` or a repo-relative directory. After the
 ticket-count call, select that destination. This preserves an existing policy
-where a single ticket lives only in its issue and an epic also has a repo file.
+where a feature with one implementation child keeps its spec only in the parent epic issue and a feature with several children also has a repo file. These setting keys count implementation children; both feature shapes retain a parent epic.
 Both destinations must be valid before the publication step proceeds.
 
 With `spec_location: "issues"`, the full spec lives in the issue body regardless
-of ticket count; for several tickets that issue is the epic. With a directory,
+of implementation child count; for feature work that issue is the parent epic in both cases. With a directory,
 write `YYYY-MM-DD-<feature>.md` there and publish the same spec text to the issue,
 linking the file. Do not let ticket count override a configured spec destination.
 Use a scratch draft for publication/review until a durable destination exists.
