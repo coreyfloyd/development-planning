@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.1.11 — 2026-12-17
+
+- Agent-launched planning relays user decisions through the launching repository
+  agent, retaining delivered questions, user answers and final confirmation.
+- Grilling must settle before spec drafting; an investigation or direction pick
+  cannot replace the interview. Missing delivery or answers keep planning waiting.
+- All planning decision checkpoints share the same service-independent interaction
+  contract in Claude Code and Codex.
 
 - `to-tickets`: every ticket changes exactly one repository. A slice that would
   change two is split per repository, and a paired change gets its own ticket

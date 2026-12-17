@@ -3,9 +3,13 @@ name: grilling
 description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
 ---
 
+Read [the shared user interaction contract](../dev-plan/references/user-interaction.md) before asking for decisions
+or continuing from another agent’s planning handoff. It applies in Claude Code
+and Codex, including when the user is away from the terminal.
+
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Deliver the round through the interaction contract’s route, retain its delivery and answer evidence, then wait for the user's answers before the next round.
 
 Ask the user about user-visible outcomes, authority, and failure behavior. Resolve internal mechanics from those decisions. Before asking a question, test whether an implementation agent could choose the answer from approved acceptance criteria; if so, do not ask it. Summarize proposed mechanics by identifying existing coverage, genuinely new behavior, and stall risk. Batched questions must cover independent decisions rather than facets of one mechanism.
 

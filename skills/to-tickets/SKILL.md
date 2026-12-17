@@ -3,6 +3,10 @@ name: to-tickets
 description: Break a plan, spec, or the current conversation into the ticket breakdown, a set of tracer-bullet tickets each declaring its blocking edges, published to the configured tracker — edges as text in one file per ticket locally, or native blocking links on a real tracker.
 ---
 
+Read [the shared user interaction contract](../dev-plan/references/user-interaction.md) before asking for decisions
+or continuing from another agent’s planning handoff. It applies in Claude Code
+and Codex, including when the user is away from the terminal.
+
 # To Tickets
 
 Break a plan, spec, or conversation into the **ticket breakdown**: a set of tracer-bullet vertical slices, each declaring the tickets that **block** it. Approval of the ticket breakdown authorizes publication; it does not launch implementation.
