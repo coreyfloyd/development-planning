@@ -112,6 +112,13 @@ measurement follow-up per later item through the tracker's closing workflow,
 carrying its what, how and date; confirm those follow-ups exist before closing.
 Do not hold delivery open until the later date or silently drop later checks.
 
+Every spec also includes `## Live check`: write `None` when the change adds no
+setting or scheduled job; otherwise include one row per addition with the fields
+in the template. For a scheduled job, `Read` shows that its schedule exists on
+the node and `Measure` shows a completed run after the deploy. If the owner
+decides to leave a row off, `On when` reads `stays off`, followed by a link to
+that decision; the row is recorded as off by decision and not measured.
+
 ## Spec Template
 
 ```markdown
@@ -185,6 +192,18 @@ prior art for similar tests in the codebase.]
   - How: [Method and evidence, including the settled observation window]
   - First measurable: [YYYY-MM-DD, the first date this measurement can be made]
 
+## Live check
+[Write "None" when no setting or scheduled job is added; otherwise one row per
+addition, using this format.]
+
+- Adds: [Setting or scheduled job name]
+  Nodes: [Nodes where it must be on]
+  Set in: [owner/repo:path/to/config contains the persistent configuration text]
+  Read: [Command that prints the value the program will use; for a scheduled job,
+    shows that its schedule exists on the node]
+  On when: [Expected value, or stays off followed by a link to the owner's decision]
+  Measure: [Command that shows it working; for a scheduled job, shows a completed run after the deploy]
+
 ## Migration strategy and cutover criteria
 [Carry the settled grilling decisions: applicable backups/recovery, measurements/
 baselines, verification, parallel/shadow testing, rollout sequence, and cutover/
@@ -237,6 +256,7 @@ source omits it, name any restrictions the approved spec states; only say
 | Migration strategy and cutover criteria | Dedicated section preserving settled choices, explicit not-applicable decisions, before-cutover blockers and after-deploy checks |
 | Out of Scope | "Out of Scope" section |
 | Evaluator Rubric | "Evaluator Rubric" section |
+| Live check | "Live check": None or every setting/job row, including its decision link when it stays off |
 | Ticket breakdown (to-tickets output, after approval) | Slice dependency graph |
 | Open questions (unchecked checkboxes) | Decision cards, at most five |
 | Further Notes | Footer |
@@ -244,7 +264,7 @@ source omits it, name any restrictions the approved spec states; only say
 ## Rules
 
 - **No second interview.** Synthesize; do not ask. Missing decisions go back to `grilling`.
-- **NO file paths, NO code structure, NO implementation instructions.** The generator decides. The conditional `Existing systems` section is the sole exception for file evidence.
+- **NO file paths, NO code structure, NO implementation instructions.** The generator decides. The conditional `Existing systems` section permits file evidence; `Live check` permits the configuration paths and commands needed to verify each row.
 - **Acceptance criteria are user-verifiable.** "User sees subscriptions sorted by recent activity", not "repository returns rows ordered by updated_at".
 - **A stated existing contract is traced, not skimmed.** Before the spec asserts what current code accepts or returns, follow every validator and helper the entry point calls; the lines around it are not the contract (2026-10-24, session ade7529e: a verdict format stated from the code beside `spec_report` missed `_validate_content`, which requires numeric scores; spec review flagged it Fatal). The same applies to an external tool's loading behavior: when a spec states which file a tool reads or where it stops reading, cite that tool's validated docs or source, never another tool's behavior (2026-10-25: a spec revision claimed Codex reads a directory-level instruction file above the repository by discovery; Codex stops at the repository root, and the independent review missed it).
 - **Configuration stays configuration.** When configuration owns a value (an existing setting, or one the user said should be configurable): which node runs a service, a node's working hours, counts and limits, schedules, destinations, hosts, provider or model, write the behavior as following the named setting ("the node the deployment setting names", not "node-a"). Current values, and a new setting's default, go only in Further Notes. Add a user-verifiable criterion: with the setting changed to a non-default value, the behavior follows it; its check may reuse an existing test or fixture with the setting overridden. Whether code holds the value as a literal is the evaluator's check, not criterion text. Add a new setting only when an approved requirement needs the value to vary, and trace it in Simplest design; otherwise the value is fixed behavior.
