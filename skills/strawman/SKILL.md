@@ -3,6 +3,10 @@ name: strawman
 description: Offer rough design directions and a recommendation before grilling in dev-plan. Use to settle the overall product shape from existing context, before detailed decisions.
 ---
 
+Read [the shared user interaction contract](../dev-plan/references/user-interaction.md) before asking for decisions
+or continuing from another agent’s planning handoff. It applies in Claude Code
+and Codex, including when the user is away from the terminal.
+
 # Strawman
 
 A strawman is the step before grilling that offers two or three rough design directions and a recommendation, drawn from existing context without new research. A direction is one rough design shape with its key choice and tradeoffs.
