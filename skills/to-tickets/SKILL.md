@@ -65,7 +65,7 @@ Give each ticket its **blocking edges** — the other tickets that must complete
 
 **Place every ticket under the resolved tracker's policy.** Before drafting, read the target repo's applicable agent/contribution instructions and issue policy, and inspect existing issues, labels, milestones, and epics. Respect required labels and approval transitions. Use the resolved `label_vocabulary` under the contract's validation rules; an explicit vocabulary that cannot satisfy repo policy blocks publication, naming its source file and entry. With the default empty vocabulary and no repo label requirements, publish without labels.
 
-- Propose milestone and epic membership only when that milestone or epic needs the ticket to ship; related work stays out. Never create a milestone without approval.
+- First complete the [outcome-based milestone placement](../dev-plan/references/outcome-placement.md) record: state what the user can do when the epic ships, compare open milestones in every target repository, and justify existing fit, a distinct new outcome or reasoned none. Keep epic membership based on work required to ship; related work stays out.
 - A breakdown of two or more tickets has a parent epic with native sub-issues where supported. Reuse an appropriate existing epic or include a new epic in the approved breakdown. Do not close or rescope an existing parent.
 - GitHub does not inherit milestones. Carry the approved epic milestone to same-repository children. Ask which target-repo milestone applies for a cross-repository child; never guess from its title.
 - Every ticket changes exactly one repository. Split a slice that would change two into one ticket per repository, and give a paired change (for example, raising a pinned version after the change it pins) its own ticket blocked by the change it depends on. An epic may span repositories; a ticket may not, because a pipeline run works in one repository and native blocking links order work across repositories.
@@ -102,6 +102,7 @@ Fix each gap in the draft, or show it to the user as an open item:
 - **Spec seams map to evaluation seams.** Each seam the spec names (its demoable
   boundaries and test architecture seams) maps to one or more evaluation seams, and
   each evaluation seam names its seam-mates. List any spec seam with no evaluation seam.
+- **Outcome placement.** Check the [shared placement record](../dev-plan/references/outcome-placement.md) for every target repository: outcome, open milestone comparison, required contribution, approved existing identity or new outcome and exit criterion, or reasoned none. Missing parent fields are never a reason. Treat missing evidence as a gap.
 - **Coverage.** Every user story and every acceptance criterion in the spec appears in
   at least one ticket. List each one that is uncovered, word for word.
 - **Connections.** The blocking edges and the contracts tickets share (one ticket
@@ -114,7 +115,7 @@ or the list of gaps, each naming its ticket, story, criterion or seam.
 
 ### 4. Quiz the user
 
-Present the proposed breakdown as a numbered list. For each ticket, show:
+First show the outcome and per-repository milestone comparison and disposition from the shared placement record. Present the proposed breakdown as a numbered list. For each ticket, show:
 
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
@@ -150,7 +151,7 @@ When an existing ticket covers a slice, rescope it instead of creating a duplica
 1. Create blockers before their dependents. Capture each created issue's repository, number, and URL from the create response and map the draft slice to that returned identity. For reused issues, read their actual identities from the tracker first. Never predict the next issue number: concurrent filing can assign it to unrelated work. If a required identity is unavailable or creation fails, stop publishing affected dependents rather than guessing.
 2. Before creating or rescoping a dependent, replace its draft dependency references with the captured blocker identities. Every prose GitHub dependency declaration must be a plain line in the dependent's body in the exact form `Blocked by: owner/repo#N`, one blocker per line, with the real owner, repository, and positive issue number substituted. Do not publish draft list positions, bare `#N`, local filenames, literal `[ref]`, or other unresolved placeholders as dependency declarations. If using native links alone, omit the prose dependency section rather than publishing a temporary declaration. For no blockers, omit it or write "None — can start immediately".
 3. Publish the body, then use the captured identities for native parent and blocking links through the mapped handler's native relationship commands, or directly through GitHub's issue dependency and sub-issue APIs for the builtin. Native blocking links are required on GitHub even when the body declares them. Read back the published body and the native blocking and parent relationships; compare the actual endpoints to the captured identities and approved edges. A successful write response alone is not verification. Report any mismatch or failed readback as incomplete and stop publishing affected dependents.
-4. Set each ticket's milestone as the approved breakdown names it, including the epic's milestone on every sub-issue in the same repository. Read back the milestone, all required labels, and any handler-required project-board membership, and compare them to the approved breakdown. Missing required placement is an incomplete publication.
+4. Recheck the [outcome-based placement record](../dev-plan/references/outcome-placement.md), including approval before any new milestone creation. Refuse unsupported placement or unexplained none; read back any created milestone's actual repository-local identity. Set each ticket's milestone as the approved breakdown names it, including the epic's milestone on every sub-issue in the same repository. Read back the milestone, all required labels, and any handler-required project-board membership, and compare them to the approved breakdown. Missing required placement is an incomplete publication.
 
 The same checks apply to new and reused tickets in both tools. Local-file tracker numbering stays local; moving those tickets to GitHub requires this identity mapping and publication sequence.
 
