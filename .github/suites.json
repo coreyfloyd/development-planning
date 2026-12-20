@@ -1,0 +1,26 @@
+{
+  "repository": "coreyfloyd/development-planning",
+  "suites": [
+    {
+      "name": "package",
+      "tests": ["tests/**"],
+      "paths": ["**"],
+      "command": "uv run --with pytest python -m pytest -q -s tests",
+      "runner": "ubuntu-latest",
+      "parallel": false,
+      "failure_format": "pytest",
+      "timeout_minutes": 20
+    }
+  ],
+  "change_classes": [
+    {
+      "name": "package",
+      "rank": 0,
+      "paths": ["**"],
+      "verification": ["full"],
+      "direct_edit": false,
+      "fallback": true
+    }
+  ],
+  "class_checks": {}
+}
