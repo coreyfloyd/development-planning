@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.12 — 2026-12-23
+
+- Every acceptance criterion names its source: the user, with the date and their
+  words, or `planner`. `grilling` marks each settled decision, `to-spec` writes
+  one `Source:` line per criterion, and `spec-review` checks that quoted words
+  support the criterion and that planner criteria never widen the user's scope.
+- Approval messages and review pages show the user's criteria in full and fold
+  planner criteria under a count that opens on request.
+- `to-spec` and `to-tickets` choose milestones by the outcome users gain. They
+  compare the open milestones in each target repository, use one that needs the
+  work, propose a new one with a checkable exit criterion, or record why none
+  fits. A missing parent milestone no longer justifies none.
+- The repository declares its test suite for change classification.
+- Shared instructions for Claude Code and Codex.
+
 ## 0.1.11 — 2026-12-17
 
 - Agent-launched planning relays user decisions through the launching repository
