@@ -54,6 +54,8 @@ For each item, quote evidence from the spec and give either a finding or "clear,
 
 - **Acceptance-criteria testability:** every criterion has an observable pass/fail from the user's perspective, including negative and empty cases, with an attached concrete check method and expected evidence. Do not impose new costly verification requirements.
 - **Delivery and later checks:** every spec has `## Checks` with both `### Checked at delivery` and `### Measured later`. Delivery checks must be runnable at close with pass/fail evidence. Each later item states what, how and a valid first-measurable calendar date (`YYYY-MM-DD`), consistent with any settled observation window; a relative delay or placeholder is not a date. Explicit "None" is valid when there are no later measurements. A missing part or incomplete later item is a Significant finding and requires `ITERATE`. Do not invent dates or observation windows.
+- **Criterion sources:** every criterion has exactly one `Source:` sub-bullet, either the user's name with a date and their words, or `planner`. Every criterion sourced to the user cites those words, and they support it: compare with the source markings in `grilling_decisions_summary`, where an accepted recommendation counts as the user's words. A criterion that does not trace to the user's words is tagged `planner`.
+- **Planner criteria:** nothing tagged `planner` widens the user's scope, and each one is the minimum the user's outcome needs.
 - **Story coverage:** every story has criteria, every criterion belongs to a story, and all Solution outcomes and boundary behaviors are covered.
 - **No how-leakage:** product behavior belongs in stories and criteria; settled preservation constraints belong in Guardrails and architecture choices in recorded Architecture Decisions; Simplest design traces settled parts to requirements without introducing architecture choices; neither section introduces unapproved scope.
 - **Configuration not encoded:** where configuration owns a value (an existing setting, or one the user said should be configurable): which node runs a service, a node's working hours, counts and limits, schedules, destinations, hosts, provider or model, the behavior follows the named setting. Its current value, or a new setting's stated default, appears only in Further Notes, and a criterion shows the behavior following the setting at a non-default value. That check may reuse an existing test or fixture with the setting overridden; do not require a new test environment, and accept a stated reason when an override is not feasible. Ordinary product constants that no setting owns and the user did not ask to vary are not flagged. Quote each configuration-owned value written as fixed behavior.
@@ -79,6 +81,10 @@ Rank defects **Fatal** (unimplementable or unverifiable requirement, contradicti
 A missing or incomplete `## Simplest design` section, a part, state, setting or
 option without a requirement behind it, or a skipped or unjustifiably rejected
 simpler alternative is a Significant finding and requires `ITERATE`.
+
+An untagged criterion, a user-sourced criterion without the user's words, or a
+`planner` criterion that widens scope or exceeds what the user's outcome needs is a
+Significant finding and requires `ITERATE`: report each such criterion.
 
 A missing or incomplete required `## Existing systems` section, or an unsupported
 non-reuse reason, is a Significant finding and requires `ITERATE`.

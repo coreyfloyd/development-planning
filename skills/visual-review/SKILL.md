@@ -63,7 +63,12 @@ approval after a handler supplies another protocol. Do not submit for the user.
    open-question decision cards and footer. Omit optional source sections that
    are absent. Show every user story heading and description verbatim in source
    order, then every canonical criteria group, including its story backlink, and
-   criterion and attached check method verbatim in source order, without a bullet cap.
+   criterion, attached check method and `Source:` line verbatim in source order, without a bullet cap.
+   Within each group, show every criterion not tagged `Source: planner` openly and
+   fold those tagged `planner`, verbatim, in a closed native
+   `<details><summary>N planner criteria</summary>…</details>` that opens on
+   request. Omit it when a group has none. A criterion with no `Source:` line stays
+   open; do not backfill one in an already-approved source.
    Preserve Simplest design verbatim when present, including requirement traces
    and the simpler alternative; do not backfill it in an already-approved source.
    Preserve the source Guardrails verbatim; do not invent constraints or backfill

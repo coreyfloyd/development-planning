@@ -11,6 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / 'tests/fixtures/review-delivery'
+TAGGED = ROOT / 'tests/fixtures/criterion-sources'
 DELIVERY = ROOT / 'skills/visual-review/scripts/review_delivery.py'
 RESOLVER = ROOT / 'skills/dev-plan/scripts/planning_settings.py'
 
@@ -22,21 +23,30 @@ class Page(HTMLParser):
         self.headings = []
         self.resources = []
         self.heading = False
+        self.folds = []  # One entry per <details>: its attributes and text.
+        self.shown = []
+        self.folded = False
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == 'h2':
             self.heading = True
+        if tag == 'details':
+            self.folded = True
+            self.folds.append((attrs, []))
         if tag in ('link', 'img', 'iframe', 'source', 'video', 'audio') or (tag == 'script' and 'src' in attrs):
             self.resources.append((tag, attrs))
 
     def handle_endtag(self, tag):
         if tag == 'h2':
             self.heading = False
+        if tag == 'details':
+            self.folded = False
 
     def handle_data(self, data):
         self.text.append(data)
+        (self.folds[-1][1] if self.folded else self.shown).append(data)
         if self.heading:
             self.headings.append(data)
 
@@ -48,7 +58,7 @@ def delivery(tmp_path):
     profile = tmp_path / 'profile.json'
     output = tmp_path / 'review.html'
 
-    def run(binding=None, *, render_only=False, skills=()):
+    def run(binding=None, *, render_only=False, skills=(), body=FIXTURE / 'spec-review-body.html'):
         if binding is not None:
             profile.write_text(json.dumps({'review_hosting': binding}))
         resolver_args = [sys.executable, str(RESOLVER), '--tool', 'claude',
@@ -60,7 +70,7 @@ def delivery(tmp_path):
         settings = tmp_path / 'resolved.json'
         settings.write_text(resolved.stdout)
         cmd = [sys.executable, str(DELIVERY), '--repo', str(repo),
-               '--body', str(FIXTURE / 'spec-review-body.html'), '--out', str(output),
+               '--body', str(body), '--out', str(output),
                '--settings', str(settings), '--settings-file', str(profile)]
         if render_only:
             cmd.append('--render-only')
@@ -94,6 +104,30 @@ def test_local_file_renders_real_approved_spec_verbatim(delivery):
     assert all(code in text for code in ('APPROVE', 'CHANGES: <notes>'))
     css = (ROOT / 'skills/visual-review/assets/review-page.css').read_text()
     assert f'<style>{css}</style>' in html
+
+
+def test_tagged_spec_shows_user_criteria_and_folds_planner_criteria(delivery):
+    run, _, _, _ = delivery
+    result, output = run(body=TAGGED / 'spec-review-body.html')
+    assert result.returncode == 0, result.stderr
+    page = Page(output.read_text())
+    source = (TAGGED / 'spec.md').read_text()
+    rows = re.findall(r'^- \[ \] (.+)\n  - Check: (.+)\n  - Source: (.+)$', source, re.M)
+    assert len(rows) == len(re.findall(r'^- \[ \] ', source, re.M))  # None untagged.
+    planner = [row for row in rows if row[2] == 'planner']
+    user = [row for row in rows if row[2] != 'planner']
+    assert planner and user
+    shown = '\n'.join(page.shown)
+    folded = '\n'.join(line for _, lines in page.folds for line in lines)
+    for text, check, origin in user:
+        assert text in shown and check in shown and f'Source: {origin}' in shown
+        assert text not in folded
+    for text, check, _ in planner:
+        assert text in folded and check in folded
+        assert text not in shown
+    assert all('open' not in attrs for attrs, _ in page.folds)
+    counts = [re.search(r'(\d+) planner criteria', '\n'.join(lines)) for _, lines in page.folds]
+    assert sum(int(count.group(1)) for count in counts) == len(planner)
 
 
 def test_configured_command_receives_local_page_and_repo_facts(delivery):
