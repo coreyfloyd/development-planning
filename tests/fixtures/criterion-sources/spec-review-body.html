@@ -1,0 +1,68 @@
+<header><h1>Monthly receipt export</h1><p>Spec review: not run (the user).</p></header>
+<aside class="approval-bar" aria-label="Approval instructions"><strong>Reply in chat.</strong><p>Approval authorizes this spec. There are no open questions.</p><div class="reply-codes"><code>APPROVE</code><code>CHANGES: &lt;notes&gt;</code></div></aside>
+<section class="review-section"><h2>Why this exists</h2>
+<div class="pair"><div class="pane before"><h3>Before</h3><p>The bookkeeper needs a month of receipts and the owner retypes them by hand.</p></div><div class="pane after"><h3>After</h3><p>The owner downloads a month of receipts as one file. Settled direction: a file download, not an emailed report.</p></div></div>
+</section>
+<section class="review-section"><h2>User Stories</h2>
+<h3 id="s1">S1 — As a shop owner, I want to export receipts so that my bookkeeper can use them</h3>
+<h3 id="s2">S2 — As a shop owner, I want to know when an export fails so that I can retry</h3>
+</section>
+<section class="review-section"><h2>Acceptance criteria</h2>
+<h3><a href="#s1">S1 — As a shop owner, I want to export receipts so that my bookkeeper can use them</a></h3>
+<ul>
+<li>The owner downloads one CSV file holding every receipt in the chosen month.<ul><li>Check: Export a seeded month; the file has one row per seeded receipt.</li><li>Source: the user (2026-01-05, "give me a CSV of a month of receipts")</li></ul></li>
+</ul>
+<details><summary>2 planner criteria</summary>
+<ul>
+<li>A month with no receipts downloads a file holding only the header row.<ul><li>Check: Export an empty month; the file has the header row and no other rows.</li><li>Source: planner</li></ul></li>
+<li>Rows are ordered by receipt date, oldest first.<ul><li>Check: Export a seeded month; each date is on or after the one above it.</li><li>Source: planner</li></ul></li>
+</ul>
+</details>
+<h3><a href="#s2">S2 — As a shop owner, I want to know when an export fails so that I can retry</a></h3>
+<ul>
+<li>A failed export shows an error and a retry button.<ul><li>Check: Force the export to fail; the screen shows the error and the button.</li><li>Source: the user (2026-01-05, "yes, show me the failure and let me retry")</li></ul></li>
+</ul>
+<details><summary>2 planner criteria</summary>
+<ul>
+<li>A failed export downloads no partial file.<ul><li>Check: Force the export to fail; no file is saved.</li><li>Source: planner</li></ul></li>
+<li>Retry exports the same month that failed.<ul><li>Check: Fail then retry; the file holds the month first chosen.</li><li>Source: planner</li></ul></li>
+</ul>
+</details>
+</section>
+<section class="review-section"><h2>Simplest design</h2>
+<p>One export action for one month (S1) and one failure message with retry (S2). A printable list is simpler but cannot produce the CSV file S1 requires.</p>
+</section>
+<section class="review-section"><h2>What stops working</h2>
+<p>Nothing stops working.</p>
+</section>
+<section class="review-section"><h2>Guardrails</h2>
+<p>None specified.</p>
+</section>
+<section class="review-section"><h2>The shape</h2>
+<p>One row of the export is one receipt.</p>
+</section>
+<section class="review-section"><h2>Documentation consulted</h2>
+<p>None.</p>
+</section>
+<section class="review-section"><h2>Testing Decisions</h2>
+<p>Test the export action from the receipts screen.</p>
+</section>
+<section class="review-section"><h2>Checks</h2>
+<p>Checked at delivery</p>
+<p>Every criterion check above passes.</p>
+<p>Measured later</p>
+<p>None</p>
+</section>
+<section class="review-section"><h2>Migration strategy and cutover criteria</h2>
+<p>Not applicable: the export only reads existing receipts.</p>
+</section>
+<section class="review-section"><h2>Out of Scope</h2>
+<p>Emailed reports.</p>
+</section>
+<section class="review-section"><h2>Evaluator Rubric</h2>
+<p>`runtime-rubric`</p>
+</section>
+<section class="review-section"><h2>Live check</h2>
+<p>None</p>
+</section>
+<footer class="review-footer"><p>Full text: spec.md. Done means every acceptance criterion is met.</p></footer>

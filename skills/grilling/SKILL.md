@@ -79,4 +79,18 @@ none of those things, record that no existing-systems audit is required.
 
 When called by `dev-plan`, build the first round on the settled direction from `strawman`. Standalone grilling does not invoke `strawman`.
 
+## Handoff to to-spec
+
+Mark every settled decision in the handoff with its source, so `to-spec` can tag
+each acceptance criterion:
+
+- **User's words:** the user stated it. Give the date and their words.
+- **Accepted recommendation:** a planner recommendation the user answered yes to.
+  This counts as the user's words: give the date, the recommendation and their
+  answer.
+- **Planner detail:** the planner filled it in without the user stating or
+  accepting it.
+
+Never mark a decision as the user's without their dated words.
+
 The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
