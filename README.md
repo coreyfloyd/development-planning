@@ -38,6 +38,10 @@ point to its skill directories. Reinstalling from the same clone is idempotent.
 Existing foreign directories or links stop the install before any links change;
 move conflicting skills aside yourself if you intend to replace them.
 The installer does not change hooks, trust settings, or agent configuration.
+After an update that adds a skill, link it by rerunning
+`python3 development-planning/scripts/install-codex.py`, with the same
+`--codex-home` as the first install if you used one, then restart the Codex
+session.
 
 ## Skills
 
@@ -109,7 +113,7 @@ building blocks. A configured review-hosting handler can deliver the same page.
 Download the five assets from a tagged GitHub release. Before extracting, run:
 
 ```sh
-bash verify-release.sh development-planning-0.1.12.tar.gz development-planning-release.asc 09674AFF392661238F4ACBD9F32B3A412CD5EFC5
+bash verify-release.sh development-planning-0.1.13.tar.gz development-planning-release.asc 09674AFF392661238F4ACBD9F32B3A412CD5EFC5
 ```
 
 Requires Bash, GnuPG, and `shasum`. The checksum carries the maintainer's
