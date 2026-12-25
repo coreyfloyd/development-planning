@@ -11,7 +11,8 @@
   width is replaced or the ask is held; pictures on a review page carry alt text;
   a `local-html` pick is received through the shared user interaction contract.
 - Codex users: after an update that adds a skill, such as `design-options`, rerun
-  `scripts/install-codex.py`.
+  `python3 development-planning/scripts/install-codex.py`, with the same
+  `--codex-home` as the first install if you used one, then restart the session.
 
 ## 0.1.12 — 2026-12-23
 

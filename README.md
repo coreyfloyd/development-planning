@@ -38,8 +38,10 @@ point to its skill directories. Reinstalling from the same clone is idempotent.
 Existing foreign directories or links stop the install before any links change;
 move conflicting skills aside yourself if you intend to replace them.
 The installer does not change hooks, trust settings, or agent configuration.
-After an update that adds a skill, rerun `scripts/install-codex.py` to link it,
-then restart the Codex session.
+After an update that adds a skill, link it by rerunning
+`python3 development-planning/scripts/install-codex.py`, with the same
+`--codex-home` as the first install if you used one, then restart the Codex
+session.
 
 ## Skills
 

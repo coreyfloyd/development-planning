@@ -29,12 +29,15 @@ Before sending, open every image file with the running tool's image viewer. Read
 its source or listing the file is not a check. Confirm that it rendered completely,
 the code and text are legible at viewing size, nothing is clipped or overlapping,
 it shows what its caption says, and it exposes nothing the user should not see.
-The user may read the ask on a phone, so also check each picture at phone width.
-When an option drawn at desktop size cannot be read there, replace its picture
-with a readable one: crop to the part that differs, or redraw it in a narrower
-layout with larger text. After any change, capture and open it again. If you
-cannot open images, or cannot make a picture readable at phone width, report the
-block and do not send the ask.
+The user may read the ask on a phone, so also check each picture at phone width:
+make a copy scaled down to about 390 px wide, open that copy, and confirm the
+code and text are still legible. When an option drawn at desktop size fails this,
+keep its layout and crop or zoom to the part that differs, treating every option
+the same way so they stay comparable. Redraw only if cropping and zooming cannot
+make it readable; then say in its caption that it is not the desktop layout, and
+keep the options comparable. After any change, capture the picture and repeat
+both checks. If you cannot open images, or cannot make a picture readable at
+phone width, report the block and do not send the ask.
 
 ## 4. Ask
 
