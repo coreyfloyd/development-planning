@@ -1,12 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.1.13 — 2026-12-24
 
 - `design-options`: ask for a visual choice with two to four labelled pictures,
   each opened and checked before sending, and a recommendation. Pictures go
   through the reply-picture field or the resolved review-hosting binding.
 - Shared instructions for Claude Code and Codex.
 - `visual-review`: embedded pictures are sized to fit the review page.
+- `design-options`: pictures are PNG or JPEG; one that cannot be read at phone
+  width is replaced or the ask is held; pictures on a review page carry alt text;
+  a `local-html` pick is received through the shared user interaction contract.
+- Codex users: after an update that adds a skill, such as `design-options`, rerun
+  `scripts/install-codex.py`.
 
 ## 0.1.12 — 2026-12-23
 

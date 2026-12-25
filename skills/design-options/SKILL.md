@@ -15,7 +15,7 @@ your brief lists. Draw two to four options that answer one question and differ i
 ways the user can see, one picture per option, at the size the user will view it.
 Build them with the visual tools in the running tool's catalog
 ([diagramming](../diagramming/SKILL.md) ships in this package) and capture each as
-an image file.
+a raster image (PNG or JPEG).
 
 ## 2. Label
 
@@ -29,11 +29,16 @@ Before sending, open every image file with the running tool's image viewer. Read
 its source or listing the file is not a check. Confirm that it rendered completely,
 the code and text are legible at viewing size, nothing is clipped or overlapping,
 it shows what its caption says, and it exposes nothing the user should not see.
-After any change, capture and open it again. If you cannot open images, report the
+The user may read the ask on a phone, so also check each picture at phone width.
+When an option drawn at desktop size cannot be read there, replace its picture
+with a readable one: crop to the part that differs, or redraw it in a narrower
+layout with larger text. After any change, capture and open it again. If you
+cannot open images, or cannot make a picture readable at phone width, report the
 block and do not send the ask.
 
 ## 4. Ask
 
+Never send a picture the user cannot read at phone width.
 Send one ask: each picture with its code and a one-line tradeoff, the code you
 recommend and why, and how to reply (a code, or what to change). Record with the
 ask which image files you opened and what each check found.
@@ -46,17 +51,22 @@ Deliver the pictures by the first of these routes that is available:
    [visual-review](../visual-review/SKILL.md): resolve `review_hosting` (reuse the
    planning run's result when there is one), author one decision card holding the
    pictures, codes and recommendation, and deliver it through that binding. Embed
-   the image files you verified as `data:` URIs in `<img>`; pasted SVG markup is
-   restyled by the page. From that skill's page structure use only the approval bar
-   and the decision card. The bar shows the option codes and `CHANGES: <notes>`
-   in place of its `APPROVE` codes. Assemble with `--render-only` first, open the
+   the image files you verified as `data:` URIs in `<img>`, each with `alt` text
+   giving its code and what it shows; pasted SVG markup is restyled by the page.
+   From that skill's page structure use only the approval bar and the decision
+   card. The bar shows the option codes and `CHANGES: <notes>` in place of its
+   `APPROVE` codes. Assemble with `--render-only` first, open the
    page at phone and desktop widths, and check that every picture fits its card
    with its code and text legible. If you cannot view the page, do not use this
    route.
 
    The `local-html` default only writes a file on this machine. It counts as
-   delivery when you know the user can open that file here, and the pick then
-   comes in chat. A path relayed to a user elsewhere shows them no pictures.
+   delivery when you know the user can open that file here. Send the ask naming
+   the file, and receive the pick, through the
+   [shared user interaction contract](../dev-plan/references/user-interaction.md):
+   the active conversation in a user-started session, the launching agent's user
+   channel when you were agent-launched. A path relayed to a user elsewhere shows
+   them no pictures.
 
 Never create or publish a standalone review page on a docs server: a web host that
 publishes a document at its own URL for reading. A review system that holds the
