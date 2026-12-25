@@ -45,15 +45,23 @@ Deliver the pictures by the first of these routes that is available:
 2. **Resolved review-hosting binding.** Follow
    [visual-review](../visual-review/SKILL.md): resolve `review_hosting` (reuse the
    planning run's result when there is one), author one decision card holding the
-   pictures (inline, so the page stays one offline file), codes, recommendation and
-   reply codes, and deliver it through that binding. The spec page sections do not
-   apply. With the `local-html` default the page is a local file and the pick
-   comes in chat.
+   pictures, codes and recommendation, and deliver it through that binding. Embed
+   the image files you verified as `data:` URIs in `<img>`; pasted SVG markup is
+   restyled by the page. From that skill's page structure use only the approval bar
+   and the decision card. The bar shows the option codes and `CHANGES: <notes>`
+   in place of its `APPROVE` codes.
 
-Never create or publish a standalone review page on a docs server. When neither
-route can show the pictures to the user, report delivery as blocked rather than
-describing the options in words.
+   The `local-html` default only writes a file on this machine. It counts as
+   delivery when you know the user can open that file here, and the pick then
+   comes in chat. A path relayed to a user elsewhere shows them no pictures.
 
-Wait for the pick as the
+Never create or publish a standalone review page on a docs server. This covers the
+hosting binding too: when its protocol would publish one, do not use that route.
+When neither route can show the pictures to the user, report delivery as blocked
+rather than describing the options in words.
+
+Send the ask, receive the pick and report a block through the route the
 [shared user interaction contract](../dev-plan/references/user-interaction.md)
-requires: silence, a delivery receipt or your recommendation is not an answer.
+gives (the launching agent's user channel when you were agent-launched). Wait for
+the pick as it requires: silence, a delivery receipt or your recommendation is not
+an answer.

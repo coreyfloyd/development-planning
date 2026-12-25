@@ -31,7 +31,13 @@ def test_design_options_ships_to_both_clients_with_its_steps(tmp_path):
     # Claude Code discovers the plugin's skills/ tree; Codex reads the installed link.
     shared = ROOT / 'skills/design-options/SKILL.md'
     assert (tmp_path / 'skills/design-options/SKILL.md').read_bytes() == shared.read_bytes()
-    assert re.findall(r'^## \d\. (\w+)$', shared.read_text(), re.M) == ['Draw', 'Label', 'Verify', 'Ask']
+    parts = re.split(r'^## \d\. (\w+)$', shared.read_text(), flags=re.M)
+    steps = {name: ' '.join(body.split()) for name, body in zip(parts[1::2], parts[2::2])}
+    required = {'Draw': 'two to four options', 'Label': 'visible inside its picture',
+                'Verify': 'open every image file', 'Ask': 'the code you recommend'}
+    assert list(steps) == list(required)
+    for name, phrase in required.items():
+        assert phrase in steps[name], name
 
 
 def test_collision_is_reported_before_any_links_are_written(tmp_path):
