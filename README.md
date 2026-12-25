@@ -54,7 +54,7 @@ session.
 | `grill-with-docs` | Resolve decisions while updating domain documents |
 | `to-spec` | Turn settled decisions into a product spec |
 | `spec-review` | Review a spec in a fresh context, only when requested |
-| `to-tickets` | Derive demoable slices and verified tracker dependencies |
+| `to-tickets` | Derive demoable slices, verified tracker dependencies and each epic's execution plan |
 | `domain-modeling` | Maintain domain language and architecture decisions |
 | `visual-review` | Render approval and design review pages using the kit |
 | `diagramming` | Create hand-built spatial diagrams |

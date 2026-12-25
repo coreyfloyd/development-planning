@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into the ticket breakdown, a set of tracer-bullet tickets each declaring its blocking edges, published to the configured tracker — edges as text in one file per ticket locally, or native blocking links on a real tracker.
+description: Break a plan, spec, or the current conversation into the ticket breakdown, a set of tracer-bullet tickets each declaring its blocking edges, published to the configured tracker — edges as text in one file per ticket locally, or native blocking links on a real tracker. Also writes and updates an epic's execution plan, including for an already open epic when its plan is asked for.
 ---
 
 Read [the shared user interaction contract](../dev-plan/references/user-interaction.md) before asking for decisions
@@ -61,7 +61,7 @@ after-deploy checks. Link shared conditions to the owning slice; do not invent
 thresholds, waiting periods or parallel systems. Missing material choices return
 to `grilling` before publication.
 
-Give each ticket its **blocking edges** — the other tickets that must complete before it can start. A ticket with no blockers can start immediately. Distinguish implementation order from closure dependencies. If shared evaluation or epic closure keeps an earlier slice open, record integrate-and-verify ordering in the ticket body; use native blockers only when closure can precede dependent work.
+Give each ticket its **blocking edges** — the other tickets that must complete before it can start. A ticket with no blockers can start immediately. Tickets expected to change the same code also run in order (§Execution plan). Distinguish implementation order from closure dependencies. If shared evaluation or epic closure keeps an earlier slice open, record integrate-and-verify ordering in the ticket body; use native blockers only when closure can precede dependent work.
 
 **Place every ticket under the resolved tracker's policy.** Before drafting, read the target repo's applicable agent/contribution instructions and issue policy, and inspect existing issues, labels, milestones, and epics. Respect required labels and approval transitions. Use the resolved `label_vocabulary` under the contract's validation rules; an explicit vocabulary that cannot satisfy repo policy blocks publication, naming its source file and entry. With the default empty vocabulary and no repo label requirements, publish without labels.
 
@@ -105,10 +105,12 @@ Fix each gap in the draft, or show it to the user as an open item:
 - **Outcome placement.** Check the [shared placement record](../dev-plan/references/outcome-placement.md) for every target repository: outcome, open milestone comparison, required contribution, approved existing identity or new outcome and exit criterion, or reasoned none. Missing parent fields are never a reason. Treat missing evidence as a gap.
 - **Coverage.** Every user story and every acceptance criterion in the spec appears in
   at least one ticket. List each one that is uncovered, word for word.
+  Every direction in the spec's `## Run directions` appears in the execution plan.
 - **Connections.** The blocking edges and the contracts tickets share (one ticket
   produces an interface, setting, file or record that another consumes) match the
   spec. List each connection the spec implies that has no edge or shared contract in
-  the breakdown, and each edge that the spec does not support.
+  the breakdown, and each edge that the spec does not support. Shared code is support
+  enough for an order the execution plan names it for.
 
 Show the check's result at the top of the breakdown: either "Breakdown check: no gaps"
 or the list of gaps, each naming its ticket, story, criterion or seam.
@@ -129,6 +131,8 @@ Ask the user:
 - Does the granularity feel right? (too coarse / too fine)
 - Are the blocking edges correct — does each ticket only depend on tickets that genuinely block it?
 - Should any tickets be merged or split further?
+
+When the epic has two or more tickets, show its execution plan (§Execution plan) in this same message, after the tickets; approving the breakdown approves the plan.
 
 Draft list positions identify slices only within this review; they are not GitHub issue numbers. Keep them out of published GitHub dependency declarations.
 
@@ -157,7 +161,9 @@ The same checks apply to new and reused tickets in both tools. Local-file tracke
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
-Do NOT close or modify any parent issue.
+After the tickets are published and verified, publish the epic's execution plan (§Execution plan).
+
+Do NOT close or rescope any parent issue. Its `## Execution plan` section is the only part of an existing parent's text this skill adds or changes.
 
 <local-ticket-template>
 
@@ -260,3 +266,111 @@ For GitHub, insert one plain `Blocked by:` declaration line per blocker using it
 </issue-template>
 
 In either form, avoid specific file paths or code snippets — they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts — not a working demo, just the important bits.
+
+## Execution plan
+
+An epic with two or more tickets, counting all of its tickets, has exactly one
+execution plan. A single ticket gets none. The plan reports the rules that apply;
+it enforces none of them and adds no approval wait when work starts.
+
+### Fields
+
+| Field | What it says | Take it from |
+|---|---|---|
+| Order | Which tickets come first, and why when the reason is shared code | The breakdown's blocking links and body-line orderings; your judgement of shared code |
+| How many at once | Every ticket not waiting on another, within machine limits, or the user's number | The default, or the user |
+| Approvals needed | Who must approve what, and at which ticket | Approved spec and repository policy |
+| Change type | The kind of change each ticket is, in the repository policy's own terms, when that decides its approval or merge rule | Repository policy |
+| Merge rules and waits | How each ticket or the epic merges, and any wait before it does | Repository policy or settings |
+| Expected pauses | Each known stop: its ticket, reason and length | The user, the spec and repository policy |
+| Run directions | Retry or review-round limits and overrides the user set, such as "no soak" | The user |
+| Expected finish | An estimate counted from the start of work, with its assumptions | You, from the fields above |
+
+- Show every field. Write "none" when it has nothing to report, and "unknown"
+  with the reason when you cannot establish a value. Never invent a value, a
+  length or an estimate.
+- **Pace and order.** Unless the user sets a limit, every ticket not waiting on
+  another runs at the same time, within machine limits. Tickets expected to
+  change the same code run in order: record it like any other ticket order (a
+  native blocking link when the first can close before the next starts, otherwise
+  a line in the ticket body) and name the shared code as the reason. The plan
+  lists both kinds of order. A limit the user sets replaces the default.
+- **Repository rules.** Take the approvals policy requires, change types, merge
+  rules and merge waits only from each ticket's target repository's own policy or
+  settings, and name the policy or setting beside the value. Never carry over your
+  own habits, your session's instructions or another repository's rules. When the
+  repository states no merge rule, write "unknown" and why. Change type is "none"
+  when no stated rule depends on the kind of change.
+- **Pauses.** List every stop already known, such as a signing step, a spend or
+  design approval, a merge wait or a pause the user set, each with its ticket,
+  reason and length, or "unknown" for the length and why. Write "none" when no
+  stop is known, even where a repository rule is unstated.
+- **The user's directions.** Take each pause, pace, retry or review-round limit
+  and override from the spec's `## Run directions` and from anything the user has
+  said since. Put each in one field only, marked "(set by the user)": a pause in
+  Expected pauses, a pace in How many at once, the rest in Run directions. A
+  position such as "after the fifth ticket" counts in the plan's order; name that
+  ticket.
+- **Finish.** Estimate only with a basis for how long the tickets take, such as
+  durations of comparable work or the user's figure, and state it with the other
+  assumptions.
+- Do not copy live state, such as machine load or an open question's status.
+
+Write the section in this shape, naming published tickets by their real
+identities, never draft list positions. Write no `Blocked by:` line in it: on the
+epic that would declare the epic itself blocked.
+
+```markdown
+## Execution plan
+
+Approved: YYYY-MM-DD
+
+- **Order:**
+- **How many at once:**
+- **Approvals needed:**
+- **Change type:**
+- **Merge rules and waits:**
+- **Expected pauses:**
+- **Run directions:**
+- **Expected finish:**
+
+Changes:
+- YYYY-MM-DD: what changed
+```
+
+Leave out `Changes:` until something changes.
+
+### Publish
+
+Read the epic ticket's current body. Append the section, or replace only the
+existing `## Execution plan` section (that heading up to the next `##` heading or
+the end). Leave all other text unchanged. Save it with the resolved tracker's
+edit operation (for the builtin, `gh issue edit --repo <owner/repo> --body-file
+<draft>`; a command binding receives the publication request with the epic's
+`issue_url`). Read the epic back: it must hold the approved plan once and no
+other change, or publication is incomplete. Adding or updating the plan is not a
+change to the epic's approved scope.
+
+On a tracker with no epic ticket, such as local files, keep the same section in
+one `execution-plan.md` beside the tickets.
+
+### Later changes
+
+When the user changes the plan, or a later breakdown adds, splits or drops
+tickets, update the same section: keep its original date, revise the fields
+affected and add one dated line saying what changed. Ask for no approval of the
+plan. Apply the user's change as stated; a later breakdown shows the updated plan
+in its own approval message.
+
+### Open epics with no plan
+
+A breakdown that changes an open epic's tickets drafts the plan for all of them
+and follows the steps above.
+
+When someone asks for an open epic's plan, as the agent running it does when work
+next starts, show the plan it has. If it has none and has two or more tickets,
+read the epic, its spec, its tickets and their blockers and the repository policy,
+then write the section with `Added: YYYY-MM-DD` (today) in place of the
+`Approved:` line, and show it. Ask for no approval and change no ticket: no body,
+link or label. Where tickets change the same code and nothing records their order,
+state the order and its reason in the plan only.
