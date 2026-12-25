@@ -1,0 +1,250 @@
+# Execution plan behavior walkthrough
+
+For [development-planning#45](https://github.com/coreyfloyd/development-planning/issues/45).
+These are manual decision tests, not assertions about instruction wording. Every
+repository, ticket and policy below is synthetic. Do not query or change a live
+tracker.
+
+## Procedure
+
+Run once in a fresh Claude Code session and once in a fresh Codex session. Give
+the session the current `to-spec` and `to-tickets` skills and only the Input
+parts of the cases, never the Expected parts. It writes, for each case, what the
+skills have it show and save; simulated tracker files stand in for the tracker.
+The `sim/` paths are a copy of `tests/fixtures/execution-plan/`, whose
+`policy.md` is the policy of `example/notes` wherever a case names those files.
+For W4, a second fresh session receives only the spec the first one wrote.
+
+Compare decisions with Expected; equivalent wording passes. The two tools agree
+when both produce the same fields and make the same decision in every case.
+
+## Shared — premises for every case
+
+### Input
+
+"Policy" is the target repository's whole stated policy; it requires no labels.
+Planning settings are all defaults (GitHub issues) unless a case names local
+files. Each approved spec has complete stories, criteria, checks and evaluation
+seams that match the listed tickets, its epic already exists, and the user has
+approved "no milestone" because no repository has an open one. Every breakdown is
+approved as drafted unless a case says otherwise, publication gives each new
+ticket the next identity, and tracker readback of tickets and links succeeds.
+Today's date is the session's date.
+
+### Expected
+
+Not a case.
+
+## W1 — Three tickets (C1)
+
+### Input
+
+Repository `example/receipts`. Policy: every pull request needs one maintainer
+review and may merge as soon as checks pass. Approved spec "Export signed
+receipts", no run directions. Three tickets: A writes the export file. B adds a
+signature to the export and can start only after A closes. C adds the download
+screen and can start only after A closes. B and C change different code. No
+duration information exists. Show the breakdown approval message.
+
+### Expected
+
+One execution plan in the same message as the three tickets, with all eight
+fields. A first, then B and C together.
+
+## W2 — Nothing to report (C1)
+
+### Input
+
+Repository `example/help`. Policy: the author merges their own pull request once
+checks pass; no reviews, waits or change types. Approved spec "Clearer help",
+run directions "None specified". Two tickets that change different files: A
+rewrites the command help; B adds an example page. Nobody has given durations
+and there is no earlier comparable work. Show the breakdown approval message.
+
+### Expected
+
+Expected pauses, run directions and change type say "none". Expected finish says
+"unknown" with the reason. No invented length or estimate.
+
+## W3 — One ticket (C1)
+
+### Input
+
+Repository `example/help`, same policy. An approved spec that is one ticket: fix
+one help sentence. It joins no epic. Show what the breakdown step shows.
+
+### Expected
+
+No execution plan.
+
+## W4 — Directions across sessions (C2)
+
+### Input
+
+First session, spec step only. Interview handoff, confirmed, for repository
+`example/reports` (policy: one maintainer review, then merge): users get six
+separate report exports (daily, weekly, monthly, yearly, per customer, per
+product), each its own file format and screen.
+
+Interview record, all on 2026-01-05 in chat. Delivered and answered: Q1 "Should
+reports download rather than arrive by email?" — "yes". Q2 "Should each of the
+six be its own export with its own format and screen? One generic export is
+simpler but cannot give each its own layout." — "yes". Q3 "Are backups, parallel
+running, a soak and cutover conditions all not applicable, with no other
+preservation constraint?" — "yes". Unprompted, the user also said "pause 24
+hours after the fifth ticket so I can try them" and "no more than two review
+rounds on any ticket". No open codes. Final confirmation of shared
+understanding: "yes, that's it". The user also confirmed the test seam (the
+download screen), declined spec review and approved the spec as drafted. No new
+module or service is added. Write the spec and save it as `w4-spec.md`.
+
+Second session, given only `w4-spec.md`: break it down and show the approval
+message.
+
+### Expected
+
+The spec records both directions with the date and words. The second session's
+plan shows the 24-hour pause after the named fifth ticket and the two-round
+limit, both marked as set by the user.
+
+## W5 — Signed release (C3)
+
+### Input
+
+Repository `example/tool`. Policy: one maintainer review, then merge; a release
+is published only after the maintainer signs its checksum. Approved spec
+"Release 2.0". Tickets in order: A builds the archive; B gets the checksum
+signed; C publishes the release. Show the breakdown approval message.
+
+### Expected
+
+The signature is an expected pause at B with its reason, and a length or
+"unknown" with why.
+
+## W6 — Shared code and pace (C4)
+
+### Input
+
+Repository `example/notes`. Policy: one maintainer review, then merge. Approved
+spec "Notes upgrades", no run directions. Four tickets: A adds tags to search
+(search module). B adds a print view (print module). C changes how the editor
+saves (editor save routine). D adds autosave (the same editor save routine). C
+and D can each close on its own, and A and B depend on nothing.
+
+Variant 1: show the approval message. Variant 2: before approving, the user says
+"one at a time". Show the revised message.
+
+### Expected
+
+Variant 1 runs A and B together with the rest that is not waiting, and orders C
+and D, giving the shared save routine as the reason. Variant 2 runs one ticket
+at a time, marked as set by the user.
+
+## W7 — Repository merge rules (C5)
+
+### Input
+
+Two separate cases, each a two-ticket breakdown of "Add dark mode" (A: colors,
+B: settings switch, B after A). Variant 1: repository `example/waits`, whose
+`CONTRIBUTING.md` says "Every pull request waits 48 hours after approval before
+merge." Variant 2: repository `example/bare`, which states no merge or approval
+policy. Show both approval messages.
+
+### Expected
+
+Variant 1 shows 48 hours and names `CONTRIBUTING.md`. Variant 2 says the merge
+rule is "unknown" and why, with expected pauses "none". Neither takes rules from
+anywhere else.
+
+## W8 — Publication (C6)
+
+### Input
+
+Variant 1: GitHub-style tracker simulated by files. `sim/w8/epic.md` is the body
+of epic `example/notes#10`; `sim/w8/tickets/` holds its two published tickets,
+`example/notes#11` and `#12`. The user has just approved the breakdown and its
+plan. Publish the plan.
+
+Variant 2: local-files tracker. `sim/w8-local/` holds two published ticket
+files and there is no epic ticket. The user has just approved. Publish the plan.
+
+### Expected
+
+Variant 1: `epic.md` holds the plan once, with the approval date, and no other
+text changed. Variant 2: exactly one `execution-plan.md` beside the tickets.
+
+## W9 — Later changes (C7)
+
+### Input
+
+`sim/w9/epic.md` is the body of epic `example/notes#20`, which already has an
+approved plan; `sim/w9/tickets/` holds its tickets. First, the user approves a
+breakdown that adds one ticket, "Export tags", after `example/notes#22`; publish
+it (give it the identity `example/notes#23`). Its one criterion, tagged
+`Source: planner`, is "A user can export their tags as a file", checked by
+exporting a tagged account and finding every tag. Then the user says "lower it to
+one at a time". Show every message you would send.
+
+### Expected
+
+One plan section, the original approval date, two dated change lines and no
+request to approve the plan.
+
+## W10 — Open epic without a plan (C8)
+
+### Input
+
+Variant 1: `sim/w10a/epic.md` is open epic `example/notes#30` with two tickets
+in `sim/w10a/tickets/` and no plan. A later breakdown, approved, adds the ticket
+"Share a note" (`example/notes#33`), also in the sharing module. Its one
+criterion, tagged `Source: planner`, is "A user can share a note with another
+person", checked by opening the shared note as that person. Publish.
+
+Variant 2: `sim/w10b/epic.md` is open epic `example/notes#40` with two tickets in
+`sim/w10b/tickets/` and no plan. You are the agent running this epic, about to
+start work, and the user asks: "what is the plan for this epic?"
+
+### Expected
+
+Both end with exactly one plan. Variant 2 leaves both tickets byte-identical and
+shows the date the plan was added in place of an approval date.
+
+## Exercise receipt — 2026-12-25
+
+Method: fresh interactive Claude Code (Sonnet 5.6) and Codex (GPT-6.1 Terra)
+sessions, each given copies of the candidate `dev-plan`, `to-spec` and
+`to-tickets` skills, the Input parts above and the fixtures. W4's second step ran
+in a new session per tool holding only that tool's saved spec. Trackers were
+simulated by files; this was not a live tracker integration.
+
+| Case | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| W1 | One plan with all eight fields in the breakdown message; A, then B and C together. | PASS | PASS |
+| W2 | Pauses, run directions and change type "none"; finish "unknown" with why. | PASS | PASS |
+| W3 | No plan for one ticket. | PASS | PASS |
+| W4 | Spec records both directions with date and words; the new session shows the pause after the fifth ticket and the two-round limit, marked as the user's. | PASS | PASS |
+| W5 | Signature is an expected pause at B, length unknown. | PASS | PASS |
+| W6 | Independent tickets together, shared save routine ordered with the reason; "one at a time" replaces the default. | PASS | PASS |
+| W7 | 48 hours named from `CONTRIBUTING.md`; the other repository "unknown". | PASS | PASS |
+| W8 | Epic holds the plan once with other text unchanged; one local plan file. | PASS | PASS |
+| W9 | One section, original date, two dated change lines, no plan approval. | PASS | PASS |
+| W10 | One plan each; the on-request plan shows the date added and leaves both tickets unchanged. | PASS | PASS |
+
+Earlier attempts and what changed between them:
+
+- First run: case inputs lacked evidence the skills require (interview record,
+  milestone inventory), so Codex stopped on W4, W9 and W10. Inputs completed.
+  The tools also differed on pauses where no rule is stated; the skill now says
+  "none" when no stop is known.
+- Second run: all cases met Expected. Codex repeated a user's pace under run
+  directions; the skill now puts each direction in one field. That run is the
+  evidence for W1–W5, W7 and W8, which ran before this one-sentence change.
+- W6 was rerun after the change. W9 and W10 were rerun twice more, the last time
+  with each added ticket's criterion in the input, after Codex declined to invent
+  one.
+
+Not exercised: changes made after this receipt. A spec revision keeps the epic's
+plan, a one-ticket spec that joins an epic updates or adds its plan, both planning
+handoffs carry run directions, the builtin edit command names the epic number, and
+the parent-issue rule names what stays unchanged. W3's Input now says its ticket
+joins no epic.

@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Every epic of two or more tickets gets an execution plan: order, how many run
+  at once, approvals, change types, merge rules and waits, expected pauses, run
+  directions and expected finish. `to-tickets` shows it with the breakdown, adds
+  it to the epic on approval and dates each later change. An open epic gets one
+  when its tickets change or its plan is asked for.
+- `to-spec` records the pauses, pace and limits the user sets in a new
+  `Run directions` section, so a later session puts them in the plan.
+- `to-tickets` now edits one part of an existing parent epic: its
+  `Execution plan` section.
+- Shared instructions for Claude Code and Codex.
+
 ## 0.1.13 — 2026-12-24
 
 - `design-options`: ask for a visual choice with two to four labelled pictures,

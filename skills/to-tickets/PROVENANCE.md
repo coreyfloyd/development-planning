@@ -15,3 +15,5 @@ Tracker publication reads planning settings shared by Claude Code and Codex.
 GitHub dependency declarations use captured full issue identities, blockers are
 created first, and native blocking and parent relationships are read back.
 Local-file references remain explicitly local to an optionally mapped tracker.
+Each epic of two or more tickets gets an execution plan, approved with the
+breakdown and kept as one section on the epic ticket.
