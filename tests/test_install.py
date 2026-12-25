@@ -1,6 +1,7 @@
 """Exercise real package discovery and installation into isolated tool homes."""
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -22,6 +23,15 @@ def test_installer_links_all_skills_and_reinstall_is_idempotent(tmp_path):
             assert (home / 'skills' / name / 'SKILL.md').read_bytes() == (ROOT / 'skills' / name / 'SKILL.md').read_bytes()
     assert not (home / 'hooks.json').exists()
     assert not (home / 'config.toml').exists()
+
+
+def test_design_options_ships_to_both_clients_with_its_steps(tmp_path):
+    result = install(tmp_path)
+    assert result.returncode == 0, result.stderr
+    # Claude Code discovers the plugin's skills/ tree; Codex reads the installed link.
+    shared = ROOT / 'skills/design-options/SKILL.md'
+    assert (tmp_path / 'skills/design-options/SKILL.md').read_bytes() == shared.read_bytes()
+    assert re.findall(r'^## \d\. (\w+)$', shared.read_text(), re.M) == ['Draw', 'Label', 'Verify', 'Ask']
 
 
 def test_collision_is_reported_before_any_links_are_written(tmp_path):

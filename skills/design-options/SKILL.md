@@ -1,0 +1,59 @@
+---
+name: design-options
+description: Show the user a visual design choice as two to four labelled, verified pictures with a recommendation. Use when a layout, look or other visual question needs the user's pick.
+---
+
+# Design Options
+
+The user decides a visual question by looking at pictures, not by reading
+descriptions. Work these steps in order; they are the same in Claude Code and Codex.
+
+## 1. Draw
+
+Start from the product's current look, using the design sources the repository or
+your brief lists. Draw two to four options that answer one question and differ in
+ways the user can see, one picture per option, at the size the user will view it.
+Build them with the visual tools in the running tool's catalog
+([diagramming](../diagramming/SKILL.md) ships in this package) and capture each as
+an image file.
+
+## 2. Label
+
+Give each option a code (`O1`, `O2`, ...) that is visible inside its picture and
+repeated in the message. Never reuse a code for a different picture in the same
+design job; a revised option gets a new code.
+
+## 3. Verify
+
+Before sending, open every image file with the running tool's image viewer. Reading
+its source or listing the file is not a check. Confirm that it rendered completely,
+the code and text are legible at viewing size, nothing is clipped or overlapping,
+it shows what its caption says, and it exposes nothing the user should not see.
+After any change, capture and open it again. If you cannot open images, report the
+block and do not send the ask.
+
+## 4. Ask
+
+Send one ask: each picture with its code and a one-line tradeoff, the code you
+recommend and why, and how to reply (a code, or what to change). Record with the
+ask which image files you opened and what each check found.
+
+Deliver the pictures by the first of these routes that is available:
+
+1. **Reply-picture field.** When the reply route your brief or conversation gives
+   you has a field for pictures, attach them to the same message as the ask.
+2. **Resolved review-hosting binding.** Follow
+   [visual-review](../visual-review/SKILL.md): resolve `review_hosting` (reuse the
+   planning run's result when there is one), author one decision card holding the
+   pictures (inline, so the page stays one offline file), codes, recommendation and
+   reply codes, and deliver it through that binding. The spec page sections do not
+   apply. With the `local-html` default the page is a local file and the pick
+   comes in chat.
+
+Never create or publish a standalone review page on a docs server. When neither
+route can show the pictures to the user, report delivery as blocked rather than
+describing the options in words.
+
+Wait for the pick as the
+[shared user interaction contract](../dev-plan/references/user-interaction.md)
+requires: silence, a delivery receipt or your recommendation is not an answer.
