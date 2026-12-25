@@ -49,19 +49,27 @@ Deliver the pictures by the first of these routes that is available:
    the image files you verified as `data:` URIs in `<img>`; pasted SVG markup is
    restyled by the page. From that skill's page structure use only the approval bar
    and the decision card. The bar shows the option codes and `CHANGES: <notes>`
-   in place of its `APPROVE` codes.
+   in place of its `APPROVE` codes. Assemble with `--render-only` first, open the
+   page at phone and desktop widths, and check that every picture fits its card
+   with its code and text legible. If you cannot view the page, do not use this
+   route.
 
    The `local-html` default only writes a file on this machine. It counts as
    delivery when you know the user can open that file here, and the pick then
    comes in chat. A path relayed to a user elsewhere shows them no pictures.
 
-Never create or publish a standalone review page on a docs server. This covers the
-hosting binding too: when its protocol would publish one, do not use that route.
-When neither route can show the pictures to the user, report delivery as blocked
-rather than describing the options in words.
+Never create or publish a standalone review page on a docs server: a web host that
+publishes a document at its own URL for reading. A review system that holds the
+ask as a review item and collects the reply is not one. This covers the hosting
+binding too, so check it before running it: read a skill binding's instructions,
+or the program and documentation a command binding's argv names. Running a
+command binding publishes, so do not run it unless they show it creates no
+docs-server page. When neither route can show the pictures to the user, report
+delivery as blocked rather than describing the options in words.
 
-Send the ask, receive the pick and report a block through the route the
+When the hosting binding defines its own reply protocol, send the ask and receive
+the pick through it. Otherwise use the route the
 [shared user interaction contract](../dev-plan/references/user-interaction.md)
-gives (the launching agent's user channel when you were agent-launched). Wait for
-the pick as it requires: silence, a delivery receipt or your recommendation is not
-an answer.
+gives (the launching agent's user channel when you were agent-launched). Report a
+block through that contract's route. Either way, wait for the pick as it requires:
+silence, a delivery receipt or your recommendation is not an answer.

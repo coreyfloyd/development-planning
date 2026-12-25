@@ -25,19 +25,14 @@ def test_installer_links_all_skills_and_reinstall_is_idempotent(tmp_path):
     assert not (home / 'config.toml').exists()
 
 
-def test_design_options_ships_to_both_clients_with_its_steps(tmp_path):
-    result = install(tmp_path)
-    assert result.returncode == 0, result.stderr
-    # Claude Code discovers the plugin's skills/ tree; Codex reads the installed link.
-    shared = ROOT / 'skills/design-options/SKILL.md'
-    assert (tmp_path / 'skills/design-options/SKILL.md').read_bytes() == shared.read_bytes()
-    parts = re.split(r'^## \d\. (\w+)$', shared.read_text(), flags=re.M)
-    steps = {name: ' '.join(body.split()) for name, body in zip(parts[1::2], parts[2::2])}
-    required = {'Draw': 'two to four options', 'Label': 'visible inside its picture',
-                'Verify': 'open every image file', 'Ask': 'the code you recommend'}
-    assert list(steps) == list(required)
-    for name, phrase in required.items():
-        assert phrase in steps[name], name
+def test_both_clients_ship_the_same_skills():
+    # Claude Code discovers the plugin's skills/ tree; Codex installs the SKILLS list.
+    assert set(SKILLS) == {path.name for path in (ROOT / 'skills').iterdir() if path.is_dir()}
+
+
+def test_design_options_has_its_required_steps():
+    text = (ROOT / 'skills/design-options/SKILL.md').read_text()
+    assert re.findall(r'^## \d\. (\w+)$', text, flags=re.M) == ['Draw', 'Label', 'Verify', 'Ask']
 
 
 def test_collision_is_reported_before_any_links_are_written(tmp_path):

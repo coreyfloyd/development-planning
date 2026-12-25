@@ -6,6 +6,7 @@
   each opened and checked before sending, and a recommendation. Pictures go
   through the reply-picture field or the resolved review-hosting binding.
 - Shared instructions for Claude Code and Codex.
+- `visual-review`: embedded pictures are sized to fit the review page.
 
 ## 0.1.12 — 2026-12-23
 
