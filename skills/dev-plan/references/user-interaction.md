@@ -41,6 +41,8 @@ Keep a compact interview record in the conversation or the existing planning
 handoff, not a new required document. For each round retain its question codes
 and text, delivery reference (conversation message or relay receipt), the user's
 answers and answer source (message or returned user reply), and unresolved codes.
+Also retain every pause, pace, retry or review-round limit, or override the user
+states for running the work, asked or not, with its date and their words.
 Relay receipt alone proves delivery, not settlement. Carry this record across
 agent handoffs; a new planner must resume unanswered questions rather than assume
 an earlier agent settled them.

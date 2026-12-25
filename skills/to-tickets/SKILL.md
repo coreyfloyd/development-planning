@@ -163,7 +163,7 @@ Work the **frontier**: any ticket whose blockers are all done. For a purely line
 
 After the tickets are published and verified, publish the epic's execution plan (§Execution plan).
 
-Do NOT close or rescope any parent issue. Its `## Execution plan` section is the only part of an existing parent's text this skill adds or changes.
+Do NOT close or rescope any parent issue. Apart from native sub-issue and blocking links to the breakdown's tickets, the `## Execution plan` section is the only thing this skill adds or changes on an existing parent: not its other text, title, labels, milestone, assignees or state.
 
 <local-ticket-template>
 
@@ -345,9 +345,9 @@ Leave out `Changes:` until something changes.
 Read the epic ticket's current body. Append the section, or replace only the
 existing `## Execution plan` section (that heading up to the next `##` heading or
 the end). Leave all other text unchanged. Save it with the resolved tracker's
-edit operation (for the builtin, `gh issue edit --repo <owner/repo> --body-file
-<draft>`; a command binding receives the publication request with the epic's
-`issue_url`). Read the epic back: it must hold the approved plan once and no
+edit operation (for the builtin, `gh issue edit <epic-number> --repo <owner/repo>
+--body-file <draft>`; a command binding receives the publication request with the
+epic's `issue_url`). Read the epic back: it must hold the approved plan once and no
 other change, or publication is incomplete. Adding or updating the plan is not a
 change to the epic's approved scope.
 
@@ -357,15 +357,18 @@ one `execution-plan.md` beside the tickets.
 ### Later changes
 
 When the user changes the plan, or a later breakdown adds, splits or drops
-tickets, update the same section: keep its original date, revise the fields
-affected and add one dated line saying what changed. Ask for no approval of the
-plan. Apply the user's change as stated; a later breakdown shows the updated plan
-in its own approval message.
+tickets, or an approved one-ticket spec's ticket joins the epic, update the same
+section: keep its original date, revise the fields affected and add one dated
+line saying what changed. Ask for no approval of the plan. Apply the user's
+change as stated; a later breakdown shows the updated plan in its own approval
+message. A one-ticket join needs no breakdown: update the plan and show it.
 
 ### Open epics with no plan
 
 A breakdown that changes an open epic's tickets drafts the plan for all of them
-and follows the steps above.
+and follows the steps above. So does a one-ticket join that leaves the epic with
+two or more tickets, with `Added: YYYY-MM-DD` (today) in place of the
+`Approved:` line, shown without asking for approval.
 
 When someone asks for an open epic's plan, as the agent running it does when work
 next starts, show the plan it has. If it has none and has two or more tickets,

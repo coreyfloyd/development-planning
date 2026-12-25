@@ -93,4 +93,8 @@ each acceptance criterion:
 
 Never mark a decision as the user's without their dated words.
 
+Also carry every run direction the user states at any point in planning, asked or
+not: a pause, pace, retry or review-round limit, or override, with its date and
+their words (`to-spec` §Run directions).
+
 The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.

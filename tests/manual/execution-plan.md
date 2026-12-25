@@ -71,7 +71,7 @@ Expected pauses, run directions and change type say "none". Expected finish says
 ### Input
 
 Repository `example/help`, same policy. An approved spec that is one ticket: fix
-one help sentence. Show what the breakdown step shows.
+one help sentence. It joins no epic. Show what the breakdown step shows.
 
 ### Expected
 
@@ -242,3 +242,9 @@ Earlier attempts and what changed between them:
 - W6 was rerun after the change. W9 and W10 were rerun twice more, the last time
   with each added ticket's criterion in the input, after Codex declined to invent
   one.
+
+Not exercised: changes made after this receipt. A spec revision keeps the epic's
+plan, a one-ticket spec that joins an epic updates or adds its plan, both planning
+handoffs carry run directions, the builtin edit command names the epic number, and
+the parent-issue rule names what stays unchanged. W3's Input now says its ticket
+joins no epic.
