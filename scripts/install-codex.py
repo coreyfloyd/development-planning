@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ('dev-plan', 'strawman', 'grilling', 'grill-me', 'grill-with-docs',
           'to-spec', 'spec-review', 'to-tickets', 'domain-modeling',
-          'visual-review', 'diagramming')
+          'visual-review', 'diagramming', 'design-options')
 
 
 def install(home: Path) -> None:

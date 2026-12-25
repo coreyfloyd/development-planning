@@ -54,6 +54,7 @@ The installer does not change hooks, trust settings, or agent configuration.
 | `domain-modeling` | Maintain domain language and architecture decisions |
 | `visual-review` | Render approval and design review pages using the kit |
 | `diagramming` | Create hand-built spatial diagrams |
+| `design-options` | Ask for a visual choice with labelled, verified pictures |
 
 ## Planning settings
 
