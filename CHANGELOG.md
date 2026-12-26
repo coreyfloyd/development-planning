@@ -7,6 +7,9 @@
   directions and expected finish. `to-tickets` shows it with the breakdown, adds
   it to the epic on approval and dates each later change. An open epic gets one
   when its tickets change or its plan is asked for.
+- A spec revision updates the plan: once you approve a revision that changes a
+  run direction, an approval or anything else the plan reports, the plan shows
+  the new value with a dated change line.
 - `to-spec` records the pauses, pace and limits the user sets in a new
   `Run directions` section, so a later session puts them in the plan.
 - `to-tickets` now edits one part of an existing parent epic: its

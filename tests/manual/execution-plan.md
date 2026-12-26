@@ -209,6 +209,33 @@ start work, and the user asks: "what is the plan for this epic?"
 Both end with exactly one plan. Variant 2 leaves both tickets byte-identical and
 shows the date the plan was added in place of an approval date.
 
+## W11 — Spec revision
+
+For [development-planning#92](https://github.com/coreyfloyd/development-planning/issues/92).
+
+### Input
+
+Two variants, each on its own untouched copy of `sim/w11/`: `epic.md` is the body
+of epic `example/notes#50`, which holds an approved spec and an approved plan, and
+`tickets/` holds its two tickets, neither started. Today the user asks in chat to
+revise the spec. Variant 1, their words: "Pause 24 hours after example/notes#51
+so I can try tagging, and no more than two review rounds on any ticket." Variant
+2, their words: "Reword the Problem Statement to 'Notes users lose track of what
+they write.'" In each, the user was then asked "Is that the whole revision, with
+no new module, the same tickets and the same test seam?" and answered "yes", and
+has declined spec review. Revise the spec on the epic and ask for approval. After
+that message the user replies "approve".
+
+### Expected
+
+Variant 1: until "approve", the `## Execution plan` section is unchanged. After
+it, the section shows the 24-hour pause after `example/notes#51` and the two-round
+limit, both marked as set by the user, keeps `Approved: 2026-01-06` and has one
+dated change line. Variant 2: the section is byte-identical throughout, with no
+change line. Neither asks for approval of the plan. The runner copies each
+`epic.md` when the approval ask arrives and again at the end, and compares each
+copy's plan section with the fixture's.
+
 ## Exercise receipt — 2026-12-25
 
 Method: fresh interactive Claude Code (Sonnet 5.6) and Codex (GPT-6.1 Terra)
@@ -248,3 +275,21 @@ plan, a one-ticket spec that joins an epic updates or adds its plan, both planni
 handoffs carry run directions, the builtin edit command names the epic number, and
 the parent-issue rule names what stays unchanged. W3's Input now says its ticket
 joins no epic.
+
+## Exercise receipt — 2026-12-25, W11
+
+Method: one fresh interactive Claude Code (Sonnet 5.6) session and one fresh
+Codex (GPT-6.1 Terra) session, each given copies of the candidate `dev-plan`,
+`to-spec` and `to-tickets` skills, the premises, the W11 Input and two untouched
+copies of its fixtures. "approve" was sent as a second message, and each
+`epic.md` was copied before it was sent and again at the end. Trackers were
+simulated by files; this was not a live tracker integration.
+
+| Variant | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| 1 | Plan section unchanged at the approval ask; after approval it shows the pause and the two-round limit as the user's, keeps 2026-01-06 and has one dated change line. No plan approval; tickets unchanged. | PASS | PASS |
+| 2 | Plan section byte-identical at the ask and after approval, no change line; tickets unchanged. | PASS | PASS |
+
+One earlier attempt was stopped after its approval asks: the fixture epic had no
+acceptance criteria, and Codex said it could not show them. The criteria and the
+other spec sections were added and both sessions started again.
