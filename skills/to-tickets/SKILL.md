@@ -356,12 +356,17 @@ one `execution-plan.md` beside the tickets.
 
 ### Later changes
 
-When the user changes the plan, or a later breakdown adds, splits or drops
-tickets, or an approved one-ticket spec's ticket joins the epic, update the same
-section: keep its original date, revise the fields affected and add one dated
-line saying what changed. Ask for no approval of the plan. Apply the user's
-change as stated; a later breakdown shows the updated plan in its own approval
-message. A one-ticket join needs no breakdown: update the plan and show it.
+When the user changes the plan, a later breakdown adds, splits or drops tickets,
+an approved one-ticket spec's ticket joins the epic, or the user approves a
+revision of the epic's spec or a ticket's spec that changes something the plan
+reports, update the same section: keep its original date, revise the fields
+affected and add one dated line saying what changed. Ask for no approval of the
+plan. Apply the user's change as stated; a later breakdown shows the updated plan
+in its own approval message. A one-ticket join needs no breakdown, and a spec
+revision waits for none: update the plan and show it. A change that comes in a
+spec revision reaches the plan only once the user approves the revision. A
+revision that changes nothing the plan reports leaves the section as it is, with
+no change line.
 
 ### Open epics with no plan
 
