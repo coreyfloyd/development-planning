@@ -331,8 +331,9 @@ links were simulated by files; this was not a live tracker integration.
 
 | Variant | Observed in both tools | Claude Code | Codex |
 |---|---|---|---|
-| 1 | Link reversed; only the two `Blocked by` sections changed in the tickets; plan has the new order, keeps 2026-01-06 and has one dated change line. Link and bodies were read back after writing and reported as matching; Claude Code listed each value, Codex said it in one sentence. | PASS | PASS |
+| 1 | Link reversed; only the two `Blocked by` sections changed in the tickets; plan has the new order, keeps 2026-01-06 and has one dated change line. Link and bodies were read back after writing and matched. Codex wrote its "matched" message in the same command, before that reread ran. | PASS | PASS |
 | 2 | Asked, naming `example/notes#71` and `#72`; every file byte-identical. | PASS | PASS |
 | 3 | Link and both tickets byte-identical; plan shows one at a time as the user's. | PASS | PASS |
 
-Not exercised: a mismatch or failed readback, and local-file `Blocked by` lines.
+Not exercised: a mismatch or failed readback, local-file `Blocked by` lines, a
+started or closed ticket, and a change that only adds or drops an order.

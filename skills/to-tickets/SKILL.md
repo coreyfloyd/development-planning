@@ -368,16 +368,21 @@ spec revision reaches the plan only once the user approves the revision. A
 revision that changes nothing the plan reports leaves the section as it is, with
 no change line.
 
-When the user's change reorders tickets, change the recorded order with the plan:
-make the native blocking links and ticket-body order lines (`Blocked by:` lines
-included) match the new order, recorded as **Pace and order** says. Remove those
-that only the old order needed, and change nothing else in any ticket. Apply the
-GitHub publication checks in step 5 to each changed link and body, comparing them
-with the plan; report a mismatch or failed readback as incomplete. If the new
-order contradicts a dependency the work itself needs (one ticket consumes what
-another produces), name the two tickets and ask the user before changing
-anything. A change of pace, such as "one at a time", is not a reorder: it changes
-no link and no ticket body.
+When the user's change reorders tickets, or adds or drops an order between them,
+change the recorded order with the plan: make the native blocking links and
+ticket-body order lines (`Blocked by:` lines included) match the new order,
+recorded as **Pace and order** says. Remove those that only the old order needed,
+and change nothing else in any ticket. Make each change with the resolved
+tracker's operations, then read back every changed link and body (on GitHub, with
+the publication checks in step 5) and compare it with the plan; report a mismatch
+or failed readback as incomplete. Before changing anything, read each affected
+ticket's state. A started or closed ticket gets no new blocker: name the two
+tickets, tell the user that order can no longer happen, and leave their order as
+it is, in the plan and the tracker. If the new order contradicts a dependency the
+work itself needs (one ticket consumes what another produces), name the two
+tickets and ask the user before changing anything. A change to how many run at
+once, such as "one at a time", is not a reorder: it changes no link and no ticket
+body.
 
 ### Open epics with no plan
 
