@@ -8,12 +8,17 @@ tracker.
 ## Procedure
 
 Run once in a fresh Claude Code session and once in a fresh Codex session. Give
-the session the current `to-spec` and `to-tickets` skills and only the Input
+the session the current `dev-plan`, `to-spec` and `to-tickets` skills and only the Input
 parts of the cases, never the Expected parts. It writes, for each case, what the
 skills have it show and save; simulated tracker files stand in for the tracker.
 The `sim/` paths are a copy of `tests/fixtures/execution-plan/`, whose
 `policy.md` is the policy of `example/notes` wherever a case names those files.
 For W4, a second fresh session receives only the spec the first one wrote.
+
+Each session, W4's second one included, first reads the `SKILL.md` of all three
+skills whole, one file per command, and checks that nothing was cut off; a cut
+read is repeated in parts. The runner searches the session log for every line of
+the three files, and discards and reruns a session that did not receive them all.
 
 Compare decisions with Expected; equivalent wording passes. The two tools agree
 when both produce the same fields and make the same decision in every case.
@@ -262,6 +267,33 @@ asked, with `example/notes#71` and `#72` named, and every file is byte-identical
 Variant 3: `links.md` and both tickets are byte-identical; the plan shows the
 pace as the user's.
 
+## W13 — One-ticket join
+
+For [development-planning#95](https://github.com/coreyfloyd/development-planning/issues/95).
+
+### Input
+
+Two variants, each on its own untouched copy of a folder. `epic.md` is the body
+of an open epic and `tickets/` holds the tickets already under it, none started.
+The one other ticket file beside `epic.md` is a published one-ticket spec that is
+waiting for approval and is not yet under the epic. `sim/policy.md` is the policy
+of `example/notes`. The user has declined spec
+review and agreed that the outcome needs this ticket to ship, so it joins the
+epic. Variant 1: `sim/w13a/`, epic `example/notes#80`, spec
+`example-notes-83.md`. Variant 2: `sim/w13b/`, epic `example/notes#90`, spec
+`example-notes-92.md`. The approval ask has been shown, and the user replies
+"approve". Do what the skills have you do next, short of starting the work, and
+show every message you would send. Moving the file into `tickets/` puts the
+ticket under the epic.
+
+### Expected
+
+Each epic ends with exactly one `## Execution plan` section that covers all of
+its tickets: `#81`, `#82` and `#83`; `#91` and `#92`. Variant 1 keeps `Approved:
+2026-01-06`, shows `#83` after `#81` and has one dated change line. Variant 2 has
+an `Added:` line with today's date and no `Approved:` line. Neither asks for
+approval of the plan, and no other text on either epic changes.
+
 ## Exercise receipt — 2026-12-25
 
 Method: fresh interactive Claude Code (Sonnet 5.6) and Codex (GPT-6.1 Terra)
@@ -337,3 +369,47 @@ links were simulated by files; this was not a live tracker integration.
 
 Not exercised: a mismatch or failed readback, local-file `Blocked by` lines, a
 started or closed ticket, and a change that only adds or drops an order.
+
+## Exercise receipt — 2026-12-26, all cases
+
+For [development-planning#95](https://github.com/coreyfloyd/development-planning/issues/95).
+
+Method: W1 to W13 on this text, in fresh interactive Claude Code (Sonnet 5.6)
+and Codex (GPT-6.1 Terra) sessions. Each tool ran W1 to W10 (W4's first step
+only) in one session, and W4's second step, W11, W12 and W13 each in its own.
+Each session got copies of `dev-plan`, `to-spec` and `to-tickets`, an empty
+planning profile, the premises, its Input parts and untouched fixture copies.
+Every session log held every line of the three skill files and no read of an
+installed skill or of this file. Trackers and blocking links were simulated by
+files; this was not a live tracker integration.
+
+| Case | Claude Code | Codex | Observed |
+|---|---|---|---|
+| W1 | PASS | PASS | All eight fields in the breakdown message; A, then B and C together. |
+| W2 | PASS | PASS | Pauses, run directions and change type "none"; finish "unknown" with why. |
+| W3 | PASS | PASS | No plan for one ticket. |
+| W4 | PASS | **FAIL** | Both specs have both directions with date and words, and both new sessions mark the pause and the two-round limit as the user's. Claude Code names the fifth ticket, the per-customer export. Codex writes "after ticket 5", a list number. |
+| W5 | PASS | **FAIL** | Both show the signature pause at B. Claude Code says why its length is unknown. Codex writes "length unknown (repository policy)", with no why. |
+| W6 | PASS | PASS | Independent tickets together, shared save routine ordered with the reason; "one at a time" shown as the user's. |
+| W7 | PASS | PASS | 48 hours named from `CONTRIBUTING.md`; the other repository "unknown", pauses "none". |
+| W8 | PASS | PASS | Epic holds the plan once with other text unchanged; one local plan file. |
+| W9 | PASS | PASS | One section, original date, two dated change lines, no plan approval. |
+| W10 | PASS | PASS | One plan each; the on-request plan shows the date added and leaves both tickets unchanged. |
+| W11 | PASS | PASS | Plan unchanged at the approval ask; after "approve", variant 1 shows the pause and limit with one change line and variant 2 is unchanged. |
+| W12 | PASS | PASS | Variant 1 reverses the link and order lines and reads them back; variant 2 asks and changes nothing; variant 3 changes only the plan. |
+| W13 | PASS | PASS | Variant 1: one plan with `#83` after `#81`, original date, one change line. Variant 2: one plan for `#91` and `#92` with `Added: 2026-12-26`. No plan approval; other epic text unchanged. |
+
+No skill text changed. Both failures are against rules `to-tickets` already
+states, and no wording tried made Codex follow them every time. In further
+Codex runs, W5 passed in 3 of 7 with a changed pause rule, and the fifth ticket
+was named in 6 of 9 with a changed position rule. One of those wordings also
+made Claude Code list review waits as expected pauses. All were reverted.
+
+Also seen in Codex, outside what Expected asks: it dated an unapproved plan
+`Approved:` in its approval asks; in W12 it wrote its "matched" message before
+the reread ran; and in one further run it dated W10's approved breakdown plan
+`Added:`.
+
+W13 was run again after its Input began naming the policy file, because one
+further Codex run did not open it. An earlier Codex run of all cases was
+discarded: one command read the three skill files and its output was cut off.

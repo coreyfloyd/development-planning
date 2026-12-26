@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.14 — 2026-12-25
 
 - Every epic of two or more tickets gets an execution plan: order, how many run
   at once, approvals, change types, merge rules and waits, expected pauses, run
