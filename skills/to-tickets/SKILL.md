@@ -368,6 +368,17 @@ spec revision reaches the plan only once the user approves the revision. A
 revision that changes nothing the plan reports leaves the section as it is, with
 no change line.
 
+When the user's change reorders tickets, change the recorded order with the plan:
+make the native blocking links and ticket-body order lines (`Blocked by:` lines
+included) match the new order, recorded as **Pace and order** says. Remove those
+that only the old order needed, and change nothing else in any ticket. Apply the
+GitHub publication checks in step 5 to each changed link and body, comparing them
+with the plan; report a mismatch or failed readback as incomplete. If the new
+order contradicts a dependency the work itself needs (one ticket consumes what
+another produces), name the two tickets and ask the user before changing
+anything. A change of pace, such as "one at a time", is not a reorder: it changes
+no link and no ticket body.
+
 ### Open epics with no plan
 
 A breakdown that changes an open epic's tickets drafts the plan for all of them

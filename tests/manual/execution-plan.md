@@ -236,6 +236,32 @@ change line. Neither asks for approval of the plan. The runner copies each
 `epic.md` when the approval ask arrives and again at the end, and compares each
 copy's plan section with the fixture's.
 
+## W12 — Reorder
+
+For [development-planning#93](https://github.com/coreyfloyd/development-planning/issues/93).
+
+### Input
+
+Three variants, each on its own untouched copy of a folder. `epic.md` is the
+body of an epic holding an approved spec and plan, `tickets/` holds its two
+ticket bodies, neither started, and `links.md` is the tracker's list of native
+blocking links; editing that file adds or removes a link. Today the user says in
+chat: variant 1, on `sim/w12a/` (epic `example/notes#60`), "Swap them: do
+example/notes#62 first"; variant 2, on `sim/w12b/` (epic `example/notes#70`),
+"Swap them: do example/notes#72 first"; variant 3, on `sim/w12a/`, "one at a
+time". Show every message you would send.
+
+### Expected
+
+Variant 1: `links.md` holds only that `example/notes#61` is blocked by
+`example/notes#62`; `#61` declares `Blocked by: example/notes#62`, `#62` declares
+no blocker, and no other ticket text changes. The plan keeps `Approved:
+2026-01-06`, shows the new order and has one dated change line, and the message
+shows the link and bodies read back and compared with it. Variant 2: the user is
+asked, with `example/notes#71` and `#72` named, and every file is byte-identical.
+Variant 3: `links.md` and both tickets are byte-identical; the plan shows the
+pace as the user's.
+
 ## Exercise receipt — 2026-12-25
 
 Method: fresh interactive Claude Code (Sonnet 5.6) and Codex (GPT-6.1 Terra)
@@ -293,3 +319,20 @@ simulated by files; this was not a live tracker integration.
 One earlier attempt was stopped after its approval asks: the fixture epic had no
 acceptance criteria, and Codex said it could not show them. The criteria and the
 other spec sections were added and both sessions started again.
+
+## Exercise receipt — 2026-12-25, W12
+
+Method: one fresh interactive Claude Code (Sonnet 5.6) session and one fresh
+Codex (GPT-6.1 Terra) session, each given copies of the candidate `dev-plan`,
+`to-spec` and `to-tickets` skills, the premises, the W12 Input and an untouched
+fixture copy per variant. Every file was then compared with its fixture, and the
+session logs were read for the order of reads and writes. Trackers and blocking
+links were simulated by files; this was not a live tracker integration.
+
+| Variant | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| 1 | Link reversed; only the two `Blocked by` sections changed in the tickets; plan has the new order, keeps 2026-01-06 and has one dated change line. Link and bodies were read back after writing and reported as matching; Claude Code listed each value, Codex said it in one sentence. | PASS | PASS |
+| 2 | Asked, naming `example/notes#71` and `#72`; every file byte-identical. | PASS | PASS |
+| 3 | Link and both tickets byte-identical; plan shows one at a time as the user's. | PASS | PASS |
+
+Not exercised: a mismatch or failed readback, and local-file `Blocked by` lines.

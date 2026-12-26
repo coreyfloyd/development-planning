@@ -10,6 +10,8 @@
 - A spec revision updates the plan: once you approve a revision that changes a
   run direction, an approval or anything else the plan reports, the plan shows
   the new value with a dated change line.
+- Reordering an epic's tickets updates the blocking links and the order lines in
+  the ticket bodies with the plan, and reads them back.
 - `to-spec` records the pauses, pace and limits the user sets in a new
   `Run directions` section, so a later session puts them in the plan.
 - `to-tickets` now edits one part of an existing parent epic: its
