@@ -91,6 +91,11 @@ A missing or incomplete required `## Existing systems` section, a missed overlap
 feature, or an unsupported non-reuse reason is a Significant finding and requires
 `ITERATE`, including a duplicate page-backed feature even when the page is mentioned.
 Reusing the feature or demonstrating a documented capability gap clears this check.
+For measurement, data collection, audit and reporting code (including one-off
+pilot scripts), apply the shared rule's source comparison even when the source
+is listed. Duplicate collection is Significant and requires `ITERATE`; name the
+duplicate data and source. Reading recorded data or collecting only a demonstrated
+gap clears this check.
 
 A configuration-owned value written as fixed behavior instead of the setting it follows
 is a Significant finding and requires `ITERATE`; report each such value.

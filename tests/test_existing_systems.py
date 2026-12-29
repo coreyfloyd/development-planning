@@ -27,6 +27,12 @@ def test_every_stage_uses_the_shared_rule():
     for required in ("source files", "no-overlap result", "adds nothing",
                      "Significant", "`ITERATE`", "keyboard shortcut", "backing store"):
         assert required in rule
+    for required in ("Measurement, data collection, audit and reporting code",
+                     "one-off script a pilot depends on", "each relevant existing data source",
+                     "per-task usage", "usage summaries and cost reports",
+                     "task ID, token count and interval", "report reading the log",
+                     "only daily totals", "collect only that"):
+        assert required in rule
 
 
 def test_codex_receives_claudes_rule_and_review_instructions(tmp_path):
@@ -42,3 +48,5 @@ def test_codex_receives_claudes_rule_and_review_instructions(tmp_path):
     review = (tmp_path / "skills/spec-review/SKILL.md").read_text()
     assert "including a duplicate page-backed feature even when the page is mentioned" in review
     assert "Reusing the feature or demonstrating a documented capability gap clears this check" in review
+    assert "Duplicate collection is Significant and requires `ITERATE`" in review
+    assert "duplicate data and source" in review

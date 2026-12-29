@@ -9,6 +9,15 @@ overlaps, the overlapping features, their source files, and whether it reuses th
 Examples include pages, forms, settings, stores, services, jobs, entry points.
 The check covers every feature of an existing system and is not limited to the listed examples.
 
+Measurement, data collection, audit and reporting code require the same section,
+including a one-off script a pilot depends on, even without other infrastructure.
+Name each relevant existing data source, cite its file, say what it records and
+at what level of detail, and whether the proposal reuses it. Give a specific,
+evidence-based reason for each source not reused. Account for per-task usage
+records, usage summaries and cost reports when relevant; listing one does not
+excuse omitting another. If no relevant source exists, state what was checked
+and the result using the same no-overlap procedure below.
+
 For each feature not reused, give a specific reason grounded in the cited file's
 capability or responsibility. A generic claim that it is unsuitable is unsupported.
 A proposed second entry form must be compared with the existing page's input
@@ -26,3 +35,12 @@ At self-check and review, a missing section, missed overlap or unsupported reaso
 requires revision. At review it is a Significant finding and requires `ITERATE`.
 Reusing the existing feature or documenting a capability gap grounded in its source
 file clears that finding. The rule is identical in Claude Code and Codex.
+
+For measurement work, compare the proposed collection with what each source
+already records, even when the spec lists that source. New collection of the same
+task ID, token count and interval as an existing log is duplicate collection:
+report a Significant finding naming the duplicate data and source and require
+`ITERATE`. A report reading the log clears this check. Collecting only a
+demonstrated gap also clears it: if a source has only daily totals but the
+requirement needs per-task counts, cite the missing detail and collect only that
+detail. A generic claim that a summary is unsuitable does not demonstrate a gap.
