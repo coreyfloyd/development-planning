@@ -303,14 +303,24 @@ it enforces none of them and adds no approval wait when work starts.
   when no stated rule depends on the kind of change.
 - **Pauses.** List every stop already known, such as a signing step, a spend or
   design approval, a merge wait or a pause the user set, each with its ticket,
-  reason and length, or "unknown" for the length and why. Write "none" when no
-  stop is known, even where a repository rule is unstated.
+  reason and length. For an unknown length, explain separately what stops work
+  and what timing information is missing. For example: "At B — Get checksum
+  signed: publication waits for the maintainer's checksum signature; length
+  unknown because the policy gives no signing turnaround." A policy citation
+  alone does not explain an unknown length. Write "none" when no stop is known,
+  even where a repository rule is unstated.
 - **The user's directions.** Take each pause, pace, retry or review-round limit
   and override from the spec's `## Run directions` and from anything the user has
   said since. Put each in one field only, marked "(set by the user)": a pause in
   Expected pauses, a pace in How many at once, the rest in Run directions. A
-  position such as "after the fifth ticket" counts in the plan's order; name that
-  ticket.
+  position such as "after the fifth ticket" counts in the plan's Order field.
+  Resolve it against that ordered breakdown before writing Expected pauses:
+  replace the ordinal with the ticket's title (and real identity when published),
+  keeping the user's reason and duration. For example, if the fifth ticket is
+  "Per-customer export", write "After Per-customer export: pause 24 hours so the
+  user can try the exports (set by the user)". "After ticket 5" alone fails this
+  check. Also carry over the user's review-round limit in Run directions; naming
+  the pause must not lose another direction from the saved spec.
 - **Finish.** Estimate only with a basis for how long the tickets take, such as
   durations of comparable work or the user's figure, and state it with the other
   assumptions.
