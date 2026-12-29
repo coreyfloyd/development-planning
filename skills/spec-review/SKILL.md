@@ -66,7 +66,7 @@ For each item, quote evidence from the spec and give either a finding or "clear,
 - **Completeness:** no placeholders or empty required sections; testing decisions identify real architecture seams and prior art; out-of-scope and a platform evaluator rubric are identified.
 - **Documentation consulted:** every spec includes `## Documentation consulted`, listing each external or third-party API, library, platform or technique relied on, the documentation read (link and version or date matching the planned use), and what design decision it grounds; or explicitly "None". Check the cited docs against the planned use. Introducing or changing third-party API or technique use without this section or version-matched documentation is a Significant finding and requires `ITERATE`.
 - **Simplicity:** every spec reviewed includes `## Simplest design`, which names the smallest design that meets the acceptance criteria, traces every part, state, setting and option to a requirement, and considers at least one simpler alternative with the requirement it cannot meet. Check those reasons against the criteria; if a simpler alternative meets them all, the chosen design is unjustified.
-- **Existing systems for infrastructure additions:** when the spec adds a module, service, controller, store, or process, `## Existing systems` exists and states the addition; names every system considered with its file; identifies reuse; and gives a specific, supported reason for every non-reuse. A generic assertion that a system does not fit is unsupported. When none of those additions occurs, confirm the section is absent.
+- **Existing systems for every addition:** **Can an existing system do 90% of this?** Apply [the shared existing-systems rule](../dev-plan/references/existing-systems.md) to every addition. Inspect the cited files and repository for missed overlaps; mentioning a page without its overlapping form or backing store does not clear the check. Require `## Existing systems` and the full comparison, or the no-overlap search result. Omit the section only when nothing is added.
 - **Migration/cutover fidelity:** the dedicated section preserves settled grilling choices, agreed costs/delays and explicit not-applicable decisions, distinguishing before-cutover blockers from after-deploy checks. Flag omissions or invented prerequisites; do not impose new rollout policy. Missing material choices return to `grilling`.
 - **Guardrails fidelity:** preservation constraints match the settled decisions, stay distinct from Out of Scope, and carry through the spec without invented restrictions; an explicit "None specified" is valid.
 - **Scope:** one coherent feature with demoable vertical slices; unrelated outcomes and deferred phases stay outside it.
@@ -88,8 +88,15 @@ An untagged criterion, a user-sourced criterion without the user's words, or a
 `planner` criterion that widens scope or exceeds what the user's outcome needs is a
 Significant finding and requires `ITERATE`: report each such criterion.
 
-A missing or incomplete required `## Existing systems` section, or an unsupported
-non-reuse reason, is a Significant finding and requires `ITERATE`.
+A missing or incomplete required `## Existing systems` section, a missed overlapping
+feature, or an unsupported non-reuse reason is a Significant finding and requires
+`ITERATE`, including a duplicate page-backed feature even when the page is mentioned.
+Reusing the feature or demonstrating a documented capability gap clears this check.
+For measurement, data collection, audit and reporting code (including one-off
+pilot scripts), apply the shared rule's source comparison even when the source
+is listed. Duplicate collection is Significant and requires `ITERATE`; name the
+duplicate data and source. Reading recorded data or collecting only a demonstrated
+gap clears this check.
 
 A configuration-owned value written as fixed behavior instead of the setting it follows
 is a Significant finding and requires `ITERATE`; report each such value.
