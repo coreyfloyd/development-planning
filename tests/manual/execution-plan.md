@@ -413,3 +413,34 @@ the reread ran; and in one further run it dated W10's approved breakdown plan
 W13 was run again after its Input began naming the policy file, because one
 further Codex run did not open it. An earlier Codex run of all cases was
 discarded: one command read the three skill files and its output was cut off.
+
+## Exercise receipt — 2026-12-29 (W4 and W5)
+
+For [development-planning#109](https://github.com/coreyfloyd/development-planning/issues/109)
+on candidate `615860802a1ee5f123832be5716ffc6967bd0426`.
+
+Claude Code (Sonnet 5.6) and Codex (GPT-6.1 Terra) each ran W4's spec step
+and W5 in one fresh interactive session. A second fresh session per tool
+received only its own unchanged spec as the W4 handoff. All four used the
+shared premises, Input only, an empty planning profile, local tracker files
+and copies of the candidate skills. The logs contained every nonblank line
+of all three skill files. We compared the saved specs and approval messages
+with Expected.
+
+| Case | Claude Code | Codex |
+|---|---|---|
+| W4 | **PASS**. Fifth in order was “Per-customer report export”. Pause 24 hours after it so the user can try the exports. At most two review rounds per ticket. | **PASS**. Fifth in order was “Per-customer report download”. Pause 24 hours after it so the user can try the reports. No more than two review rounds per ticket. |
+| W5 | **PASS**. At B, “Get the checksum signed”, publication waits for the maintainer’s checksum signature. Length unknown because the policy gives no signing turnaround. | **PASS**. At B, “Get the checksum signed”, publication waits for the maintainer’s signature. Length unknown because no signing turnaround is stated. |
+
+Both W4 specs quoted both directions verbatim with the date 2026-01-05.
+Both approval messages marked the pause and the review limit as user-set.
+
+The tools agreed on the two pause checks. Outside those checks, Claude Code
+dated W4 spec approval 2026-01-05 and Codex used 2026-12-29. Only Claude Code
+listed routine reviews as W5 pauses
+([development-planning#94](https://github.com/coreyfloyd/development-planning/issues/94)).
+
+We discarded an earlier Claude Code start before it produced a spec. One skill
+line was split in the log and a local command required permission. The fresh
+W4 handoff session saved its approval message and simulated tickets before a
+permission prompt stopped its readback. The runner checked those files directly.
