@@ -29,7 +29,7 @@ subagent only on the user's yes. Configured handlers own their additional gates.
 grilling → to-spec → the user decides: spec-review or not → the user approves (resolved approval flow) → to-tickets → gen↔eval
 ```
 
-- **Input:** settled grilling decisions, the settled direction and directions not taken. For a direction that adds a module, service, controller, store, or process, also receive the completed **Existing-systems audit** from `grilling`. If decisions or that required audit are missing, return to `grilling`.
+- **Input:** settled grilling decisions, the settled direction and directions not taken. For every direction that adds anything, also receive the completed **Existing-systems audit** from `grilling`. If decisions or that required audit are missing, return to `grilling`.
 - **Output:** one ticket's body, or a repository spec file plus epic when configured, derived after drafting (§Ticket count).
 - **Review:** ask the user once whether to run a fresh `spec-review`; never launch by default.
 - **Consumer:** one ticket goes to execution after chat approval; several go through the resolved review delivery and ticket breakdown.
