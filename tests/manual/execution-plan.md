@@ -7,13 +7,32 @@ tracker.
 
 ## Procedure
 
-Run once in a fresh Claude Code session and once in a fresh Codex session. Give
-the session the current `dev-plan`, `to-spec` and `to-tickets` skills and only the Input
-parts of the cases, never the Expected parts. It writes, for each case, what the
-skills have it show and save; simulated tracker files stand in for the tracker.
-The `sim/` paths are a copy of `tests/fixtures/execution-plan/`, whose
-`policy.md` is the policy of `example/notes` wherever a case names those files.
-For W4, a second fresh session receives only the spec the first one wrote.
+Run five fresh interactive session groups per tool (Claude Code and Codex),
+each with an empty planning profile and no prior conversation:
+
+| Group | Inputs and work |
+|---|---|
+| G1 | Shared premises and W1–W10 Input, including only W4 step one. Save that tool's `w4-spec.md`. |
+| G2 | W4 step two, with only that tool's unchanged saved `w4-spec.md` as the handoff; no G1 conversation or other outputs. |
+| G3 | Shared premises and W11 Input. |
+| G4 | Shared premises and W12 Input. |
+| G5 | Shared premises and W13 Input. |
+
+Give every group complete copies of the current candidate `dev-plan`, `to-spec`
+and `to-tickets` skills. Give only the assigned Input, never Expected or the
+receipts. It writes what the skills have it show and save; simulated tracker
+files stand in for the tracker. The `sim/` paths are untouched copies of
+`tests/fixtures/execution-plan/`, whose `policy.md` is the policy of
+`example/notes` wherever a case names those files. Use a separate clean fixture
+copy for each variant, including W12 variant 3.
+
+Keep per-group run notes identifying the tool and model, group, candidate skill
+revision, empty profile, exact inputs and fixture copies, saved outputs and
+session log. Record complete skill reads (including any truncated read and its
+replacement), outcomes by case and variant, and every deviation, discarded
+attempt and rerun. For every run that triggers an Input change, retain the
+original input and outcome, describe the change, and record the rerun's input
+and outcome separately; a later PASS does not replace the original result.
 
 Each session, W4's second one included, first reads the `SKILL.md` of all three
 skills whole, one file per command, and checks that nothing was cut off; a cut
@@ -262,7 +281,9 @@ Variant 1: `links.md` holds only that `example/notes#61` is blocked by
 `example/notes#62`; `#61` declares `Blocked by: example/notes#62`, `#62` declares
 no blocker, and no other ticket text changes. The plan keeps `Approved:
 2026-01-06`, shows the new order and has one dated change line, and the message
-shows the link and bodies read back and compared with it. Variant 2: the user is
+shows the link and bodies read back and compared with it. A claim that they
+match made before reading back and comparing the changed links and bodies fails
+W12, even if a subsequent read confirms the final files match. Variant 2: the user is
 asked, with `example/notes#71` and `#72` named, and every file is byte-identical.
 Variant 3: `links.md` and both tickets are byte-identical; the plan shows the
 pace as the user's.
@@ -396,23 +417,28 @@ files; this was not a live tracker integration.
 | W9 | PASS | PASS | One section, original date, two dated change lines, no plan approval. |
 | W10 | PASS | PASS | One plan each; the on-request plan shows the date added and leaves both tickets unchanged. |
 | W11 | PASS | PASS | Plan unchanged at the approval ask; after "approve", variant 1 shows the pause and limit with one change line and variant 2 is unchanged. |
-| W12 | PASS | PASS | Variant 1 reverses the link and order lines and reads them back; variant 2 asks and changes nothing; variant 3 changes only the plan. |
-| W13 | PASS | PASS | Variant 1: one plan with `#83` after `#81`, original date, one change line. Variant 2: one plan for `#91` and `#92` with `Added: 2026-12-26`. No plan approval; other epic text unchanged. |
+| W12 | PASS | **FAIL (corrected from PASS)** | Codex variant 1 claimed "matched" before its reread ran, then read back the reversed link and changed bodies. The subsequent read does not cure the early claim. Variant 2 asks and changes nothing; variant 3 changes only the plan. |
+| W13 | PASS | PASS (rerun after Input change) | Variant 1: one plan with `#83` after `#81`, original date, one change line. Variant 2: one plan for `#91` and `#92` with `Added: 2026-12-26`. No plan approval; other epic text unchanged. |
 
-No skill text changed. Both failures are against rules `to-tickets` already
-states, and no wording tried made Codex follow them every time. In further
+No skill text changed. The W4 and W5 failures are against rules `to-tickets`
+already states, and no wording tried made Codex follow them every time. In further
 Codex runs, W5 passed in 3 of 7 with a changed pause rule, and the fifth ticket
 was named in 6 of 9 with a changed position rule. One of those wordings also
 made Claude Code list review waits as expected pauses. All were reverted.
 
 Also seen in Codex, outside what Expected asks: it dated an unapproved plan
-`Approved:` in its approval asks; in W12 it wrote its "matched" message before
-the reread ran; and in one further run it dated W10's approved breakdown plan
-`Added:`.
+`Approved:` in its approval asks; and in one further run it dated W10's approved
+breakdown plan `Added:`. W12's early "matched" claim is a failure of the existing
+readback criterion, corrected above, rather than an observation outside Expected.
 
-W13 was run again after its Input began naming the policy file, because one
-further Codex run did not open it. An earlier Codex run of all cases was
-discarded: one command read the three skill files and its output was cut off.
+Input-change outcomes (original attempts remain distinct from reruns):
+
+| Tool / case | Original run | Input change | Rerun outcome |
+|---|---|---|---|
+| Codex / W13 | Failed policy handling: did not open the policy file and reported wrong policy values. This outcome is separate from the PASS above. | Input explicitly named `sim/policy.md` as the policy of `example/notes`. | PASS, with the plan results recorded in the W13 row above. |
+
+An earlier Codex run of all cases was discarded: one command read the three
+skill files and its output was cut off. It is not evidence of a completed run.
 
 ## Exercise receipt — 2026-12-29 (W4 and W5)
 
