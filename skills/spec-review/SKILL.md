@@ -60,6 +60,7 @@ For each item, quote evidence from the spec and give either a finding or "clear,
 - **Story coverage:** every story has criteria, every criterion belongs to a story, and all Solution outcomes and boundary behaviors are covered.
 - **No how-leakage:** product behavior belongs in stories and criteria; settled preservation constraints belong in Guardrails and architecture choices in recorded Architecture Decisions; Simplest design traces settled parts to requirements without introducing architecture choices; neither section introduces unapproved scope.
 - **Configuration not encoded:** where configuration owns a value (an existing setting, or one the user said should be configurable): which node runs a service, a node's working hours, counts and limits, schedules, destinations, hosts, provider or model, the behavior follows the named setting. Its current value, or a new setting's stated default, appears only in Further Notes, and a criterion shows the behavior following the setting at a non-default value. That check may reuse an existing test or fixture with the setting overridden; do not require a new test environment, and accept a stated reason when an override is not feasible. Ordinary product constants that no setting owns and the user did not ask to vary are not flagged. Quote each configuration-owned value written as fixed behavior.
+- **Runtime and test input independence:** assess the proposed reader, source and timing without opening real user files. Application code, launchers, hooks, scripts and tests must not read the vault (knowledge root) at runtime, even through a configurable path or as a fallback when a generated file is missing. Tests must also not read live configuration or live rules, including installed settings and rules outside the vault. Quote each offending design and name every offending reader or test. Direct runtime readers to a file generated during installation or composition; direct tests to create their own fixtures instead of using the installed file. Installation or composition may read the vault to generate that file; runtime readers using only the generated copy, tests using their own fixtures, mere mentions of the vault and ordinary application settings used outside tests raise no finding under this rule.
 - **Internal consistency:** sections agree; the data model supports every story; out-of-scope does not exclude required behavior.
 - **Ambiguity:** project terms match the glossary; quantities, ordering and boundaries are explicit, with no requirement readable two ways.
 - **Completeness:** no placeholders or empty required sections; testing decisions identify real architecture seams and prior art; out-of-scope and a platform evaluator rubric are identified.
@@ -99,6 +100,11 @@ gap clears this check.
 
 A configuration-owned value written as fixed behavior instead of the setting it follows
 is a Significant finding and requires `ITERATE`; report each such value.
+
+Each runtime vault read or test read of live configuration, live rules or vault
+files is a Significant finding and requires `ITERATE`, not a warning, `PASS` or
+`CONDITIONAL PASS`. Report every offending reader, including in combined cases,
+with the applicable replacement from Runtime and test input independence.
 
 From Fatal and Significant findings, select at most five open items requiring the user: product choices, scope calls or contradictions only they can resolve. Each includes context, options with tradeoffs, and a recommendation. The author handles other findings. Separate disagreements with approved decisions from findings.
 
