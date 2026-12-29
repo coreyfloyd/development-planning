@@ -21,14 +21,16 @@ Repository facts resolve independently; invalid overrides stop the affected step
 The generic tracker publishes to GitHub issues from the target repo's git remote.
 Review hosting and spec-review launch follow their personal settings bindings.
 
+Read [the feature publication contract](references/feature-publication.md) before publication or execution handoff. It applies to every feature, including one implementation child.
+
 ## Pipeline
 
 1. **Strawman.** Invoke `strawman` on every run, including when decisions already exist. Before drafting any direction that would add a module, service, controller, store, or process, ask whether an existing system can do 90% of the work. Record the systems considered, their files, reuse decision, and evidence-based reasons for non-reuse as the **Existing-systems audit**; send unresolved choices to `grilling`. Pass that audit through `grilling` and into `to-spec` with the settled direction and decisions. Then offer directions from existing context and settle the overall shape. If only one direction is sensible or the conversation settled it, use the two-line shortcut and proceed to grilling.
 2. **Grilling.** Invoke `grilling` starting from that settled direction. Work the decision frontier until it is empty, including `grilling`'s migration/cutover decisions or explicit not-applicable decisions. Carry the delivered rounds, user answers and final shared-understanding confirmation in the interview handoff. Do not write a document here. Use `grill-with-docs` when ADRs and glossary entries need updating inline, preserving the grilling question protocol.
 3. **Spec.** Invoke `to-spec` only after the interaction contract’s drafting gate passes, with the interview handoff, settled direction, directions not taken, and resolved decisions. It drafts without a second interview, then derives whether the acceptance criteria fit one ticket or several and states the consequence in one line. The user can overrule that call; take the other path without more questions.
-4. **Optional spec review and approval.** `to-spec` asks once whether the user wants a fresh `spec-review`. Only their yes permits a fresh review through the resolved spec-review launch binding. Apply Fatal and Significant findings; log Minor findings. One ticket gets approval in chat; its spec destination follows the resolved settings; several get an epic; the resolved spec location determines whether a repo file is also written. Review delivery follows the resolved review-hosting binding. Use `to-spec` §Spec approval ask on either surface. Record their answers; record approval only with explicit approval and no unchecked open questions, using the resolved tracker’s protocol.
-5. **Ticket breakdown when needed.** For several tickets, use the installed ticket-breakdown skill on the approved spec according to its invocation rules. If none is installed, draft independently demoable slices and publish them through the resolved tracker after approval. It owns vertical slices, acceptance criteria, native blocking edges and the epic's execution plan, which the user approves with the breakdown. For one ticket, the ticket body is already the binding spec, including `to-spec`'s Guardrails and per-criterion check methods; skip breakdown. When that ticket joins an existing epic, still update the epic's execution plan after approval (`to-tickets` §Execution plan).
-6. **Execution handoff.** Choose AFK or HITL with the user and hand off to `dev-execute`. Open questions go back to the user before any execution slate.
+4. **Optional spec review and approval.** `to-spec` asks once whether the user wants a fresh `spec-review`. Only their yes permits a fresh review through the resolved spec-review launch binding. Apply Fatal and Significant findings; log Minor findings. Every feature gets a parent epic containing its spec. One implementation child gets approval in chat; the resolved spec location determines whether a repo file is also written. Review delivery follows the resolved review-hosting binding. Use `to-spec` §Spec approval ask on either surface. Record their answers; record approval only with explicit approval and no unchecked open questions, using the resolved tracker’s protocol.
+5. **Ticket breakdown when needed.** For several tickets, use the installed ticket-breakdown skill on the approved spec according to its invocation rules. If none is installed, draft independently demoable slices and publish them through the resolved tracker after approval. It owns vertical slices, acceptance criteria, native blocking edges and the epic's execution plan, which the user approves with the breakdown. For one implementation child, publish that child under the approved epic with the full criteria, Source lines, Guardrails and check methods; skip further slicing, not publication or native relation verification. A one-child epic has no execution plan. When joining a larger epic, update its execution plan (`to-tickets` §Execution plan).
+6. **Execution handoff.** Choose AFK or HITL with the user and hand off to `dev-execute`. Open questions go back to the user before any execution slate. Refuse handoff until the feature publication contract passes against fresh tracker reads.
 
 ## Context before the interview
 
@@ -51,10 +53,12 @@ An architecture seam serving both Claude Code and Codex harness payloads needs a
 - The spec is the binding contract. Platform evaluators judge implementation against its acceptance criteria.
 - Missing decisions go back to grilling. The approval renderer maps the spec one-to-one; it does not re-derive it. The local-HTML default renders directly; configured handlers own any hosted-review requirements.
 
+Read [the feature publication contract](references/feature-publication.md) before publication or execution handoff. It applies to every feature, including one implementation child.
+
 ## Pipeline skill protocol
 
 State expected inputs and assumptions. Announce each phase as `[Step N — skill]`, including the ticket-count call after drafting. Stop at the user's direction choice, spec-review decision, spec approval and execution-mode choice.
 
-Track phases with the running tool’s task tools when available. Mark breakdown skipped when the spec fits one ticket.
+Track phases with the running tool’s task tools when available. Mark further slicing skipped when the spec fits one implementation child; still complete parent/child publication and coverage verification.
 
 **Data-model practice:** when a feature feeds a ranking or scoring algorithm, persist user intent as a first-class record rather than reconstructing it from structure.

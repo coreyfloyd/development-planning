@@ -7,6 +7,9 @@ Read [the shared user interaction contract](../dev-plan/references/user-interact
 or continuing from another agent’s planning handoff. It applies in Claude Code
 and Codex, including when the user is away from the terminal.
 
+Read [the feature publication contract](../dev-plan/references/feature-publication.md) before publication or execution handoff. It applies in both Claude Code and Codex.
+
+
 # To Tickets
 
 Break a plan, spec, or conversation into the **ticket breakdown**: a set of tracer-bullet vertical slices, each declaring the tickets that **block** it. Approval of the ticket breakdown authorizes publication; it does not launch implementation.
@@ -66,7 +69,7 @@ Give each ticket its **blocking edges** — the other tickets that must complete
 **Place every ticket under the resolved tracker's policy.** Before drafting, read the target repo's applicable agent/contribution instructions and issue policy, and inspect existing issues, labels, milestones, and epics. Respect required labels and approval transitions. Use the resolved `label_vocabulary` under the contract's validation rules; an explicit vocabulary that cannot satisfy repo policy blocks publication, naming its source file and entry. With the default empty vocabulary and no repo label requirements, publish without labels.
 
 - First complete the [outcome-based milestone placement](../dev-plan/references/outcome-placement.md) record: state what the user can do when the epic ships, compare open milestones in every target repository, and justify existing fit, a distinct new outcome or reasoned none. Keep epic membership based on work required to ship; related work stays out.
-- A breakdown of two or more tickets has a parent epic with native sub-issues where supported. Reuse an appropriate existing epic or include a new epic in the approved breakdown. Do not close or rescope an existing parent.
+- Every feature breakdown, including one implementation ticket, has a parent epic with verified native sub-issues. A tracker lacking native hierarchy blocks feature implementation; local drafts alone do not satisfy this gate. Reuse an appropriate existing epic or include a new epic in the approved breakdown. Do not close or rescope an existing parent.
 - GitHub does not inherit milestones. Carry the approved epic milestone to same-repository children. Ask which target-repo milestone applies for a cross-repository child; never guess from its title.
 - Every ticket changes exactly one repository. Split a slice that would change two into one ticket per repository, and give a paired change (for example, raising a pinned version after the change it pins) its own ticket blocked by the change it depends on. An epic may span repositories; a ticket may not, because a pipeline run works in one repository and native blocking links order work across repositories.
 - Use area labels and evaluation groupings when the resolved handler or target repo requires them; do not invent a private label family or board for the generic default.
@@ -158,6 +161,8 @@ When an existing ticket covers a slice, rescope it instead of creating a duplica
 4. Recheck the [outcome-based placement record](../dev-plan/references/outcome-placement.md), including approval before any new milestone creation. Refuse unsupported placement or unexplained none; read back any created milestone's actual repository-local identity. Set each ticket's milestone as the approved breakdown names it, including the epic's milestone on every sub-issue in the same repository. Read back the milestone, all required labels, and any handler-required project-board membership, and compare them to the approved breakdown. Missing required placement is an incomplete publication.
 
 The same checks apply to new and reused tickets in both tools. Local-file tracker numbering stays local; moving those tickets to GitHub requires this identity mapping and publication sequence.
+
+Before execution handoff, complete the feature publication contract against fresh native reads.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
