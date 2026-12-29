@@ -60,6 +60,12 @@ session.
 | `diagramming` | Create hand-built spatial diagrams |
 | `design-options` | Ask for a visual choice with labelled, verified pictures |
 
+Every feature retains its approved spec and recorded review choice on a parent
+epic, with one or more native implementation children. One child keeps the
+short chat-approval path and still uses epic delivery. A later split within the
+approved scope adds children to that same epic, with one final main PR per
+repository; changing approved behavior still requires approval.
+
 ## Planning settings
 
 No setup files are required. Without them, the defaults are GitHub issues in the

@@ -54,7 +54,7 @@ Draft first. From the completed acceptance criteria, decide whether one demoable
 
 The user may overrule the implementation-child count. Take the other count without further questions; both feature paths retain the parent epic. Do not trim scope to preserve the call.
 
-| | One ticket | Several tickets |
+| | One implementation child | Several implementation children |
 |---|---|---|
 | Durable spec | Epic body; also a dated repo file when configured | Epic body; also a dated repo file when spec location is a directory |
 | Review input, only on the user's yes | Scratch draft as `spec_path` | Scratch draft or configured spec file as `spec_path` |
@@ -328,3 +328,4 @@ source omits it, name any restrictions the approved spec states; only say
 Do NOT dispatch gen-{platform} or begin any implementation until:
 1. The user has decided whether `spec-review` runs; if they said yes, a fresh reviewer has checked the spec and Fatal/Significant findings are applied
 2. The user has explicitly approved through the resolved approval flow (chat with the default settings)
+3. The approved parent epic, at least one native child, complete criterion coverage and the dated review choice are published and verified under the repository's delivery policy

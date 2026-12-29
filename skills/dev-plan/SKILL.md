@@ -1,6 +1,6 @@
 ---
 name: dev-plan
-description: Feature planning pipeline — strawman → grilling → to-spec → optional spec review → approval → ticket breakdown when needed. Use for new features; dev-execute owns approved-ticket execution and bug fixes.
+description: Feature planning pipeline — strawman → grilling → to-spec → optional spec review → approval → epic and child tickets. Use for new features; dev-execute owns approved-ticket execution and bug fixes.
 ---
 
 Read [the shared user interaction contract](references/user-interaction.md) before asking for decisions
@@ -47,6 +47,10 @@ Before publishing a ticket or epic, list the repository's open milestones and ep
 An architecture seam serving both Claude Code and Codex harness payloads needs a pair of tickets, each built and tested by an agent native to that harness. Use any harness labels required by the resolved tracker. Pure logic without harness payloads needs no pairing. See `codebase-design` for architecture seam vocabulary.
 
 ## Hard rules
+
+- Every feature has one approved scope, a recorded spec-review decision, a repo-qualified parent epic and at least one native child before implementation. Missing prerequisites hold execution; labels, titles and branch prefixes are not evidence.
+- A split during implementation that preserves the approved scope adds children to the same epic and keeps one final main PR per repository. It needs no new scope approval. A change to the approved behavior still follows the existing approval rules.
+- The narrow direct routes for confirmed standalone repairs and non-feature records, directed operations, release metadata and behavior-preserving maintenance remain with their existing workflow and source authority. Feature content and repairs needed to finish a feature follow its epic.
 
 - No generator dispatch before an approved spec: strawman → grilling → to-spec → the user's optional spec-review decision → explicit approval.
 - Spec review is never automatic and never runs in the author's context. A revision needs a new yes before another pass.
