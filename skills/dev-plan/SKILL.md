@@ -53,8 +53,6 @@ An architecture seam serving both Claude Code and Codex harness payloads needs a
 - The spec is the binding contract. Platform evaluators judge implementation against its acceptance criteria.
 - Missing decisions go back to grilling. The approval renderer maps the spec one-to-one; it does not re-derive it. The local-HTML default renders directly; configured handlers own any hosted-review requirements.
 
-Read [the feature publication contract](references/feature-publication.md) before publication or execution handoff. It applies to every feature, including one implementation child.
-
 ## Pipeline skill protocol
 
 State expected inputs and assumptions. Announce each phase as `[Step N — skill]`, including the ticket-count call after drafting. Stop at the user's direction choice, spec-review decision, spec approval and execution-mode choice.

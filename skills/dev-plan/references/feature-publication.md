@@ -13,6 +13,7 @@ their existing narrow direct paths. Mixed feature content follows the feature
 path. Uncertain classification returns to the user; calling work maintenance does
 not waive scope approval. Preserve the classification and its evidence in the
 publication handoff for the execution consumer.
+Repairs required to finish an open feature belong to that feature's epic.
 
 ## Publish the approved feature
 
@@ -44,6 +45,16 @@ and compare exact repository/issue identities with the approved breakdown.
 Text links and local files do not substitute for native relations. If a reused
 issue has a different parent, preserve it and stop the affected feature handoff
 for hierarchy reconciliation; a blocking edge alone does not satisfy membership.
+If the selected tracker cannot express native membership, report that missing
+capability and hold feature implementation; do not substitute standalone tickets.
+
+Record one integration branch per touched repository and the repository delivery
+order through the repository's existing delivery policy. Children integrate into
+those branches and reach main through one completed epic PR per repository.
+Integration order does not become an issue-closure blocker when children remain
+open until the epic deploys. A later split within approved scope adds native
+children to the same epic and updates coverage, retaining the original approval
+source without another scope approval or a standalone child PR to main.
 
 ## Candidate-bound execution handoff
 
@@ -55,6 +66,17 @@ where a Temporal run already exists, read its current identity and state to avoi
 a duplicate run. Failed or unavailable reads block handoff. Refuse a new run if
 any prerequisite is absent or disagrees with that candidate. Do not claim that
 this publication check synchronously revokes running work after external edits.
+
+When the repository has an installed source-backed feature-delivery policy, use
+its structured scope writer before implementation handoff. Bind the approved
+source identity, existing approval source, review decision and its source,
+complete native child set, repository branches and order. Follow that policy's
+approved-scope hash rules, excluding execution-plan metadata as described below.
+Pending children are valid during planning; delivery supplies final candidate
+identities. The writer records existing authority and never grants approval.
+A missing or refused required writer leaves publication incomplete in either
+execution mode. Keep private authority names and paths out of public issue and
+PR text; a public child pointer may resolve a private parent via native relations.
 
 An execution-plan section is operational metadata, excluded from the approved
 scope comparison. Preserve it when updating the spec. Changing only that section
