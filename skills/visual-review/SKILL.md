@@ -49,8 +49,10 @@ approval after a handler supplies another protocol. Do not submit for the user.
 
 0. **Review receipt.** Carry the artifact's review choice onto the page. If the
    user requested `spec-review`, show its recap and applied Fatal/Significant
-   findings; if declined, show `spec review: not run (the user)`. Do not require a
-   review the user declined, or invent another review requirement for other pages.
+   findings; if declined, show `spec review: not run (the user)`.
+   On a spec approval page the user has not answered yet, show the review as one
+   of the approval choices. Do not require a review the user declined, or invent
+   another review requirement for other pages.
 1. **Approval bar at the top.** For local delivery, show the chat reply codes.
    For a configured handler, use its response affordance. Record decisions only
    after an explicit response through the selected protocol.

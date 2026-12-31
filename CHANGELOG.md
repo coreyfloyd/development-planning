@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- One approval ask after grilling: it carries the scope, criteria, test seams and
+  approval, and offers the independent spec review as a choice. The user's last
+  grilling answer is the shared-understanding confirmation, so no separate ask
+  confirms scope, a summary or "drafting only".
+- A plain go on a drafted spec is an approval. The reply then says what is
+  starting and when it lands.
+- Shared instructions for Claude Code and Codex.
+
 ## 0.1.14 — 2026-12-25
 
 - Every epic of two or more tickets gets an execution plan: order, how many run
