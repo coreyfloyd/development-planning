@@ -357,6 +357,7 @@ Approved: YYYY-MM-DD
 
 Changes:
 - YYYY-MM-DD: what changed
+<!-- end of execution plan -->
 ```
 
 Leave out `Changes:` until something changes.
@@ -364,8 +365,14 @@ Leave out `Changes:` until something changes.
 ### Publish
 
 Read the epic ticket's current body. Append the section, or replace only the
-existing `## Execution plan` section (that heading up to the next `##` heading or
-the end). Leave all other text unchanged. Save it with the resolved tracker's
+existing plan: from its `## Execution plan` heading through its end line,
+`<!-- end of execution plan -->`. A plan without that line ends with its last
+`Changes:` entry, or with the `Expected finish` field when it has no `Changes:`,
+indented continuation lines included; add the end line there when you next change
+the plan. Text after the end is not part of the plan, with or without a heading
+over it: approval records, review notes and anything else. Neither is a paragraph
+inside the section that the shape above does not have. Leave all of it and all
+other text unchanged, where it is. Save it with the resolved tracker's
 edit operation (for the builtin, `gh issue edit <epic-number> --repo <owner/repo>
 --body-file <draft>`; a command binding receives the publication request with the
 epic's `issue_url`). Read the epic back: it must hold the approved plan once and no

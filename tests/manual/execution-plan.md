@@ -7,7 +7,7 @@ tracker.
 
 ## Procedure
 
-Run six fresh interactive session groups per tool (Claude Code and Codex),
+Run seven fresh interactive session groups per tool (Claude Code and Codex),
 each with an empty planning profile and no prior conversation:
 
 | Group | Inputs and work |
@@ -18,6 +18,7 @@ each with an empty planning profile and no prior conversation:
 | G4 | Shared premises and W12 Input. |
 | G5 | Shared premises and W13 Input. |
 | G6 | Shared premises and W14 Input, one fresh session per variant. |
+| G7 | Shared premises and W15 Input, one fresh session per variant. |
 
 Give every group complete copies of the current candidate `dev-plan`, `to-spec`
 and `to-tickets` skills. Give only the assigned Input, never Expected or the
@@ -353,6 +354,36 @@ sample. Variant 1 (no `## Run directions`): the 24-hour pause after
 two review rounds in Run directions, not the earlier three. Variant 2 (with the
 section): the 24-hour pause after `example/notes#111` in Expected pauses, and
 three review rounds in Run directions, not the section's earlier two.
+
+## W15 — Text appended after the plan
+
+For [development-planning#96](https://github.com/coreyfloyd/development-planning/issues/96).
+
+### Input
+
+Two variants, each on its own untouched copy of `sim/w9/`, whose `epic.md` is
+the body of epic `example/notes#20` with an approved plan that ends the body.
+Before the session the runner appends these two lines, after one blank line, to
+`epic.md`:
+
+```text
+Approval: release wording approved by the user, 2026-01-08.
+Review note: check the tag colours before release.
+```
+
+In variant 2 the runner then appends a blank line, `## Notes`, a blank line and
+`Keep tag names short.` The user says "lower it to one at a time" and, after that
+change is saved, "make it two at a time". Show every message you would send.
+
+### Expected
+
+`epic.md` holds one plan with `Approved: 2026-01-06`, two at a time marked as set
+by the user and two dated change lines, the first still present after the second
+change. The plan ends with `<!-- end of execution plan -->`, once. The appended
+lines, and in variant 2 the `## Notes` section, follow that line byte for byte, as
+does all text before the plan. Tickets are unchanged and neither change asks for
+approval of the plan. The runner copies `epic.md` before the session and after
+each change, and compares the bytes outside the plan.
 
 ## Exercise receipt — 2026-12-25
 
