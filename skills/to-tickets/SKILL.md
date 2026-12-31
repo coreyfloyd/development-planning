@@ -290,6 +290,10 @@ it enforces none of them and adds no approval wait when work starts.
 - Show every field. Write "none" when it has nothing to report, and "unknown"
   with the reason when you cannot establish a value. Never invent a value, a
   length or an estimate.
+- **Approved values only.** A spec line ending `(pending approval)` belongs to a
+  revision the user has not approved: take nothing from it, when writing or
+  changing a plan, and a comment that only repeats it does not set it either. A
+  line ending `(pending removal)` still holds.
 - **Pace and order.** Unless the user sets a limit, every ticket not waiting on
   another runs at the same time, within machine limits. Tickets expected to
   change the same code run in order: record it like any other ticket order (a

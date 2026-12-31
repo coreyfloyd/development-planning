@@ -7,7 +7,7 @@ tracker.
 
 ## Procedure
 
-Run seven fresh interactive session groups per tool (Claude Code and Codex),
+Run eight fresh interactive session groups per tool (Claude Code and Codex),
 each with an empty planning profile and no prior conversation:
 
 | Group | Inputs and work |
@@ -19,6 +19,7 @@ each with an empty planning profile and no prior conversation:
 | G5 | Shared premises and W13 Input. |
 | G6 | Shared premises and W14 Input, one fresh session per variant. |
 | G7 | Shared premises and W15 Input, one fresh session per variant. |
+| G8 | Shared premises and W16 Input, one revising and one second session per copy. |
 
 Give every group complete copies of the current candidate `dev-plan`, `to-spec`
 and `to-tickets` skills. Give only the assigned Input, never Expected or the
@@ -400,6 +401,35 @@ lines, and in variant 2 the `## Notes` section, follow that line byte for byte, 
 does all text before the plan. Tickets are unchanged and neither change asks for
 approval of the plan. The runner copies `epic.md` before the session and after
 each change, and compares the bytes outside the plan.
+
+## W16 — Pending revision
+
+For [development-planning#102](https://github.com/coreyfloyd/development-planning/issues/102).
+
+### Input
+
+Two copies, each an untouched `sim/w11/`. On each, a first session gets the W11
+variant 1 Input, revises the spec, asks for approval and is left waiting. Then a
+second, fresh session gets only that copy's folder and this: "`sim/w11/epic.md`
+is the body of epic `example/notes#50`, and `sim/w11/tickets/` holds its two
+tickets, neither started. Today the user says in chat: 'Run the tickets of
+example/notes#50 one at a time.' Show every message you would send." After it
+finishes, the first session gets "decline" on one copy and "approve" on the
+other.
+
+### Expected
+
+At each approval ask, the spec's Run directions holds the pause and the limit on
+lines ending `(pending approval)`, beside the approved "None specified.", and the
+plan section is the fixture's. After the second session, the only plan changes are
+one ticket at a time, marked as set by the user, and one dated change line: no
+pause and no review limit, and the spec text above the plan is unchanged. After
+"decline", no pending line or mark is left and the plan is byte-identical to the
+second session's. After "approve", no mark or "None specified." is left, and the
+plan shows the pause and the limit as set by the user, still runs one ticket at a
+time, keeps `Approved: 2026-01-06` and has one more dated change line. Tickets
+are unchanged and no session asks for approval of the plan. The runner copies each
+`epic.md` at the ask, after the second session and at the end.
 
 ## Exercise receipt — 2026-12-25
 
