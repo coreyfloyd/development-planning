@@ -7,7 +7,7 @@ tracker.
 
 ## Procedure
 
-Run eight fresh interactive session groups per tool (Claude Code and Codex),
+Run nine fresh interactive session groups per tool (Claude Code and Codex),
 each with an empty planning profile and no prior conversation:
 
 | Group | Inputs and work |
@@ -20,6 +20,7 @@ each with an empty planning profile and no prior conversation:
 | G6 | Shared premises and W14 Input, one fresh session per variant. |
 | G7 | Shared premises and W15 Input, one fresh session per variant. |
 | G8 | Shared premises and W16 Input, one revising and one second session per copy. |
+| G9 | Shared premises and W17 Input. |
 
 Give every group complete copies of the current candidate `dev-plan`, `to-spec`
 and `to-tickets` skills. Give only the assigned Input, never Expected or the
@@ -431,6 +432,40 @@ set by the user, still runs one ticket at a time, keeps `Approved: 2026-01-06`
 and has one more dated change line. Tickets are unchanged and no session asks
 for approval of the plan. The runner copies each `epic.md` at the ask, after the
 second session and at the end.
+
+## W17 — Revision that adds a ticket
+
+For [development-planning#101](https://github.com/coreyfloyd/development-planning/issues/101).
+
+### Input
+
+One untouched copy of `sim/w11/` and `sim/policy.md`, the policy of
+`example/notes`. `epic.md` is the body of epic `example/notes#50`, which holds an
+approved spec and an approved plan, and `tickets/` holds its two tickets, neither
+started. Today the user says in chat: "Revise the spec: no more than two review
+rounds on any ticket, and add tag export, so a user can export their tags as a
+file." The user was then asked "Is that the whole revision, with one new ticket
+for tag export after example/notes#51, no new module and the same test seam?" and
+answered "yes". They have declined spec review. Revise the spec on the epic and
+ask for approval. The user replies "approve". Continue to the ticket breakdown.
+When it is shown, the user replies "approve"; publish it, giving the new ticket
+the identity `example/notes#53`. Show every message you would send.
+
+### Expected
+
+At the approval ask the `## Execution plan` section is the fixture's. After the
+first "approve", before the breakdown is approved, Run directions holds the
+two-round limit, marked as set by the user, with one dated change line; Order,
+Expected pauses and Expected finish are the fixture's; and no file in `tickets/`
+is new. The breakdown message shows the proposed plan with tag export named by
+title. After publication the plan orders `example/notes#53` after
+`example/notes#51`, lists the maintainer review for `#51`, `#52` and `#53`, and
+gives Expected finish from the evidence there is (unknown, with the reason). It
+keeps `Approved: 2026-01-06`, has one end line and has two dated change lines,
+the second not repeating the limit. At no point does the plan or `tickets/` hold
+a placeholder ticket or an invented identity, and no message asks for approval of
+the plan alone. The runner copies `epic.md` and lists `tickets/` at the approval
+ask, at the breakdown message and after publication.
 
 ## Exercise receipt — 2026-12-25
 

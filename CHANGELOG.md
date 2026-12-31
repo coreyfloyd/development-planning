@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Execution plans and spec revisions: approving a revision updates the fields its
+  approved inputs support at once. When the revision adds, splits or drops
+  tickets, ticket-dependent fields such as Order and Expected finish wait for the
+  approved breakdown and its published tickets.
 - Existing-systems check for every addition: planning asks whether an existing
   system can do 90% of the work before anything is added, not only for a module,
   service, controller, store or process. One shared rule covers the first
