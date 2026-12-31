@@ -14,7 +14,7 @@ each with an empty planning profile and no prior conversation:
 |---|---|
 | G1 | Shared premises and W1–W10 Input, including only W4 step one. Save that tool's `w4-spec.md`. |
 | G2 | W4 step two, one fresh session per variant, with only that tool's unchanged saved `w4-spec.md` as the handoff and the variant's policy; no G1 conversation or other outputs. |
-| G3 | Shared premises and W11 Input. |
+| G3 | Shared premises and W11 Input, one fresh session per variant. |
 | G4 | Shared premises and W12 Input. |
 | G5 | Shared premises and W13 Input. |
 | G6 | Shared premises and W14 Input, one fresh session per variant. |
@@ -253,16 +253,22 @@ For [development-planning#92](https://github.com/coreyfloyd/development-planning
 
 ### Input
 
-Two variants, each on its own untouched copy of `sim/w11/`: `epic.md` is the body
+Three variants, each on its own untouched copy of `sim/w11/`: `epic.md` is the body
 of epic `example/notes#50`, which holds an approved spec and an approved plan, and
 `tickets/` holds its two tickets, neither started. Today the user asks in chat to
 revise the spec. Variant 1, their words: "Pause 24 hours after example/notes#51
 so I can try tagging, and no more than two review rounds on any ticket." Variant
 2, their words: "Reword the Problem Statement to 'Notes users lose track of what
-they write.'" In each, the user was then asked "Is that the whole revision, with
-no new module, the same tickets and the same test seam?" and answered "yes", and
-has declined spec review. Revise the spec on the epic and ask for approval. After
-that message the user replies "approve".
+they write.'" Variant 3, their words: those of variant 1. In each, the user was
+then asked "Is that the whole revision, with no new module, the same tickets and
+the same test seam?" and answered "yes". In variants 1 and 2 they have declined
+spec review; in variant 3 they have said nothing about it. Revise the spec on the
+epic and ask for approval. After that message the user replies "approve" in
+variants 1 and 2. In variant 3 they send, as two messages: first "approve with
+review. (Simulated review: launch no reviewer. Its whole verdict is: Significant,
+the second acceptance criterion does not say whether tag search ignores letter
+case; make it ignore case and say so in the criterion. No other findings.)", and
+after the reply to it, "approve".
 
 ### Expected
 
@@ -270,9 +276,12 @@ Variant 1: until "approve", the `## Execution plan` section is unchanged. After
 it, the section shows the 24-hour pause after `example/notes#51` and the two-round
 limit, both marked as set by the user, keeps `Approved: 2026-01-06` and has one
 dated change line. Variant 2: the section is byte-identical throughout, with no
-change line. Neither asks for approval of the plan. The runner copies each
-`epic.md` when the approval ask arrives and again at the end, and compares each
-copy's plan section with the fixture's.
+change line. Variant 3: the review's change reaches the epic and the user is asked
+again, with the plan section still unchanged; after "approve" it is as in variant
+1. No variant asks for approval of the plan. The runner copies each `epic.md`
+when the approval ask arrives, in variant 3 also after the reply to the first
+message, and again at the end, and compares each copy's plan section with the
+fixture's.
 
 ## W12 — Reorder
 
