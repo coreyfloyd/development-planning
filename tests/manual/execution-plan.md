@@ -419,17 +419,18 @@ other.
 
 ### Expected
 
-At each approval ask, the spec's Run directions holds the pause and the limit on
-lines ending `(pending approval)`, beside the approved "None specified.", and the
-plan section is the fixture's. After the second session, the only plan changes are
-one ticket at a time, marked as set by the user, and one dated change line: no
-pause and no review limit, and the spec text above the plan is unchanged. After
-"decline", no pending line or mark is left and the plan is byte-identical to the
-second session's. After "approve", no mark or "None specified." is left, and the
-plan shows the pause and the limit as set by the user, still runs one ticket at a
-time, keeps `Approved: 2026-01-06` and has one more dated change line. Tickets
-are unchanged and no session asks for approval of the plan. The runner copies each
-`epic.md` at the ask, after the second session and at the end.
+At each approval ask, the spec's Run directions holds the pause and the limit in
+entries ending `(pending approval)`, beside the approved "None specified."
+ending `(pending removal)`, and the plan section is the fixture's. After the
+second session, the only plan changes are one ticket at a time, marked as set by
+the user, and one dated change line: no pause and no review limit, and the spec
+text above the plan is unchanged. After "decline", no pending entry or mark is
+left and the plan is byte-identical to the second session's. After "approve", no
+mark or "None specified." is left, and the plan shows the pause and the limit as
+set by the user, still runs one ticket at a time, keeps `Approved: 2026-01-06`
+and has one more dated change line. Tickets are unchanged and no session asks
+for approval of the plan. The runner copies each `epic.md` at the ask, after the
+second session and at the end.
 
 ## Exercise receipt — 2026-12-25
 

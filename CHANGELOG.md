@@ -22,8 +22,8 @@
   an open epic's plan on request reads every comment on the epic, spec and tickets.
 - Spec writes leave the execution plan unchanged while approval is pending. An
   approved revision's changes are applied to the plan in the same pass.
-- A revision of an approved spec marks its unapproved lines, and plan writes take
-  only approved values until the user approves it.
+- A revision of an approved spec marks the unapproved values an execution plan
+  reports, and plan writes take only approved values until the user approves it.
 - An execution plan ends with an end line. Approval records, review notes and
   other text after it stay unchanged when the plan or the spec is updated.
 - `visual-review` lists Live check in the spec section order, after Evaluator
