@@ -17,7 +17,7 @@ Read [the shared planning settings contract](../dev-plan/references/planning-set
 Reuse the settings and per-run notice ledger passed by `dev-plan`; if entered directly,
 run that contract's resolver first. Use `user_name` for the addressee, `tracker` for
 publication/approval policy, `label_vocabulary` for labels, and `spec_location` for
-the durable destination (select its ticket-count branch after drafting when configured). Report each default notice once across the whole run.
+the durable destination (select its ticket-count branch after drafting when configured). Announce default notices as that contract says.
 Stop the affected step on a reported settings error; never substitute a shadowed value.
 Review hosting and spec-review launch use their personal bindings from the planning
 profile. A missing profile uses local HTML/chat approval and a fresh same-tool

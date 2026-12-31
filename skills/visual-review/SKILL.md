@@ -19,7 +19,7 @@ one is available; for a standalone design or decision outside Git, pass the revi
 working directory as `--repo` instead. Personal-only resolution still reads the
 planning profile and defaults without requiring a repository or reading local
 repository settings there. Address the user through `user_name`.
-Report each default notice once per run. Print settings errors with their file,
+Announce default notices as that contract says. Print settings errors with their file,
 entry and cause, and stop the affected step; never use a shadowed value.
 
 If the selected hosting handler calls this skill as a rendering substep, reuse
@@ -204,7 +204,7 @@ python3 <installed-visual-review>/scripts/review_delivery.py \
 
 Pass the existing resolver result as `--settings`, including any resolved repo
 facts, and the planning profile's actual path as `--settings-file` for error
-reports. Report its notices once using the shared run ledger before invoking.
+reports. Its notices stay in the shared run ledger until announced.
 A resolution error stops the affected step before page delivery. Builtin local
 HTML returns `local_html_path` and chat approval; a command receives that path,
 `step`, `repo` and `repo_facts` as JSON on stdin, with its resolved argv and the

@@ -13,6 +13,9 @@
 - Spec review rejects designs that read the vault (knowledge root) at runtime,
   and tests that read live configuration, live rules or vault files. Each finding
   names the reader and its replacement.
+- Default notices reach you: every planning default is listed once, above the
+  questions in the first ask that waits for your answer, including an ask relayed
+  by a launching agent, and each such ask names its step.
 - Shared instructions for Claude Code and Codex.
 
 ## 0.1.15 — 2026-12-31
