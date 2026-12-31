@@ -62,8 +62,9 @@ After grilling, the next message that needs an answer is one spec approval ask. 
 carries everything the user must decide before work starts (`to-spec` §Spec approval
 ask); nothing is asked ahead of it or held back until after it.
 
-- **Approve:** a yes approves the scope and the spec together, with every
-  recommendation in the ask. Once the ask is delivered, a plain go ("move forward",
+- **Approve:** a yes approves the scope and the spec together, with the items the
+  ask lists as also accepted. It does not answer an open question or choose the
+  review. Once the ask is delivered, a plain go ("move forward",
   "do it") is that yes. A go sent before the user was shown the spec is not.
 - **Approve with review:** the review runs first. The approval stands, and is
   recorded in the tracker, once its findings are applied, unless they change scope,
