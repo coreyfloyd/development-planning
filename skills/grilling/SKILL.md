@@ -97,4 +97,4 @@ Also carry every run direction the user states at any point in planning, asked o
 not: a pause, pace, retry or review-round limit, or override, with its date and
 their words (`to-spec` §Run directions).
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. The user's last answer is the shared-understanding confirmation: hand off to `to-spec` without a separate ask to confirm scope or a summary. Standalone, end with the settled decisions; start no implementation from them.
+The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Hand off to `to-spec` with no separate confirmation (interaction contract §Interview handoff and drafting gate). Standalone, end with the settled decisions; start no implementation from them.

@@ -30,7 +30,8 @@ Otherwise select `review_hosting` before rendering:
 
 - `local-html`: write a standalone local HTML file, retain it, and provide its
   absolute path as a clickable file link. Approval happens in chat. Put reply codes
-  at the top (`APPROVE`, `APPROVE Q1B Q2A`, `CHANGES: <notes>`). No server, remote
+  at the top (`APPROVE`, `APPROVE Q1B Q2A`, `CHANGES: <notes>`; on a spec approval
+  page also `APPROVE WITH REVIEW`). No server, remote
   account, response submission endpoint or background watcher is required.
 - A skill binding: read the mapped skill's complete instructions, then use its
   rendering, hosting and approval protocol with the local HTML path and resolved
@@ -120,7 +121,7 @@ skill's **review page kit** in local and configured hosting modes alike:
 
 | Building block | Classes and contract |
 |---|---|
-| Approval bar | `.approval-bar`, `.reply-codes`: show `APPROVE`, `APPROVE Q1B Q2A`, `CHANGES: <notes>` at the top, including when a host adds response controls. Explain what approval authorizes. |
+| Approval bar | `.approval-bar`, `.reply-codes`: show `APPROVE`, `APPROVE Q1B Q2A`, `CHANGES: <notes>`, and on a spec approval page `APPROVE WITH REVIEW`, at the top, including when a host adds response controls. Explain what approval authorizes. |
 | Section tabs | `nav.toc` under the header: one link per section; `a.hot` marks a section that needs the reader's answer. |
 | Section | `.review-section`, `.pair`, `.pane`: retain the calling skill's headings and order. Mark the comparison panes `.pane.before` and `.pane.after`. |
 | Diagram frame | `.diagram-frame`: scroll horizontally on narrow screens; use labelled inline SVG with `.node`, `.group`, `.edge`, `.node-label`, `.node-sub` and `.group-label`. Color nodes and groups by kind and follow the figure with a `.legend`. |

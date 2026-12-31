@@ -2,11 +2,12 @@
 
 ## Unreleased
 
-- One approval ask after grilling: it carries the scope, criteria, test seams and
-  approval, and offers the independent spec review as a choice. The user's last
+- One approval ask after grilling: it carries the scope, criteria, approval, new
+  test seams and terms, milestone placement and execution mode, and offers the
+  independent spec review as a choice. The user's last
   grilling answer is the shared-understanding confirmation, so no separate ask
   confirms scope, a summary or "drafting only".
-- A plain go on a drafted spec is an approval. The reply then says what is
+- A plain go after that ask is an approval. The reply then says what is
   starting and when it lands.
 - Shared instructions for Claude Code and Codex.
 

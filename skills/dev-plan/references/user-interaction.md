@@ -53,19 +53,28 @@ and start drafting. Never send a separate ask to confirm the scope, a summary or
 "drafting only". Before any spec is written, `to-spec` checks that questions were
 delivered and answers settled the frontier. Missing evidence or an unresolved
 decision returns to `grilling` before drafting. Do not manufacture a question when
-approved criteria already determine its answer; record that basis and draft.
+approved criteria already determine its answer; the recorded basis is the evidence
+for that decision, also when it leaves nothing to ask.
 
 ## One approval ask
 
 After grilling, the next message that needs an answer is one spec approval ask. It
-carries the scope, the acceptance criteria, the approval and, as one of its choices,
-the independent spec review (`to-spec` §Spec approval ask).
+carries everything the user must decide before work starts (`to-spec` §Spec approval
+ask); nothing is asked ahead of it or held back until after it.
 
-A yes approves the scope and the spec together. A plain go on a drafted spec ("move
-forward", "do it") is that yes, unless an open question in the ask is unanswered; then
-ask only that question. Record the approval, start the next step in the same turn, and
-reply with what is starting now and when it lands. Never answer a yes with "approval is
-still pending".
+- **Approve:** a yes approves the scope and the spec together, with every
+  recommendation in the ask. Once the ask is delivered, a plain go ("move forward",
+  "do it") is that yes. A go sent before the user was shown the spec is not.
+- **Approve with review:** the review runs first. The approval stands, and is
+  recorded in the tracker, once its findings are applied, unless they change scope,
+  behavior or a criterion shown in the ask; then ask once more, showing only what
+  changed.
+- **Review only:** run the review, then send the ask again. This is not approval.
+- **An open question left unanswered:** ask only that question. Its answer completes
+  the approval, unless it changes scope or criteria.
+
+On approval, record it, start the next step in the same turn, and reply with what is
+starting now and when it lands. Never answer a yes with "approval is still pending".
 
 ## Other user checkpoints
 
@@ -73,17 +82,14 @@ Apply the same route and wait rule to every required user checkpoint:
 
 - The strawman direction choice and any optional screen design offer.
 - Each grilling round.
-- An offered change to ticket count or destination; spec approval, whose one ask
-  also carries the test seams and the optional spec-review choice (§One approval
+- An offered change to ticket count or destination; spec approval (§One approval
   ask); any questions raised by review or revision.
-- Breakdown approval, milestone or epic creation approval, and the choice of a
-  cross-repository milestone.
-- The execution mode choice and any remaining execution-handoff decisions.
+- Breakdown approval for several tickets, which carries any milestone or epic
+  decision the spec approval did not settle and the recommended execution mode.
 
 An informational offer such as the ticket-count override does not create a new
 mandatory approval; preserve the originating skill's rule. When the user requests
 an override, settle it before dependent publication. Never infer spec-review
-consent, spec approval, or breakdown approval from delivery or a direction pick
-made before the spec was drafted.
+consent, spec approval, or breakdown approval from delivery or a direction pick.
 If review introduces a new material design question, return it through grilling
 and settle it before revising the spec or requesting approval.

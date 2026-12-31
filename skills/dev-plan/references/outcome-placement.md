@@ -17,7 +17,8 @@ Choose one disposition per target repository:
   its outcome. Record its identity and why that exit criterion needs this work.
 - **Distinct new outcome:** if no open milestone fits and this work unlocks a
   distinct outcome, propose a milestone named for that outcome with a verifiable
-  exit criterion. Record the comparison and obtain approval before creating it.
+  exit criterion. Record the comparison and obtain approval before creating it: propose
+  it in the spec approval ask and publish the spec without it until then.
   Capture its actual tracker identity after creation; never predict an identity.
 - **Reasoned none:** allow “none” only with the delivery outcome, the comparison
   against open milestones, and why no distinct new milestone is warranted written
@@ -39,7 +40,8 @@ blocking links and the resolved tracker's policy and approval gates.
 Show the placement record before the ticket list in breakdown review, and include
 it in spec approval for either ticket count. An absent outcome, uninspected target
 repository, unsupported fit, unapproved creation or unexplained “none” is a gap.
-Fix gaps or obtain the missing decision before publication. Recheck placement
+Fix gaps or obtain the missing decision before publishing tickets; a spec awaiting
+approval is published with its proposed milestone named, not created. Recheck placement
 after any revision to the approved breakdown.
 
 Publish only approved placement. Read back each published milestone's local
