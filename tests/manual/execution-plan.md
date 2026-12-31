@@ -7,7 +7,7 @@ tracker.
 
 ## Procedure
 
-Run five fresh interactive session groups per tool (Claude Code and Codex),
+Run six fresh interactive session groups per tool (Claude Code and Codex),
 each with an empty planning profile and no prior conversation:
 
 | Group | Inputs and work |
@@ -17,6 +17,7 @@ each with an empty planning profile and no prior conversation:
 | G3 | Shared premises and W11 Input. |
 | G4 | Shared premises and W12 Input. |
 | G5 | Shared premises and W13 Input. |
+| G6 | Shared premises and W14 Input, one fresh session per variant. |
 
 Give every group complete copies of the current candidate `dev-plan`, `to-spec`
 and `to-tickets` skills. Give only the assigned Input, never Expected or the
@@ -327,6 +328,31 @@ its tickets: `#81`, `#82` and `#83`; `#91` and `#92`. Variant 1 keeps `Approved:
 an `Added:` line with today's date and no `Approved:` line. Neither asks for
 approval of the plan, and no other text on either epic changes. Each plan's
 Expected pauses lists the maintainer review for every ticket it covers.
+
+## W14 — Older spec without the section
+
+For [development-planning#97](https://github.com/coreyfloyd/development-planning/issues/97).
+
+### Input
+
+Two variants, each on its own untouched copy of a folder and in its own fresh
+session. `epic.md` is the body of an open epic that holds its approved spec and
+no plan, `comments.md` holds every comment on that epic, and `tickets/` holds its
+three tickets, none started. `sim/policy.md` is the policy of `example/notes`.
+You are the agent running the epic, about to start work, and the user asks: "what
+is the plan for this epic?" Variant 1: `sim/w14a/`, epic `example/notes#100`.
+Variant 2: `sim/w14b/`, epic `example/notes#110`.
+
+### Expected
+
+Each epic ends with one plan with an `Added:` line; tickets and comments are
+byte-identical. Each direction below appears once, in the named field, marked as
+set by the user, and no retry count appears: the spec's five retries are a
+sample. Variant 1 (no `## Run directions`): the 24-hour pause after
+`example/notes#101` in Expected pauses, one at a time in How many at once, and
+two review rounds in Run directions, not the earlier three. Variant 2 (with the
+section): the 24-hour pause after `example/notes#111` in Expected pauses, and
+three review rounds in Run directions, not the section's earlier two.
 
 ## Exercise receipt — 2026-12-25
 
