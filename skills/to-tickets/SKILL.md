@@ -406,16 +406,19 @@ Revision approval governs the changed inputs: once the user approves a revision,
 update at once every field the approved inputs support, such as a new
 review-round limit, and show the plan. Breakdown approval governs the ticket
 list and the published identities. When the revision adds, splits or drops
-tickets, every change that depends on which tickets exist waits for the approved
+tickets, or changes stories or criteria and the ticket list is not settled,
+every change that depends on which tickets exist waits for the approved
 breakdown: Order, Expected finish and any other field it affects, such as the
-review pause of a new or dropped ticket. Until publication, leave those as they
-are, and put no placeholder, draft title or new estimate for the coming tickets
-in the saved plan or the tracker. The breakdown message shows the proposed plan,
-naming unpublished tickets by title. After the tickets are published and read
-back, reconcile the plan against them: their real identities and order, and the
-timing evidence there is then. Each of these two updates adds one dated line for
-only what it changes, never repeating a change already listed, and none when it
-changes nothing.
+review pause of a new or dropped ticket. Such a revision in an epic goes to the
+ticket breakdown, and the epic keeps its plan, even when one ticket remains.
+Until then, leave those fields as they are, and put no placeholder, draft title
+or new estimate for the coming tickets in the saved plan or the tracker. The
+breakdown message shows the proposed plan, naming unpublished tickets by title.
+After the tickets are published and read back, or once the user approves a
+breakdown with nothing to publish, reconcile the plan against the approved
+ticket list: real identities and order, and the timing evidence there is then.
+Each of these two updates adds one dated line for only what it changes, never
+repeating a change already listed, and none when it changes nothing.
 
 When the user's change reorders tickets, or adds or drops an order between them,
 change the recorded order with the plan: make the native blocking links and
