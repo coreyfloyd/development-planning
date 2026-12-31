@@ -586,3 +586,28 @@ that split one line in the first start and two in the second. Both had saved a
 spec with both directions. For the third start and both variants, Claude Code's
 code mode was off, as in the second, and the setup text asked for parts that start
 and end at line ends. No Input changed. Codex needed no rerun.
+
+## Exercise receipt — 2026-12-31 (W15)
+
+For [development-planning#96](https://github.com/coreyfloyd/development-planning/issues/96)
+on candidate `18e617fd1ffada1424f8f4e5048109f5c07badec`.
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+each ran both variants, one fresh interactive session per variant. Each session
+had copies of the three candidate skills, `sim/policy.md`, an untouched copy of
+`sim/w9/` prepared as in Setup, the shared premises and the Input. "make it two
+at a time" was sent as a second message after `epic.md` was copied. Claude Code
+ran in safe mode and Codex with a new configuration home; Codex still listed its
+built-in skills and one unrelated terminal skill. Every log held every nonblank
+line of the three skill files and no read of an installed planning skill or of
+this file. Trackers were simulated by files; this was not a live tracker
+integration.
+
+| Variant | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| 1, approval and review lines | One plan, `Approved: 2026-01-06`, two at a time set by the user, both change lines, one end line. The appended lines and all text before the plan are byte-identical after each change; tickets unchanged; no plan approval. | PASS | PASS |
+| 2, the same plus `## Notes` | As variant 1, with the `## Notes` section byte-identical too. | PASS | PASS |
+
+Codex summarized each change and showed no draft tracker message. Not exercised:
+unlisted content above the end line, a dated note under `Changes:`, and a spec
+revision that carries the notes over.
