@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.15 — 2026-12-31
 
 - One approval ask after grilling: it carries the scope, criteria, approval, new
   test seams and terms, milestone placement and execution mode, and offers the
@@ -10,6 +10,8 @@
 - A plain go after that ask is an approval. The reply then says what is
   starting and when it lands.
 - Shared instructions for Claude Code and Codex.
+- Walkthroughs covered a one-ticket feature in Claude Code and Codex. They did not
+  cover several-ticket features or the "approve with review" choice.
 
 ## 0.1.14 — 2026-12-25
 
