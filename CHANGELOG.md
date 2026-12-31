@@ -20,6 +20,8 @@
 - Execution plans for older specs with no `Run directions` section take the
   user's pauses, pace and limits from the whole spec and its comments. Drafting
   an open epic's plan on request reads every comment on the epic, spec and tickets.
+- Spec writes leave the execution plan unchanged while approval is pending. An
+  approved revision's changes are applied to the plan in the same pass.
 - An execution plan ends with an end line. Approval records, review notes and
   other text after it stay unchanged when the plan or the spec is updated.
 - `visual-review` lists Live check in the spec section order, after Evaluator
