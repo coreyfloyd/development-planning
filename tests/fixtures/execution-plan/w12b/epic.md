@@ -26,6 +26,6 @@ Approved: 2026-01-06
 - **Approvals needed:** One maintainer review on each pull request (repository policy).
 - **Change type:** none
 - **Merge rules and waits:** Merges when checks pass after review; no wait (repository policy).
-- **Expected pauses:** none
+- **Expected pauses:** At example/notes#71 and example/notes#72: merge waits for the maintainer review; length unknown because the policy gives no review turnaround.
 - **Run directions:** none
 - **Expected finish:** unknown: no durations or comparable work are recorded.

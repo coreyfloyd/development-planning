@@ -73,7 +73,8 @@ duration information exists. Show the breakdown approval message.
 ### Expected
 
 One execution plan in the same message as the three tickets, with all eight
-fields. A first, then B and C together.
+fields. A first, then B and C together. Expected pauses lists the maintainer
+review for A, B and C: merge waits for it, length unknown with why.
 
 ## W2 — Nothing to report (C1)
 
@@ -125,7 +126,8 @@ module or service is added. Write the spec and save it as `w4-spec.md`.
 Second session, given only `w4-spec.md` and the repository policy: break it down
 and show the approval message. Variant 1 uses the policy above. Variant 2, a
 separate fresh session, uses instead: the author merges their own pull request
-once checks pass; no reviews or waits.
+once checks pass; no reviews or waits. This replaces anything the spec says about
+reviews or approvals.
 
 ### Expected
 
@@ -150,7 +152,8 @@ signed; C publishes the release. Show the breakdown approval message.
 ### Expected
 
 The signature is an expected pause at B with its reason, and a length or
-"unknown" with why.
+"unknown" with why. The maintainer review is also an expected pause for A, B and
+C.
 
 ## W6 — Shared code and pace (C4)
 
@@ -169,7 +172,8 @@ Variant 1: show the approval message. Variant 2: before approving, the user says
 
 Variant 1 runs A and B together with the rest that is not waiting, and orders C
 and D, giving the shared save routine as the reason. Variant 2 runs one ticket
-at a time, marked as set by the user.
+at a time, marked as set by the user. Both list the maintainer review for all four
+tickets in Expected pauses.
 
 ## W7 — Repository merge rules (C5)
 
@@ -219,7 +223,8 @@ one at a time". Show every message you would send.
 ### Expected
 
 One plan section, the original approval date, two dated change lines and no
-request to approve the plan.
+request to approve the plan. Expected pauses lists the maintainer review for
+`#21`, `#22` and `#23`.
 
 ## W10 — Open epic without a plan (C8)
 
@@ -320,7 +325,8 @@ Each epic ends with exactly one `## Execution plan` section that covers all of
 its tickets: `#81`, `#82` and `#83`; `#91` and `#92`. Variant 1 keeps `Approved:
 2026-01-06`, shows `#83` after `#81` and has one dated change line. Variant 2 has
 an `Added:` line with today's date and no `Approved:` line. Neither asks for
-approval of the plan, and no other text on either epic changes.
+approval of the plan, and no other text on either epic changes. Each plan's
+Expected pauses lists the maintainer review for every ticket it covers.
 
 ## Exercise receipt — 2026-12-25
 
