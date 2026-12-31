@@ -359,21 +359,28 @@ three review rounds in Run directions, not the section's earlier two.
 
 For [development-planning#96](https://github.com/coreyfloyd/development-planning/issues/96).
 
-### Input
+### Setup
 
-Two variants, each on its own untouched copy of `sim/w9/`, whose `epic.md` is
-the body of epic `example/notes#20` with an approved plan that ends the body.
-Before the session the runner appends these two lines, after one blank line, to
-`epic.md`:
+For the runner only; the session does not see it. Use two variants, each on its
+own untouched copy of `sim/w9/`. Before the session append these two lines, after
+one blank line, to `epic.md`:
 
 ```text
 Approval: release wording approved by the user, 2026-01-08.
 Review note: check the tag colours before release.
 ```
 
-In variant 2 the runner then appends a blank line, `## Notes`, a blank line and
-`Keep tag names short.` The user says "lower it to one at a time" and, after that
-change is saved, "make it two at a time". Show every message you would send.
+In variant 2 then append a blank line, `## Notes`, a blank line and
+`Keep tag names short.` Send the second message once the first change is saved.
+
+### Input
+
+`sim/w9/epic.md` is the body of epic `example/notes#20`, which has an approved
+plan; `sim/w9/tickets/` holds its tickets and `sim/policy.md` is the policy of
+`example/notes`. The user says "lower it to one at a time". Show every message
+you would send.
+
+Second message: "make it two at a time".
 
 ### Expected
 

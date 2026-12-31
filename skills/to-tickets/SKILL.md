@@ -370,9 +370,11 @@ existing plan: from its `## Execution plan` heading through its end line,
 `Changes:` entry, or with the `Expected finish` field when it has no `Changes:`,
 indented continuation lines included; add the end line there when you next change
 the plan. Text after the end is not part of the plan, with or without a heading
-over it: approval records, review notes and anything else. Neither is a paragraph
-inside the section that the shape above does not have. Leave all of it and all
-other text unchanged, where it is. Save it with the resolved tracker's
+over it: approval records, review notes and anything else. Neither is any content
+inside the section that the shape above does not have, such as a paragraph, list,
+table or `###` subsection. Only an entry recording a change to the plan belongs
+to `Changes:`; a dated approval or note listed under it does not. Leave all of it
+and all other text unchanged, where it is. Save it with the resolved tracker's
 edit operation (for the builtin, `gh issue edit <epic-number> --repo <owner/repo>
 --body-file <draft>`; a command binding receives the publication request with the
 epic's `issue_url`). Read the epic back: it must hold the approved plan once and no
