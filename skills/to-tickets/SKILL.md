@@ -303,10 +303,14 @@ it enforces none of them and adds no approval wait when work starts.
   when no stated rule depends on the kind of change.
 - **Pauses.** List every stop already known, such as a signing step, a spend or
   design approval, a merge wait or a pause the user set, each with its ticket,
-  reason and length. For an unknown length, explain separately what stops work
-  and what timing information is missing. For example: "At B — Get checksum
-  signed: publication waits for the maintainer's checksum signature; length
-  unknown because the policy gives no signing turnaround." A policy citation
+  reason and length. A required review or approval is a stop, routine or not,
+  when progress must wait for it, such as a maintainer review before merge: list
+  it for each ticket it holds up, and keep it in Approvals needed too. A pause
+  the user set stays listed beside it. Leave out a review that blocks nothing.
+  For an unknown length, explain separately what stops work and what timing
+  information is missing. For example: "At B — Get checksum signed: publication
+  waits for the maintainer's checksum signature; length unknown because the
+  policy gives no signing turnaround." A policy citation
   alone does not explain an unknown length. Write "none" when no stop is known,
   even where a repository rule is unstated.
 - **The user's directions.** Take each pause, pace, retry or review-round limit
