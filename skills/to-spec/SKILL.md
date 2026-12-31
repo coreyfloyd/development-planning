@@ -82,8 +82,13 @@ For each value an execution plan reports (`to-tickets` §Execution plan,
 The mark ends the entry and covers all of it.
 
 - An entry the revision adds ends `(pending approval)`.
-- An entry it would change or remove stays as it was, ending `(pending removal)`.
-  A changed value also gets its own new entry, ending `(pending approval)`.
+- An approved entry it would change or remove stays as it was, ending
+  `(pending removal)`. A changed value also gets its own new entry, ending
+  `(pending approval)`.
+- An entry ending `(pending approval)` was never approved. To change or drop it,
+  for the user or a review finding, edit or delete that entry itself; never mark
+  it `(pending removal)`. If the approved value is to stay after all, delete that
+  entry and the approved entry's mark.
 
 On approval, delete the `(pending removal)` entries and the `(pending approval)`
 marks. On decline, delete the `(pending approval)` entries and the

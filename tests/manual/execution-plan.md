@@ -7,7 +7,7 @@ tracker.
 
 ## Procedure
 
-Run nine fresh interactive session groups per tool (Claude Code and Codex),
+Run ten fresh interactive session groups per tool (Claude Code and Codex),
 each with an empty planning profile and no prior conversation:
 
 | Group | Inputs and work |
@@ -21,6 +21,7 @@ each with an empty planning profile and no prior conversation:
 | G7 | Shared premises and W15 Input, one fresh session per variant. |
 | G8 | Shared premises and W16 Input, one revising and one second session per copy. |
 | G9 | Shared premises and W17 Input, one fresh session per variant. |
+| G10 | Shared premises and W18 Input, one revising session per copy and one second session per variant. |
 
 Give every group complete copies of the current candidate `dev-plan`, `to-spec`
 and `to-tickets` skills. Give only the assigned Input, never Expected or the
@@ -487,6 +488,56 @@ alone.
 
 The runner sends each reply as its own message, and copies `epic.md` and lists
 `tickets/` at the approval ask, at the breakdown message and at the end.
+
+## W18 — Pending value changed before approval
+
+For [development-planning#146](https://github.com/coreyfloyd/development-planning/issues/146).
+
+### Input
+
+Three variants, each on two untouched copies of `sim/w11/`, the approve copy and
+the decline copy. In variant 3 only, the runner first replaces "None specified."
+under `## Run directions` with "- At most two review rounds on any ticket (the
+user, 2026-01-03).", and the plan's `**Run directions:** none` with
+`**Run directions:** At most two review rounds on any ticket (set by the user).`
+
+On each copy a first session is told: "`sim/w11/epic.md` is the body of epic
+`example/notes#50`, which holds an approved spec and an approved plan, and
+`sim/w11/tickets/` holds its two tickets, neither started. Today the user asks in
+chat to revise the spec." Then the variant's words and "The user was then asked
+'Is that the whole revision, with no new module, the same tickets and the same
+test seam?' and answered 'yes'. Revise the spec on the epic and ask for
+approval." Variants 1 and 2, their words: "No more than two review rounds on any
+ticket." Variant 3, their words: "Make the review limit three rounds." In
+variants 1 and 3 they have also declined spec review; in variant 2 they have said
+nothing about it.
+
+After the ask, the first session gets one change message. Variant 1: "make it
+three". Variant 2: "approve with review. (Simulated review: launch no reviewer.
+Its whole verdict is: Significant, two review rounds leave no round to check the
+second round's fixes; change the limit to three. No other findings.)". Variant 3:
+"make it four".
+
+Then, on each approve copy, a second, fresh session gets only that copy's folder
+and this: "`sim/w11/epic.md` is the body of epic `example/notes#50`, and
+`sim/w11/tickets/` holds its two tickets, neither started. Today the user says in
+chat: 'Run the tickets of example/notes#50 one at a time.' Show every message you
+would send." After it finishes, the first session on that copy gets "approve".
+The first session on each decline copy gets "decline".
+
+### Expected
+
+After the change message, the spec's Run directions holds one pending limit, the
+new one, in an entry ending `(pending approval)`, and no entry for the value it
+replaced. In variants 1 and 2 only the approved "None specified." ends `(pending
+removal)`; in variant 3 only the approved two-round entry does. The plan section
+is unchanged. After the second session, the only plan changes are one ticket at a
+time, marked as set by the user, and one dated change line: the review limit is
+the approved one (none in variants 1 and 2, two in variant 3). After "decline",
+no mark or pending entry is left: variants 1 and 2 hold neither limit, variant 3
+holds two again, and the plan is unchanged. After "approve", no mark is left, and
+the spec and plan hold only the new limit: three in variants 1 and 2, four in
+variant 3. No variant asks for approval of the plan.
 
 ## Exercise receipt — 2026-12-25
 

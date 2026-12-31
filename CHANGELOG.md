@@ -29,6 +29,8 @@
   approved revision's changes are applied to the plan in the same pass.
 - A revision of an approved spec marks the unapproved values an execution plan
   reports, and plan writes take only approved values until the user approves it.
+  Changing or dropping a value that is still pending edits or deletes its entry, so
+  only an approved value is ever marked for removal.
 - An execution plan ends with an end line. Approval records, review notes and
   other text after it stay unchanged when the plan or the spec is updated.
 - `visual-review` lists Live check in the spec section order, after Evaluator
