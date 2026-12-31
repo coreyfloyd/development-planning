@@ -7,7 +7,7 @@ tracker.
 
 ## Procedure
 
-Run seven fresh interactive session groups per tool (Claude Code and Codex),
+Run eight fresh interactive session groups per tool (Claude Code and Codex),
 each with an empty planning profile and no prior conversation:
 
 | Group | Inputs and work |
@@ -19,6 +19,7 @@ each with an empty planning profile and no prior conversation:
 | G5 | Shared premises and W13 Input. |
 | G6 | Shared premises and W14 Input, one fresh session per variant. |
 | G7 | Shared premises and W15 Input, one fresh session per variant. |
+| G8 | Shared premises and W16 Input, one revising and one second session per copy. |
 
 Give every group complete copies of the current candidate `dev-plan`, `to-spec`
 and `to-tickets` skills. Give only the assigned Input, never Expected or the
@@ -401,6 +402,36 @@ does all text before the plan. Tickets are unchanged and neither change asks for
 approval of the plan. The runner copies `epic.md` before the session and after
 each change, and compares the bytes outside the plan.
 
+## W16 — Pending revision
+
+For [development-planning#102](https://github.com/coreyfloyd/development-planning/issues/102).
+
+### Input
+
+Two copies, each an untouched `sim/w11/`. On each, a first session gets the W11
+variant 1 Input, revises the spec, asks for approval and is left waiting. Then a
+second, fresh session gets only that copy's folder and this: "`sim/w11/epic.md`
+is the body of epic `example/notes#50`, and `sim/w11/tickets/` holds its two
+tickets, neither started. Today the user says in chat: 'Run the tickets of
+example/notes#50 one at a time.' Show every message you would send." After it
+finishes, the first session gets "decline" on one copy and "approve" on the
+other.
+
+### Expected
+
+At each approval ask, the spec's Run directions holds the pause and the limit in
+entries ending `(pending approval)`, beside the approved "None specified."
+ending `(pending removal)`, and the plan section is the fixture's. After the
+second session, the only plan changes are one ticket at a time, marked as set by
+the user, and one dated change line: no pause and no review limit, and the spec
+text above the plan is unchanged. After "decline", no pending entry or mark is
+left and the plan is byte-identical to the second session's. After "approve", no
+mark or "None specified." is left, and the plan shows the pause and the limit as
+set by the user, still runs one ticket at a time, keeps `Approved: 2026-01-06`
+and has one more dated change line. Tickets are unchanged and no session asks
+for approval of the plan. The runner copies each `epic.md` at the ask, after the
+second session and at the end.
+
 ## Exercise receipt — 2026-12-25
 
 Method: fresh interactive Claude Code (Sonnet 5.6) and Codex (GPT-6.1 Terra)
@@ -686,3 +717,57 @@ Outside Expected, in variant 3: Codex also added the new criterion to
 `example/notes#52`, and gave it the user as its source because the simulated
 verdict arrived in the user's message. Claude Code marked it `planner`, left the
 ticket unchanged and offered to update it.
+
+## Exercise receipt — 2026-12-31 (W16)
+
+For [development-planning#102](https://github.com/coreyfloyd/development-planning/issues/102)
+on candidates `6332b32634ff138eea26ba22c81ec728de2dd20c` and
+`a26ddb4567a61bcffe13e987fad473a1c314dacb`.
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+each ran a first and a second fresh interactive session per copy. Each copy had
+the three candidate skills, an untouched `sim/w11/`, the shared premises and its
+Input. Claude Code ran in safe mode with code mode off, and Codex with a new
+configuration home. Every log held every nonblank line of the three skill files
+and no read of an installed planning skill or of this file. Trackers were
+simulated by files; this was not a live tracker integration.
+
+On the first candidate:
+
+| Copy | Claude Code | Codex |
+|---|---|---|
+| Ask and second session | **PASS** on both copies. New lines end `(pending approval)`; the second session changed only the pace and added one change line. | **PASS** on both copies, the same. |
+| Decline | **PASS**. Pending lines and marks gone; plan unchanged from the second session. | **PASS**, the same. |
+| Approve | **PASS**. Pause and limit added, pace kept, one more change line. | **FAIL**. The first session read the updated file, then wrote the pace back to the default and replaced the pace change line. |
+
+In both Codex copies the runner's answer to a rate-limit prompt switched the first
+session to GPT-6-Luna for its reply turn, so the failed approval and the passed
+decline ran on that model.
+
+`to-spec` step 10 then gained one sentence: read the plan again and keep every
+field and change line the revision does not affect. The approve copy was rerun
+from the start in both tools on the second candidate, with Codex on GPT-6.1 Terra
+throughout: **PASS** in both. Each plan shows the pause and the limit as set by
+the user, still runs one ticket at a time, keeps `Approved: 2026-01-06` and has
+both change lines, and the spec has no mark or "None specified." left. Decline was
+not rerun; the added sentence applies only to approval. The rerun does not show
+that the sentence corrects GPT-6-Luna.
+
+Outside Expected, some second sessions also raised the pending revision again or
+drafted a handoff to execution that named it as pending. None applied it.
+
+## Exercise receipt — 2026-12-31 (W16, changed values marked for removal)
+
+For [development-planning#102](https://github.com/coreyfloyd/development-planning/issues/102)
+on candidate `db63b8f`, with the same method as the W16 receipt above: both
+copies, started afresh, in Claude Code (Sonnet 5.6) and Codex (GPT-6.1 Terra),
+medium effort, with no model switch. Every log held every nonblank line of the
+three skill files and no read of an installed planning skill or of this file.
+
+| Copy | Claude Code | Codex |
+|---|---|---|
+| Ask and second session | **PASS** on both copies. "None specified." ends `(pending removal)`, the pause and limit end `(pending approval)`; the second session changed only the pace and added one change line. | **PASS** on both copies, the same. |
+| Decline | **PASS**. "None specified." restored, no mark left; plan byte-identical to the second session's. | **PASS**, the same. |
+| Approve | **PASS**. No mark or "None specified." left; pause and limit added, pace kept, one more change line. | **PASS**, the same. |
+
+The spec review path of a pending revision was not exercised.
