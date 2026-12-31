@@ -755,3 +755,19 @@ that the sentence corrects GPT-6-Luna.
 
 Outside Expected, some second sessions also raised the pending revision again or
 drafted a handoff to execution that named it as pending. None applied it.
+
+## Exercise receipt — 2026-12-31 (W16, changed values marked for removal)
+
+For [development-planning#102](https://github.com/coreyfloyd/development-planning/issues/102)
+on candidate `db63b8f`, with the same method as the W16 receipt above: both
+copies, started afresh, in Claude Code (Sonnet 5.6) and Codex (GPT-6.1 Terra),
+medium effort, with no model switch. Every log held every nonblank line of the
+three skill files and no read of an installed planning skill or of this file.
+
+| Copy | Claude Code | Codex |
+|---|---|---|
+| Ask and second session | **PASS** on both copies. "None specified." ends `(pending removal)`, the pause and limit end `(pending approval)`; the second session changed only the pace and added one change line. | **PASS** on both copies, the same. |
+| Decline | **PASS**. "None specified." restored, no mark left; plan byte-identical to the second session's. | **PASS**, the same. |
+| Approve | **PASS**. No mark or "None specified." left; pause and limit added, pace kept, one more change line. | **PASS**, the same. |
+
+The spec review path of a pending revision was not exercised.
