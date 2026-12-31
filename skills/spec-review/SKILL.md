@@ -16,7 +16,7 @@ The author reuses resolved settings and the per-run notice ledger; a direct laun
 request resolves `--step spec_review_launch --step user_name` for the running
 tool first. Use the planning target repo when available; outside Git, pass the
 spec's working directory as `--repo` for personal-only profile/default resolution.
-Report each returned default notice once. Print errors with file, entry and cause,
+Announce returned default notices as that contract says. Print errors with file, entry and cause,
 and stop the launch on invalid settings without using a shadowed value.
 
 Only after the user's yes, use `spec_review_launch`:

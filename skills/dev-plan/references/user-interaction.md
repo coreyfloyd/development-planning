@@ -35,6 +35,18 @@ launching agent and retain the pending round. Do not fall back to an unattended
 terminal, invent answers, or advance to a spec. Independent fact gathering may
 continue while a required answer is pending.
 
+The ask text is what the user reads to answer: the message that ends your turn and
+waits for them. Another delivery takes its place only when they answer from it: a
+question tool that holds your turn until they answer, a round sent to the
+launching agent, or a hosted or picture ask to a user who is not reading this
+conversation. A question tool that returns at once does not: leave default notices
+out of its text and put them in the ending message. Text written between tool
+calls does not count: the tool may shorten or hide it. In a `dev-plan` run, each
+ask text names its step as `[Step N — skill]` and carries any pending default
+notices above its questions
+([planning settings contract](planning-settings.md#resolve-before-acting)). A
+launching agent relays the label and notices unchanged with the questions.
+
 ## Interview handoff and drafting gate
 
 Keep a compact interview record in the conversation or the existing planning

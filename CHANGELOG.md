@@ -30,6 +30,9 @@
   Rubric.
 - The execution plan walkthrough states its session groups and run notes, and
   corrects one earlier Codex result from pass to fail.
+- Default notices reach you: every planning default is listed once, above the
+  questions in the first ask that waits for your answer, including an ask relayed
+  by a launching agent, and each such ask names its step.
 - Shared instructions for Claude Code and Codex.
 
 ## 0.1.15 — 2026-12-31
