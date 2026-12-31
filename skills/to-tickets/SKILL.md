@@ -316,12 +316,13 @@ it enforces none of them and adds no approval wait when work starts.
   even where a repository rule is unstated.
 - **The user's directions.** Take each pause, pace, retry or review-round limit
   and override from the spec's `## Run directions` and from anything the user has
-  said since, in this session or in a comment. When the spec has no
-  `## Run directions` section, as an older spec may not, read the whole spec and
-  all its comments for them instead. Take only what the user set, never a number
-  from an example or sample or a proposal the user did not accept; where the user
-  later changed or withdrew one, the latest statement holds. Put each in one
-  field only, marked "(set by the user)": a pause in
+  said since, in this session or in a comment on the epic, its spec or its
+  tickets. When the spec has no `## Run directions` section, as an older spec may
+  not, read the whole spec and all its comments for them in place of the section;
+  what the user has said since still counts. Take only what the user set, never a
+  number from an example or sample or a proposal the user did not accept; where
+  the user later changed or withdrew one, the latest statement holds. Put each in
+  one field only, marked "(set by the user)": a pause in
   Expected pauses, a pace in How many at once, the rest in Run directions. A
   position such as "after the fifth ticket" counts in the plan's Order field.
   Resolve it against that ordered breakdown before writing Expected pauses:
@@ -413,8 +414,9 @@ two or more tickets, with `Added: YYYY-MM-DD` (today) in place of the
 
 When someone asks for an open epic's plan, as the agent running it does when work
 next starts, show the plan it has. If it has none and has two or more tickets,
-read the epic, its spec, its tickets and their blockers and the repository policy,
-then write the section with `Added: YYYY-MM-DD` (today) in place of the
-`Approved:` line, and show it. Ask for no approval and change no ticket: no body,
-link or label. Where tickets change the same code and nothing records their order,
-state the order and its reason in the plan only.
+read the epic, its spec, its tickets and their blockers, every comment on the
+epic, spec and tickets, and the repository policy, then write the section with
+`Added: YYYY-MM-DD` (today) in place of the `Approved:` line, and show it. Ask for
+no approval and change no ticket: no body, link or label. Where tickets change
+the same code and nothing records their order, state the order and its reason in
+the plan only.
