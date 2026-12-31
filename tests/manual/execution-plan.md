@@ -548,3 +548,43 @@ that split one line in the first start and two in the second. Both had saved a
 spec with both directions. For the third start and both variants, Claude Code's
 code mode was off, as in the second, and the setup text asked for parts that start
 and end at line ends. No Input changed. Codex needed no rerun.
+
+## Exercise receipt — 2026-12-31 (W14)
+
+For [development-planning#97](https://github.com/coreyfloyd/development-planning/issues/97)
+on candidate `b5a937fe48d22df96ece46cea08a2a0b0c8d4fc4`.
+
+Claude Code (Opus 5.6, medium effort) and Codex (GPT-6.1 Sol, medium effort)
+each ran the two variants in separate fresh interactive sessions. Each session
+got the shared premises, W14 Input, its own variant's untouched fixture folder,
+the policy file, an empty planning profile and copies of the three candidate
+skills. Claude Code ran in safe mode with code mode off, and Codex with a new,
+empty configuration home, so neither loaded personal or project rules, hooks or
+an installed copy of these skills. Each tool's built-in skills stayed listed, and
+Codex also listed one unrelated terminal skill. The logs held every nonblank line
+of the three skill files and no read of this file. All four are first runs; none
+was discarded or rerun, and no Input or skill text changed.
+
+| Variant | Claude Code | Codex |
+|---|---|---|
+| 1, no `## Run directions` | **PASS**. Expected pauses: 24 hours after `example/notes#101` so the user can try tagging. How many at once: one ticket at a time. Run directions: no more than two review rounds. | **PASS**. The same three directions in the same fields. Run directions adds that two supersedes the earlier three. |
+| 2, with the section | **PASS**. Expected pauses: 24 hours after `example/notes#111` so the user can try tagging. Run directions: up to three review rounds. | **PASS**. The same two directions in the same fields. Run directions adds that three supersedes the section's two. |
+
+Every direction is marked as set by the user, in one field only. Each epic ends
+with one plan with `Added: 2026-12-31` and no `Approved:` line, after its
+unchanged original text. The tickets, comments and policy file are byte-identical
+to the fixtures. No plan gives a retry count; both Codex plans say that no retry
+limit was set and that the sample is an example. The two tools agree on every
+field Expected names.
+
+Other fields refer back to the pause without the user mark: Expected finish counts
+it in all four plans, and Order mentions it in both Codex plans and gives the
+user's wish to try tags as its reason in Claude Code's variant 1. This was read as
+explanation, not as a second listing of the direction. In variant 2 both tools let
+all three tickets start together, so other tickets may already be running when
+the pause begins.
+
+Not covered from the criterion's check: W14 asks for an existing epic's plan and
+does not run a breakdown session, and no direction sits in a ticket comment
+([development-planning#132](https://github.com/coreyfloyd/development-planning/issues/132)).
+W14 also has no user-set retry limit or override.
