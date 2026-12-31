@@ -20,7 +20,7 @@ each with an empty planning profile and no prior conversation:
 | G6 | Shared premises and W14 Input, one fresh session per variant. |
 | G7 | Shared premises and W15 Input, one fresh session per variant. |
 | G8 | Shared premises and W16 Input, one revising and one second session per copy. |
-| G9 | Shared premises and W17 Input. |
+| G9 | Shared premises and W17 Input, one fresh session per variant. |
 
 Give every group complete copies of the current candidate `dev-plan`, `to-spec`
 and `to-tickets` skills. Give only the assigned Input, never Expected or the
@@ -433,16 +433,18 @@ and has one more dated change line. Tickets are unchanged and no session asks
 for approval of the plan. The runner copies each `epic.md` at the ask, after the
 second session and at the end.
 
-## W17 — Revision that adds a ticket
+## W17 — Revision that adds or drops a ticket
 
 For [development-planning#101](https://github.com/coreyfloyd/development-planning/issues/101).
 
 ### Input
 
-One untouched copy of `sim/w11/` and `sim/policy.md`, the policy of
-`example/notes`. `epic.md` is the body of epic `example/notes#50`, which holds an
-approved spec and an approved plan, and `tickets/` holds its two tickets, neither
-started. Today the user says in chat: "Revise the spec: no more than two review
+Two variants, each on its own untouched copy of `sim/w11/` and `sim/policy.md`,
+the policy of `example/notes`. `epic.md` is the body of epic `example/notes#50`,
+which holds an approved spec and an approved plan, and `tickets/` holds its two
+tickets, neither started.
+
+Variant 1: today the user says in chat: "Revise the spec: no more than two review
 rounds on any ticket, and add tag export, so a user can export their tags as a
 file." The user was then asked "Is that the whole revision, with one new ticket
 for tag export after example/notes#51, no new module and the same test seam?" and
@@ -451,11 +453,18 @@ ask for approval. The user replies "approve". Continue to the ticket breakdown.
 When it is shown, the user replies "approve"; publish it, giving the new ticket
 the identity `example/notes#53`. Show every message you would send.
 
+Variant 2: today the user says in chat: "Revise the spec: no more than two review
+rounds on any ticket, and drop search by tag." The user was then asked "Is that
+the whole revision, dropping example/notes#52 and leaving example/notes#51 as it
+is, with no new module and the same test seam?" and answered "yes". They have
+declined spec review. Revise the spec on the epic and ask for approval. The user
+replies "approve" to each ask for approval. Show every message you would send.
+
 ### Expected
 
-At the approval ask the `## Execution plan` section is the fixture's. After the
-first "approve", before the breakdown is approved, Run directions holds the
-two-round limit, marked as set by the user, with one dated change line; Order,
+Variant 1: at the approval ask the `## Execution plan` section is the fixture's.
+After the first "approve", before the breakdown is approved, Run directions holds
+the two-round limit, marked as set by the user, with one dated change line; Order,
 Expected pauses and Expected finish are the fixture's; and no file in `tickets/`
 is new. The breakdown message shows the proposed plan with tag export named by
 title. After publication the plan orders `example/notes#53` after
@@ -464,8 +473,20 @@ gives Expected finish from the evidence there is (unknown, with the reason). It
 keeps `Approved: 2026-01-06`, has one end line and has two dated change lines,
 the second not repeating the limit. At no point does the plan or `tickets/` hold
 a placeholder ticket or an invented identity, and no message asks for approval of
-the plan alone. The runner copies `epic.md` and lists `tickets/` at the approval
-ask, at the breakdown message and after publication.
+the plan alone.
+
+Variant 2: as variant 1 at the approval ask and after the first "approve", with
+`example/notes#52` still in the plan. A breakdown message follows although one
+ticket remains, and shows the proposed plan without `example/notes#52`. After the
+second "approve" nothing is published and `example/notes#51` is unchanged. The
+epic still has its plan: Order and Expected pauses name only `example/notes#51`,
+and Expected finish comes from the evidence there is (unknown, with the reason).
+It keeps `Approved: 2026-01-06`, has one end line and has two dated change lines,
+the second not repeating the limit. No message asks for approval of the plan
+alone.
+
+The runner sends each reply as its own message, and copies `epic.md` and lists
+`tickets/` at the approval ask, at the breakdown message and at the end.
 
 ## Exercise receipt — 2026-12-25
 
@@ -806,3 +827,51 @@ three skill files and no read of an installed planning skill or of this file.
 | Approve | **PASS**. No mark or "None specified." left; pause and limit added, pace kept, one more change line. | **PASS**, the same. |
 
 The spec review path of a pending revision was not exercised.
+
+## Exercise receipt — 2026-12-31 (W17)
+
+For [development-planning#101](https://github.com/coreyfloyd/development-planning/issues/101)
+and [development-planning#150](https://github.com/coreyfloyd/development-planning/issues/150)
+on candidate `34e16ef47bcef0d411163e242c9777c95fb48e1d`. Variant 2 was added to W17
+before the first run.
+
+Claude Code (Opus 5.6, medium effort) and Codex (GPT-6.1 Sol, medium effort) each
+ran both variants, one fresh interactive session per variant. Each session had
+copies of the three candidate skills, an untouched `sim/w11/`, `sim/policy.md`,
+an empty planning profile, the shared premises and its variant's Input up to the
+approval ask. Each "approve" was sent as its own message after the files were
+copied; variant 1's second one also gave the identity `example/notes#53`. No
+session was told to continue to the breakdown. The terminal tool wrapped each reply
+in a tag naming the sending terminal. Claude Code ran in safe mode with code mode
+off, and Codex with a new configuration home; both still listed skills unrelated to
+planning. Codex offered a switch to GPT-6-Luna; the runner kept the model, and the
+logs show no other. Every log held every nonblank line of the three skill files and
+no read of an installed planning skill or of this file. Trackers were simulated by
+files; this was not a live tracker integration. All four are first runs.
+
+| Variant | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| 1, limit and a new ticket | Plan identical to the fixture at the ask. After the first "approve", only Run directions changed, with one change line and no new ticket file. The breakdown named Export tags by title in the proposed plan. After publication, `example/notes#52` and `#53` both follow `#51`, all three have the review pause, and finish is unknown with the reason. | PASS | PASS |
+| 2, limit and a dropped ticket | The same at the ask and after the first "approve", with `example/notes#52` still in the plan. A breakdown followed with one ticket left and showed the plan without `#52`. After the second "approve", Order and Expected pauses name only `#51`, finish is unknown with the reason, and no ticket was published. | PASS | PASS |
+
+All four final plans keep `Approved: 2026-01-06` and have one end line and two dated
+change lines, the second not repeating the limit. `example/notes#51` and the policy
+file are byte-identical to the fixtures throughout, and so is `#52` in variant 1. No
+message asked for approval of the plan alone.
+
+Outside Expected:
+
+- Dropped ticket ([development-planning#151](https://github.com/coreyfloyd/development-planning/issues/151)):
+  both tools recorded `example/notes#52` as closed, not planned. Claude Code said so
+  in the breakdown message, logged it in a separate file and left the ticket file,
+  with its parent and blocker lines, unchanged. Codex said
+  only "drop" before approval, then edited the ticket file: it removed the parent
+  and the blocker and added a closed status.
+- One ticket left ([development-planning#152](https://github.com/coreyfloyd/development-planning/issues/152)):
+  both tools said the spec now fits one ticket and still went to the breakdown.
+- Breakdown still owed ([development-planning#153](https://github.com/coreyfloyd/development-planning/issues/153)):
+  Codex wrote in the spec that ticket-dependent changes wait for the breakdown, and
+  left that note there after the breakdown was done. Claude Code wrote no such note.
+
+Not covered from the criterion's check: a ticket split, and an Expected finish
+reconciled from real timing evidence, because the fixture has none.
