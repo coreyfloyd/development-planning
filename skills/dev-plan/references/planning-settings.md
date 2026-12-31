@@ -80,8 +80,14 @@ skill or command uses the generic default, not any alternate mapping. An unavail
 repo binding is an error. A valid repo fact can shadow an invalid profile fact.
 
 Say each returned notice once per planning run, naming the step and its default.
-Keep that notice ledger in the conversation and pass it with the resolved settings
-to downstream skills. Print errors verbatim (file, entry, cause); stop affected
+Put them all in the first message that ends your turn and waits for the user,
+above its questions; if the run ends without waiting, use its final message. When
+a question tool does the waiting, put them in the text that tool shows. Text
+written between tool calls does not count: the tool may shorten or hide it. Add no
+message or ask to carry them, and do not cut them to meet a skill's length limit.
+Keep a notice ledger in the conversation: a notice is pending until it is in such
+a message, and only then recorded as announced. Pass the ledger with the resolved
+settings to downstream skills. Print errors verbatim (file, entry, cause); stop affected
 steps and ask for correction. Do not publish while any tracker, label vocabulary,
 or spec location error is unresolved. Other interview work may continue. Exit 2
 means at least one blocked step; do not treat it as successful resolution. `--step`

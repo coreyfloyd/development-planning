@@ -35,6 +35,11 @@ launching agent and retain the pending round. Do not fall back to an unattended
 terminal, invent answers, or advance to a spec. Independent fact gathering may
 continue while a required answer is pending.
 
+In a `dev-plan` run, each message that ends your turn and waits for the user
+names its step as `[Step N — skill]`; a label written between tool calls does not
+count. Such a message also carries any pending default notices
+([planning settings contract](planning-settings.md#resolve-before-acting)).
+
 ## Interview handoff and drafting gate
 
 Keep a compact interview record in the conversation or the existing planning

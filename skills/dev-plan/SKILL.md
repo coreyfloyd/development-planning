@@ -53,7 +53,7 @@ An architecture seam serving both Claude Code and Codex harness payloads needs a
 
 ## Pipeline skill protocol
 
-State expected inputs and assumptions. Announce each phase as `[Step N — skill]`, including the ticket-count call after drafting. Stop at the user's direction choice, spec approval and, for several tickets, breakdown approval.
+State expected inputs and assumptions. Announce each phase as `[Step N — skill]`, including the ticket-count call after drafting, and name the step again in the message that waits for the user (interaction contract §Route and wait). Stop at the user's direction choice, spec approval and, for several tickets, breakdown approval.
 
 Track phases with the running tool’s task tools when available. Mark breakdown skipped when the spec fits one ticket.
 
