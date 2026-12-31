@@ -47,27 +47,46 @@ Relay receipt alone proves delivery, not settlement. Carry this record across
 agent handoffs; a new planner must resume unanswered questions rather than assume
 an earlier agent settled them.
 
-When the frontier is empty, send the settled decisions through the same route
-and wait for the user's explicit confirmation of shared understanding. Pass that
-confirmation and its answer source with the interview record to `to-spec`.
-Before any spec is written, `to-spec` checks that questions were delivered,
-answers settled the frontier, and the user confirmed shared understanding.
-Missing evidence or an unresolved decision returns to `grilling` before drafting.
-Do not manufacture a question when approved criteria already determine its answer;
-record that basis and still obtain the user's final confirmation.
+The user's last answer that empties the frontier is their confirmation of shared
+understanding. Pass it and its answer source with the interview record to `to-spec`
+and start drafting. Never send a separate ask to confirm the scope, a summary or
+"drafting only". Before any spec is written, `to-spec` checks that questions were
+delivered and answers settled the frontier. Missing evidence or an unresolved
+decision returns to `grilling` before drafting. Do not manufacture a question when
+approved criteria already determine its answer; the recorded basis is the evidence
+for that decision, also when it leaves nothing to ask.
+
+## One approval ask
+
+After grilling, the next message that needs an answer is one spec approval ask. It
+carries everything the user must decide before work starts (`to-spec` §Spec approval
+ask); nothing is asked ahead of it or held back until after it.
+
+- **Approve:** a yes approves the scope and the spec together, with the items the
+  ask lists as also accepted. It does not answer an open question or choose the
+  review. Once the ask is delivered, a plain go ("move forward",
+  "do it") is that yes. A go sent before the user was shown the spec is not.
+- **Approve with review:** the review runs first. The approval stands, and is
+  recorded in the tracker, once its findings are applied, unless they change scope,
+  behavior or a criterion shown in the ask; then ask once more, showing only what
+  changed.
+- **Review only:** run the review, then send the ask again. This is not approval.
+- **An open question left unanswered:** ask only that question. Its answer completes
+  the approval, unless it changes scope or criteria.
+
+On approval, record it, start the next step in the same turn, and reply with what is
+starting now and when it lands. Never answer a yes with "approval is still pending".
 
 ## Other user checkpoints
 
 Apply the same route and wait rule to every required user checkpoint:
 
 - The strawman direction choice and any optional screen design offer.
-- Each grilling round and final shared-understanding confirmation.
-- Confirmation of test seams; an offered change to ticket count or destination;
-  the optional spec-review decision; spec approval and any questions raised by
-  review or revision.
-- Breakdown approval, milestone or epic creation approval, and the choice of a
-  cross-repository milestone.
-- The execution mode choice and any remaining execution-handoff decisions.
+- Each grilling round.
+- An offered change to ticket count or destination; spec approval (§One approval
+  ask); any questions raised by review or revision.
+- Breakdown approval for several tickets, which carries any milestone or epic
+  decision the spec approval did not settle and the recommended execution mode.
 
 An informational offer such as the ticket-count override does not create a new
 mandatory approval; preserve the originating skill's rule. When the user requests
