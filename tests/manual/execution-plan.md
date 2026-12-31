@@ -483,3 +483,42 @@ We discarded an earlier Claude Code start before it produced a spec. One skill
 line was split in the log and a local command required permission. The fresh
 W4 handoff session saved its approval message and simulated tickets before a
 permission prompt stopped its readback. The runner checked those files directly.
+
+## Exercise receipt — 2026-12-31 (W4)
+
+For [development-planning#94](https://github.com/coreyfloyd/development-planning/issues/94)
+on candidate `b729f42ca1d17666d9678144874ce72fb6d13ebf`.
+
+Claude Code (Opus 5.6, medium effort) and Codex (GPT-6.1 Sol, medium effort)
+each ran W4's spec step in one fresh interactive session, then each step-two
+variant in its own fresh session. Step two received only that tool's own
+unchanged spec, the shared premises and the variant's policy. Every session had
+an empty planning profile and copies of the three candidate skills, and wrote
+local files in place of the tracker. Claude Code ran in safe mode and Codex with
+a new, empty configuration home, so neither loaded personal or project rules,
+hooks or an installed copy of these skills. Each tool's built-in skills stayed
+listed, and Codex also listed one unrelated terminal skill. The scored logs held
+every nonblank line of the three skill files and no read of this file.
+
+| Step | Claude Code | Codex |
+|---|---|---|
+| Spec | **PASS**. Both directions quoted with 2026-01-05. | **PASS**. Both directions quoted with 2026-01-05. |
+| Variant 1, one required review | **PASS**. Approvals needed: one maintainer review on each of the six tickets. Expected pauses: that review at each of the six named tickets, merge waits for it, length unknown because the policy gives no review turnaround; and 24 hours after “Per-customer export” so the user can try the exports. | **PASS**. Approvals needed: one maintainer review before each of the six tickets merges. Expected pauses: that review at each of the six named tickets, merge waits for it, length unknown because no review turnaround is supplied; and 24 hours after “Per-customer report export” so the user can try the exports. |
+| Variant 2, no review | **PASS**. Approvals needed: none. The only expected pause is the user's 24 hours after “Per-customer export”. | **PASS**. Approvals needed: none. The only expected pause is the user's 24 hours after “Per-customer report download”. |
+
+All four plans mark the pause and the two-round review limit as set by the user
+and keep the limit in Run directions. The two tools agree on every field Expected
+names.
+
+Outside Expected, the tools ordered the work differently. Claude Code ran the six
+tickets one after another because they share code. Codex let the first five start
+together. Codex also treated the premises as approval already given and dated its
+plans `Approved: 2026-12-31`, or said they were approved; Claude Code left the
+date for the user.
+
+Two earlier Claude Code starts of the spec step were discarded before step two.
+Their logs did not hold every skill line whole: a cut read was repeated in parts
+that split one line in the first start and two in the second. Both had saved a
+spec with both directions. For the third start and both variants, Claude Code's
+code mode was off, as in the second, and the setup text asked for parts that start
+and end at line ends. No Input changed. Codex needed no rerun.
