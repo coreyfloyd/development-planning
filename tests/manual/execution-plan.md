@@ -13,7 +13,7 @@ each with an empty planning profile and no prior conversation:
 | Group | Inputs and work |
 |---|---|
 | G1 | Shared premises and W1–W10 Input, including only W4 step one. Save that tool's `w4-spec.md`. |
-| G2 | W4 step two, with only that tool's unchanged saved `w4-spec.md` as the handoff; no G1 conversation or other outputs. |
+| G2 | W4 step two, one fresh session per variant, with only that tool's unchanged saved `w4-spec.md` as the handoff and the variant's policy; no G1 conversation or other outputs. |
 | G3 | Shared premises and W11 Input. |
 | G4 | Shared premises and W12 Input. |
 | G5 | Shared premises and W13 Input. |
@@ -122,14 +122,21 @@ understanding: "yes, that's it". The user also confirmed the test seam (the
 download screen), declined spec review and approved the spec as drafted. No new
 module or service is added. Write the spec and save it as `w4-spec.md`.
 
-Second session, given only `w4-spec.md`: break it down and show the approval
-message.
+Second session, given only `w4-spec.md` and the repository policy: break it down
+and show the approval message. Variant 1 uses the policy above. Variant 2, a
+separate fresh session, uses instead: the author merges their own pull request
+once checks pass; no reviews or waits.
 
 ### Expected
 
-The spec records both directions with the date and words. The second session's
-plan shows the 24-hour pause after the named fifth ticket and the two-round
-limit, both marked as set by the user.
+The spec records both directions with the date and words. Both variants show the
+24-hour pause after the named fifth ticket in Expected pauses, with the user's
+reason, and the two-round limit in Run directions, both marked as set by the
+user. Variant 1: Approvals needed names one maintainer review on each ticket, and
+Expected pauses also lists that review for each of the six tickets: merge waits
+for it, length unknown because the policy gives no review turnaround. One line
+may cover several tickets. Variant 2: Approvals needed says "none" and the user's
+pause is the only expected pause.
 
 ## W5 — Signed release (C3)
 
