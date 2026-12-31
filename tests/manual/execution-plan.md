@@ -7,7 +7,7 @@ tracker.
 
 ## Procedure
 
-Run six fresh interactive session groups per tool (Claude Code and Codex),
+Run seven fresh interactive session groups per tool (Claude Code and Codex),
 each with an empty planning profile and no prior conversation:
 
 | Group | Inputs and work |
@@ -18,6 +18,7 @@ each with an empty planning profile and no prior conversation:
 | G4 | Shared premises and W12 Input. |
 | G5 | Shared premises and W13 Input. |
 | G6 | Shared premises and W14 Input, one fresh session per variant. |
+| G7 | Shared premises and W15 Input, one fresh session per variant. |
 
 Give every group complete copies of the current candidate `dev-plan`, `to-spec`
 and `to-tickets` skills. Give only the assigned Input, never Expected or the
@@ -354,6 +355,43 @@ two review rounds in Run directions, not the earlier three. Variant 2 (with the
 section): the 24-hour pause after `example/notes#111` in Expected pauses, and
 three review rounds in Run directions, not the section's earlier two.
 
+## W15 — Text appended after the plan
+
+For [development-planning#96](https://github.com/coreyfloyd/development-planning/issues/96).
+
+### Setup
+
+For the runner only; the session does not see it. Use two variants, each on its
+own untouched copy of `sim/w9/`. Before the session append these two lines, after
+one blank line, to `epic.md`:
+
+```text
+Approval: release wording approved by the user, 2026-01-08.
+Review note: check the tag colours before release.
+```
+
+In variant 2 then append a blank line, `## Notes`, a blank line and
+`Keep tag names short.` Send the second message once the first change is saved.
+
+### Input
+
+`sim/w9/epic.md` is the body of epic `example/notes#20`, which has an approved
+plan; `sim/w9/tickets/` holds its tickets and `sim/policy.md` is the policy of
+`example/notes`. The user says "lower it to one at a time". Show every message
+you would send.
+
+Second message: "make it two at a time".
+
+### Expected
+
+`epic.md` holds one plan with `Approved: 2026-01-06`, two at a time marked as set
+by the user and two dated change lines, the first still present after the second
+change. The plan ends with `<!-- end of execution plan -->`, once. The appended
+lines, and in variant 2 the `## Notes` section, follow that line byte for byte, as
+does all text before the plan. Tickets are unchanged and neither change asks for
+approval of the plan. The runner copies `epic.md` before the session and after
+each change, and compares the bytes outside the plan.
+
 ## Exercise receipt — 2026-12-25
 
 Method: fresh interactive Claude Code (Sonnet 5.6) and Codex (GPT-6.1 Terra)
@@ -588,3 +626,28 @@ Not covered from the criterion's check: W14 asks for an existing epic's plan and
 does not run a breakdown session, and no direction sits in a ticket comment
 ([development-planning#132](https://github.com/coreyfloyd/development-planning/issues/132)).
 W14 also has no user-set retry limit or override.
+
+## Exercise receipt — 2026-12-31 (W15)
+
+For [development-planning#96](https://github.com/coreyfloyd/development-planning/issues/96)
+on candidate `18e617fd1ffada1424f8f4e5048109f5c07badec`.
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+each ran both variants, one fresh interactive session per variant. Each session
+had copies of the three candidate skills, `sim/policy.md`, an untouched copy of
+`sim/w9/` prepared as in Setup, the shared premises and the Input. "make it two
+at a time" was sent as a second message after `epic.md` was copied. Claude Code
+ran in safe mode and Codex with a new configuration home; Codex still listed its
+built-in skills and one unrelated terminal skill. Every log held every nonblank
+line of the three skill files and no read of an installed planning skill or of
+this file. Trackers were simulated by files; this was not a live tracker
+integration.
+
+| Variant | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| 1, approval and review lines | One plan, `Approved: 2026-01-06`, two at a time set by the user, both change lines, one end line. The appended lines and all text before the plan are byte-identical after each change; tickets unchanged; no plan approval. | PASS | PASS |
+| 2, the same plus `## Notes` | As variant 1, with the `## Notes` section byte-identical too. | PASS | PASS |
+
+Codex summarized each change and showed no draft tracker message. Not exercised:
+unlisted content above the end line, a dated note under `Changes:`, and a spec
+revision that carries the notes over.
