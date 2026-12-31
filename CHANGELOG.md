@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- Existing-systems check for every addition: planning asks whether an existing
+  system can do 90% of the work before anything is added, not only for a module,
+  service, controller, store or process. One shared rule covers the first
+  direction, the interview, the spec and the review. A duplicate of an existing
+  feature must be revised.
+- Measurement, data collection, audit and reporting code, one-off scripts
+  included, must name the data sources that already exist and what each records.
+  Review rejects collecting data that is already recorded.
+- Spec review rejects designs that read the vault (knowledge root) at runtime,
+  and tests that read live configuration, live rules or vault files. Each finding
+  names the reader and its replacement.
+- Shared instructions for Claude Code and Codex.
+
 ## 0.1.15 — 2026-12-31
 
 - One approval ask after grilling: it carries the scope, criteria, approval, new
