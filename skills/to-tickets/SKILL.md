@@ -133,7 +133,7 @@ Ask the user:
 - Are the blocking edges correct — does each ticket only depend on tickets that genuinely block it?
 - Should any tickets be merged or split further?
 
-When the epic has two or more tickets, show its execution plan (§Execution plan) in this same message, after the tickets; approving the breakdown approves the plan.
+When the epic has two or more tickets, show its execution plan (§Execution plan) in this same message, after the tickets; approving the breakdown approves the plan. When `dev-plan` called this skill, also show the recommended execution mode (AFK or HITL); approving the breakdown accepts it.
 
 Draft list positions identify slices only within this review; they are not GitHub issue numbers. Keep them out of published GitHub dependency declarations.
 

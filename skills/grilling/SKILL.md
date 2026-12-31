@@ -62,19 +62,17 @@ Reason: an unrequested baseline-collection stage delayed implementation
 
 ## Existing-systems audit
 
-Before the first round for a direction that adds a module, service, controller,
-store, or process, produce an **Existing-systems audit**. When `dev-plan`
+**Can an existing system do 90% of this?** Apply [the shared existing-systems rule](../dev-plan/references/existing-systems.md) to every addition.
+Before the first round for a direction that adds anything, produce an **Existing-systems audit**. When `dev-plan`
 supplies its strawman audit, verify it remains applicable; when grilling runs
 standalone or it is missing, inspect the repository context and produce it here.
-Ask whether an existing system can do 90% of the work, then record the proposed
-addition; every internal system considered by name and file; which ones the
-direction reuses; and a specific observed reason for each not reused. Resolve a
+Record the addition, overlapping features and file evidence, reuse choices and supported reasons for non-reuse as required by the shared rule. Resolve a
 product choice through the normal frontier before drafting; do not defer the
 audit to `to-spec`.
 
 Carry the completed audit unchanged in the final handoff with the settled
 direction, rejected directions, and resolved decisions. If the direction adds
-none of those things, record that no existing-systems audit is required.
+nothing, record that no existing-systems audit is required. With an addition but no overlap, carry the search result instead.
 
 
 When called by `dev-plan`, build the first round on the settled direction from `strawman`. Standalone grilling does not invoke `strawman`.
@@ -97,4 +95,4 @@ Also carry every run direction the user states at any point in planning, asked o
 not: a pause, pace, retry or review-round limit, or override, with its date and
 their words (`to-spec` §Run directions).
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Hand off to `to-spec` with no separate confirmation (interaction contract §Interview handoff and drafting gate). Standalone, end with the settled decisions; start no implementation from them.

@@ -1,5 +1,46 @@
 # Changelog
 
+## Unreleased
+
+- Existing-systems check for every addition: planning asks whether an existing
+  system can do 90% of the work before anything is added, not only for a module,
+  service, controller, store or process. One shared rule covers the first
+  direction, the interview, the spec and the review. A duplicate of an existing
+  feature must be revised.
+- Measurement, data collection, audit and reporting code, one-off scripts
+  included, must name the data sources that already exist and what each records.
+  Review rejects collecting data that is already recorded.
+- Spec review rejects designs that read the vault (knowledge root) at runtime,
+  and tests that read live configuration, live rules or vault files. Each finding
+  names the reader and its replacement.
+- Execution plan pauses: a pause set by position, such as "after the fifth
+  ticket", names that ticket. An unknown length says what stops work and what
+  timing information is missing. A required review or approval that progress must
+  wait for is listed as an expected pause as well as an approval.
+- Execution plans for older specs with no `Run directions` section take the
+  user's pauses, pace and limits from the whole spec and its comments. Drafting
+  an open epic's plan on request reads every comment on the epic, spec and tickets.
+- An execution plan ends with an end line. Approval records, review notes and
+  other text after it stay unchanged when the plan or the spec is updated.
+- `visual-review` lists Live check in the spec section order, after Evaluator
+  Rubric.
+- The execution plan walkthrough states its session groups and run notes, and
+  corrects one earlier Codex result from pass to fail.
+- Shared instructions for Claude Code and Codex.
+
+## 0.1.15 — 2026-12-31
+
+- One approval ask after grilling: it carries the scope, criteria, approval, new
+  test seams and terms, milestone placement and execution mode, and offers the
+  independent spec review as a choice. The user's last
+  grilling answer is the shared-understanding confirmation, so no separate ask
+  confirms scope, a summary or "drafting only".
+- A plain go after that ask is an approval. The reply then says what is
+  starting and when it lands.
+- Shared instructions for Claude Code and Codex.
+- Walkthroughs covered a one-ticket feature in Claude Code and Codex. They did not
+  cover several-ticket features or the "approve with review" choice.
+
 ## 0.1.14 — 2026-12-25
 
 - Every epic of two or more tickets gets an execution plan: order, how many run
