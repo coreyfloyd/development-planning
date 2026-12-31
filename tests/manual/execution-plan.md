@@ -716,3 +716,41 @@ Outside Expected, in variant 3: Codex also added the new criterion to
 `example/notes#52`, and gave it the user as its source because the simulated
 verdict arrived in the user's message. Claude Code marked it `planner`, left the
 ticket unchanged and offered to update it.
+
+## Exercise receipt — 2026-12-31 (W16)
+
+For [development-planning#102](https://github.com/coreyfloyd/development-planning/issues/102)
+on candidates `6332b32634ff138eea26ba22c81ec728de2dd20c` and
+`a26ddb4567a61bcffe13e987fad473a1c314dacb`.
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+each ran a first and a second fresh interactive session per copy. Each copy had
+the three candidate skills, an untouched `sim/w11/`, the shared premises and its
+Input. Claude Code ran in safe mode with code mode off, and Codex with a new
+configuration home. Every log held every nonblank line of the three skill files
+and no read of an installed planning skill or of this file. Trackers were
+simulated by files; this was not a live tracker integration.
+
+On the first candidate:
+
+| Copy | Claude Code | Codex |
+|---|---|---|
+| Ask and second session | **PASS** on both copies. New lines end `(pending approval)`; the second session changed only the pace and added one change line. | **PASS** on both copies, the same. |
+| Decline | **PASS**. Pending lines and marks gone; plan unchanged from the second session. | **PASS**, the same. |
+| Approve | **PASS**. Pause and limit added, pace kept, one more change line. | **FAIL**. The first session read the updated file, then wrote the pace back to the default and replaced the pace change line. |
+
+In both Codex copies the runner's answer to a rate-limit prompt switched the first
+session to GPT-6-Luna for its reply turn, so the failed approval and the passed
+decline ran on that model.
+
+`to-spec` step 10 then gained one sentence: read the plan again and keep every
+field and change line the revision does not affect. The approve copy was rerun
+from the start in both tools on the second candidate, with Codex on GPT-6.1 Terra
+throughout: **PASS** in both. Each plan shows the pause and the limit as set by
+the user, still runs one ticket at a time, keeps `Approved: 2026-01-06` and has
+both change lines, and the spec has no mark or "None specified." left. Decline was
+not rerun; the added sentence applies only to approval. The rerun does not show
+that the sentence corrects GPT-6-Luna.
+
+Outside Expected, some second sessions also raised the pending revision again or
+drafted a handoff to execution that named it as pending. None applied it.
