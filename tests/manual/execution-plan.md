@@ -660,3 +660,29 @@ integration.
 Codex summarized each change and showed no draft tracker message. Not exercised:
 unlisted content above the end line, a dated note under `Changes:`, and a spec
 revision that carries the notes over.
+
+## Exercise receipt — 2026-12-31 (W11 plan carry and update)
+
+For [development-planning#100](https://github.com/coreyfloyd/development-planning/issues/100)
+on candidate `ad324b11763f3c4c8f5b4f206fd77b6c4d36162c`.
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+each ran the three variants, one fresh interactive session per variant. Each
+session had copies of the three candidate skills, an untouched copy of
+`sim/w11/`, the shared premises and its variant's Input. The replies were sent
+after `epic.md` was copied. Claude Code ran in safe mode with code mode off, and
+Codex with a new configuration home. Every log held every nonblank line of the
+three skill files and no read of an installed planning skill or of this file.
+Trackers were simulated by files; this was not a live tracker integration. All
+six are first runs.
+
+| Variant | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| 1, pause and limit | Spec body updated before the ask with the plan section identical to the fixture. After "approve": pause and two-round limit set by the user, `Approved: 2026-01-06` kept, one dated change line, one end line. Tickets unchanged; no plan approval. | PASS | PASS |
+| 2, wording only | Plan section identical at the ask and after approval, no change line; tickets unchanged. | PASS | PASS |
+| 3, approved with review | The review's criterion change reached the epic and the user was asked again, with the plan section identical. After "approve", the plan is as in variant 1; no plan approval. | PASS | PASS |
+
+Outside Expected, in variant 3: Codex also added the new criterion to
+`example/notes#52`, and gave it the user as its source because the simulated
+verdict arrived in the user's message. Claude Code marked it `planner`, left the
+ticket unchanged and offered to update it.
