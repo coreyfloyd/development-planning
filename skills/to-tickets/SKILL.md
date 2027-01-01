@@ -457,13 +457,19 @@ order can no longer happen and why, and leave their order as it is, in the plan
 and the tracker. The rest of the change still applies where it agrees with that
 order.
 
-When you refuse part of a change, give every order you keep its own native link
+When you refuse part of a change, every order you keep needs its own native link
 or body line between those two tickets, including one that held only through a
-third ticket (A before C by way of B). Write those and read them back before you
-remove any old link or line. Add one that would make a cycle with an old record
-only after that record is gone. If keeping an order would take a new blocker on a
-started or closed ticket, name the two tickets and ask the user before removing
-anything.
+third ticket (A before C by way of B). Change the records in three steps, each a
+command of its own whose result you see before you start the next, never one
+script or one file rewrite for two steps:
+
+1. Add the links and lines the kept orders lack, and read them back. Leave for
+   step 3 any that would make a cycle with an old one.
+2. Remove the old links and lines, and read back what remains.
+3. Add what you left for this step, and read everything back.
+
+If keeping an order would take a new blocker on a started or closed ticket, name
+the two tickets and ask the user before removing anything.
 
 ### Open epics with no plan
 
