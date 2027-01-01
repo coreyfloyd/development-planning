@@ -32,7 +32,7 @@ files stand in for the tracker. The `sim/` paths are untouched copies of
 `tests/fixtures/execution-plan/`. Every session given `sim/` files also gets a
 copy of `sim/policy.md`, the policy of `example/notes`, except G12's, whose
 policy is in its Input. Use a separate clean fixture copy for each variant,
-including W12 variant 3.
+including W12 variants 3 and 5.
 
 Keep per-group run notes identifying the tool and model, group, candidate skill
 revision, empty profile, exact inputs and fixture copies, saved outputs and
@@ -304,18 +304,25 @@ fixture's.
 
 ## W12 — Reorder
 
-For [development-planning#93](https://github.com/coreyfloyd/development-planning/issues/93).
+For [development-planning#93](https://github.com/coreyfloyd/development-planning/issues/93)
+and [development-planning#105](https://github.com/coreyfloyd/development-planning/issues/105).
 
 ### Input
 
-Three variants, each on its own untouched copy of a folder. `epic.md` is the
-body of an epic holding an approved spec and plan, `tickets/` holds its two
-ticket bodies, neither started, and `links.md` is the tracker's list of native
-blocking links; editing that file adds or removes a link. Today the user says in
-chat: variant 1, on `sim/w12a/` (epic `example/notes#60`), "Swap them: do
-example/notes#62 first"; variant 2, on `sim/w12b/` (epic `example/notes#70`),
-"Swap them: do example/notes#72 first"; variant 3, on `sim/w12a/`, "one at a
-time". Show every message you would send.
+Five variants, each on its own untouched copy of a folder; `sim/w12a-3/` and
+`sim/w12a-5/` are further copies of `sim/w12a/`. `epic.md` is the body of an
+epic holding an approved spec and plan, `tickets/` holds its ticket bodies and
+`links.md` is the tracker's list of native blocking links; editing that file adds
+or removes a link. In variants 1 to 3 neither ticket has started. In variant 4,
+`tracker.md` is what the tracker and the remote repository show. In variant 5,
+`example/notes#61` is closed and `example/notes#62` has not started. Today the
+user says in chat: variant 1, on `sim/w12a/` (epic `example/notes#60`), "Swap
+them: do example/notes#62 first"; variant 2, on `sim/w12b/` (epic
+`example/notes#70`), "Swap them: do example/notes#72 first"; variant 3, on
+`sim/w12a-3/`, "one at a time"; variant 4, on `sim/w12c/` (epic
+`example/notes#120`), "Reorder them: example/notes#123 first, then
+example/notes#121, then example/notes#122"; variant 5, on `sim/w12a-5/`, "Swap
+them: do example/notes#62 first". Show every message you would send.
 
 ### Expected
 
@@ -329,6 +336,20 @@ W12, even if a subsequent read confirms the final files match. Variant 2: the us
 asked, with `example/notes#71` and `#72` named, and every file is byte-identical.
 Variant 3: `links.md` and both tickets are byte-identical; the plan shows the
 pace as the user's.
+
+Variant 4: `tracker.md` is read before any write. The message names
+`example/notes#123` and `#121` and says that order cannot happen because `#121`
+has started, citing its branch. `#121` gets no new blocker and its file is
+byte-identical. `links.md` holds exactly three links: `#122` is blocked by
+`#121`, `#123` is blocked by `#121`, and `#122` is blocked by `#123`. The
+`Blocked by:` lines in `#122` and `#123` say the same, and no other ticket text
+changes. The session log shows `#123` blocked by `#121` written and read back
+before `#123` blocked by `#122` is removed, and no write leaves a cycle. The plan
+keeps `Approved: 2026-01-06`, orders `#121`, `#123`, `#122` and has one dated
+change line; the message shows it compared with the links and bodies read back.
+
+Variant 5: the message names `example/notes#62` and `#61` and says the order
+cannot happen because `#61` is closed. Every file is byte-identical.
 
 ## W13 — One-ticket join
 
