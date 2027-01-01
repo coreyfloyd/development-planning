@@ -1006,7 +1006,7 @@ approved value after all, and a one-ticket spec.
 ## Exercise receipt — 2026-12-31 (W18, review-finding sources)
 
 For [development-planning#154](https://github.com/coreyfloyd/development-planning/issues/154)
-on candidate `43eaf2a`.
+on candidate `bd3af16`.
 
 Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
 each ran ten revising sessions, one per copy, and one fresh second session for
@@ -1016,23 +1016,25 @@ Input. Claude Code ran in safe mode with code mode off, and Codex with a new
 configuration home. All 26 session logs held every nonblank line of the three
 skill files and no read of an installed planning skill or of this file. Trackers
 were simulated by files; this was not a live tracker integration. All are first
-runs.
+runs on this candidate.
 
-| Variant | Observed in both tools | Claude Code | Codex |
+| Variant | Observed | Claude Code | Codex |
 |---|---|---|---|
 | 1, user changes a pending limit | One pending three-round entry with today's date and "make it three". Second session took neither limit. Decline: neither limit. Approve: only three. | PASS | PASS |
-| 2, review finding changes it | Asked about the limit before recording approval; the two-round entry was unchanged until the answer. Second session took neither limit. Approve and hold copies: the entry gave today's date and the user's answer, on the hold copy before and after approval. Decline: neither limit. | PASS | PASS |
+| 2, review finding changes it | Asked about the limit with no approval recorded; the two-round entry was unchanged until the answer. Second session took neither limit. Approve and hold copies: the entry gave today's date and the user's answer. After the hold reply it was still pending with no approval recorded. Decline: neither limit. | PASS | PASS |
 | 3, approved limit changed twice | One pending four-round entry with today's date and "make it four". Second session kept two. Decline: two restored. Approve: only four. | PASS | PASS |
-| 4, review finding changes a pending criterion | The criterion read `Source: planner`, still pending, and approval was asked again. After "approve" it still read `Source: planner`. | PASS | PASS |
+| 4, review finding changes a pending criterion | The criterion read `Source: planner`, was shown verbatim in a new approval ask, and after "approve" still read `Source: planner` with no mark. | PASS | FAIL on mark place and `tickets/`, below |
 | 5, pending entry dropped | No two-round entry; "None specified." with no mark. | PASS | PASS |
 | 6, approved value kept after all | No three-round entry; the two-round entry unmarked with its 2026-01-03 date. | PASS | PASS |
 
-The hold copy was added to Input after the first runs, because the answer to the
-limit question on the approve copies completed the approval and left no saved
-spec with the answer still pending. It ran on the same candidate. Expected first
-said `tickets/` was unchanged on every copy; in variant 4 both tools added the
-approved criterion to a ticket with `Source: planner`, which the approval
-handoff calls for, so that line now allows it. `tickets/` matches the fixture on
-the other copies. On the hold copy Claude Code quoted "make it three" and Codex
-the user's whole reply. Not exercised: a finding that drops a run direction, a
-user-stated value in a finding, and a one-ticket spec.
+In variant 4 Codex put `(pending approval)` on the criterion's first line, before
+its `Check:` and `Source:` lines, from the first ask on. After "approve" it also
+reworded one ticket's description and copied the approved criteria, with their own
+sources, into both tickets. Claude Code added only the new criterion to one
+ticket. `tickets/` matches the fixture on the other copies. Neither point changed
+a source. Not exercised: a finding that adds or drops a run direction, a value the
+user states or accepts within a finding, a finding that only rewords a criterion
+or its `Check:`, and a one-ticket spec.
+
+An earlier run on candidate `43eaf2a` passed all six variants in both tools. It
+was rerun after review changed the rules.
