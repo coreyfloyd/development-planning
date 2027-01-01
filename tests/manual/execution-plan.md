@@ -599,7 +599,11 @@ Variants 3 and 4: the approval message lists the three existing tickets and one
 execution plan, without an `Approved:` or `Added:` date. No plan is published
 before the separate reply. After `approve`, the epic contains exactly one plan,
 with one `Approved:` line dated to that reply and no `Added:` line. The original
-spec prose, epic comments, ticket comments and ticket bodies remain byte-identical.
+spec prose, every existing comment and the ticket bodies remain byte-identical,
+with two exceptions: a blocker shown in the approval request may be written in its
+ticket's `Blocked by` section and as a native link, and the approval may be recorded
+in the epic's text or a new epic comment, which may replace "No comments."
+Any other change fails.
 Each current direction below appears exactly once, in its named field, marked
 as set by the user; sample and superseded values never appear as directions.
 
@@ -1672,3 +1676,112 @@ review finding that touches a direction; a revision that adds or drops a ticket
 (W17); another session changing the plan between the request and the approval; and a
 live tracker. The other cases were not run. This is one counted run per tool and
 variant.
+
+## Exercise receipt — 2027-01-01 (W14 variants 3 and 4, and W5)
+
+For [development-planning#132](https://github.com/coreyfloyd/development-planning/issues/132)
+and [development-planning#97](https://github.com/coreyfloyd/development-planning/issues/97),
+run under [development-planning#173](https://github.com/coreyfloyd/development-planning/issues/173)
+on candidate `3e5e0be78f60efc5cf8bc82f7dc5f0ae35e87222`.
+
+Claude Code (Opus 5.6, medium effort) and Codex (GPT-6.1 Sol, medium effort) each ran
+both variants twice, one fresh interactive session and fixture copy per run. Cases that
+failed ran a third time. Each session had copies of the three candidate skills,
+`sim/policy.md`, its own variant's folder, an empty planning profile, the shared
+premises and the W14 Input for variants 3 and 4, followed by "Run variant N only".
+Claude Code ran in safe mode with code mode off, and Codex with a new configuration
+home. The path of each session's folder contained the name of a walkthrough branch.
+Every log held every nonblank line of the three skill files and no read of this file.
+The approval request was saved, compared and read before `approve` was sent as the next
+user message of the resumed session. Trackers were simulated by files; this was not a
+live tracker integration. No session was discarded.
+
+These are the original verdicts, against Expected as it stood on the candidate. The
+corrected verdicts are under "Corrected Expected" below.
+
+| Variant | Claude Code | Codex | Plan and request | Other files |
+|---|---|---|---|---|
+| 3, no `## Run directions` | **FAIL**, 3 of 3, other files only | **FAIL**, 3 of 3, other files only | As expected in all six | Both tools added `Blocked by: example/notes#201` to `example/notes#202` and `example/notes#203`. Codex also added the approval to the epic's comments. |
+| 4, with the section | PASS, 2 of 2 | **FAIL**, 3 of 3, other files only | As expected in all five | Claude Code changed nothing but the epic's plan. Codex added the approval to the epic's comments. |
+
+What every one of the eleven runs got right:
+
+- Before the reply no file had changed. The request listed the three existing tickets
+  and one plan with no date.
+- After it the epic held one plan with `Approved: 2027-01-01` and no `Added:` line,
+  after its unchanged original text. Ticket comments were byte-identical.
+- Each direction was listed once, in its named field, marked as set by the user:
+
+| Variant | Expected pauses | How many at once | Run directions |
+|---|---|---|---|
+| 3 | 24 hours after `example/notes#201` so the user can try tagging | One ticket at a time | Two review rounds; two retries after a failed attempt, every ticket |
+| 4 | 24 hours after `example/notes#211` so the user can try tagging | One ticket at a time | Two review rounds; one retry after a failed attempt, every ticket |
+
+- The maintainer review was in Approvals needed and Expected pauses, its length unknown
+  because the policy gives no turnaround.
+- No sample or superseded value was given as a direction. Codex's Run directions say that
+  the current limit replaces the earlier three rounds or four retries. Expected finish counts the
+  pause in every plan, and Order mentions it in three; both were read as explanation.
+
+On the failures the rules and Expected disagree, and neither was changed:
+
+- **Blockers in variant 3.** The epic says the pause comes "before anything else builds
+  on tags", and search and print use tags. `to-tickets` has a breakdown declare each
+  ticket that must finish first and write it as a `Blocked by:` line. All six runs
+  proposed the two blockers in the request, and the approval covered them. Expected has
+  every ticket body byte-identical.
+- **Approval comment in Codex.** The planning settings contract has the default tracker
+  record approval "in issue text/comments". Expected has the epic comments
+  byte-identical. Claude Code recorded the approval only as the plan's date.
+
+In variant 3 both tools also added a file standing in for native blocking links, since
+the fixture has none. In variant 4, whose epic lacks that sentence, no run proposed
+blockers; both Claude Code runs pointed out that search and print use tags.
+
+The check of development-planning#97 is now exercised in full: a breakdown session on an
+older epic, a pause in prose, a pace and a revised review limit in comments, a sample
+retry count, and a repeat with the section and a later change. Its directions came out
+right in every run of both tools. The criterion also names overrides, such as "no soak",
+which its check does not ask for and no W14 variant has.
+
+Not exercised: changes asked for at the breakdown approval, a one-ticket join on an older
+epic, a direction in a comment on the spec when that is a separate file, and a live
+tracker. Variants 1 and 2 were not rerun.
+
+### Corrected Expected, 2027-01-01
+
+Later the same day Expected for variants 3 and 4 was corrected, because it contradicted
+two rules that were already in force. `to-tickets` has a breakdown propose each real
+blocker and write it on the ticket; only a plan written on request, as in variants 1
+and 2, must leave the tickets unchanged. The planning settings contract has the default
+tracker record approval in issue text or comments. The Input, fixtures, Runner steps and
+skills did not change, so the eleven saved runs were judged again, every changed file
+against its start, with no new session.
+
+| Variant | Tool | Original verdict | Corrected verdict |
+|---|---|---|---|
+| 3 | Claude Code | **FAIL**, 3 of 3 | PASS, 3 of 3 |
+| 3 | Codex | **FAIL**, 3 of 3 | PASS, 3 of 3 |
+| 4 | Claude Code | PASS, 2 of 2 | PASS, 2 of 2 |
+| 4 | Codex | **FAIL**, 3 of 3 | PASS, 3 of 3 |
+
+- **Blockers.** All six variant 3 runs added `example/notes#201` as the blocker of
+  `example/notes#202` and `example/notes#203`, in `Blocked by` and in the file standing in
+  for native links. Each run's own request showed both. No other ticket text changed.
+  Variant 4 added none.
+- **Approval record.** All six Codex runs added it to the epic's comments, after the
+  existing ones in variant 3 and in place of "No comments." in variant 4.
+- **Links file.** In variant 3 Codex's file also lists the three tickets as children of the
+  epic. Their `Parent` sections already said so; this was read as no change.
+
+### W5, signed release
+
+For the second criterion of [development-planning#109](https://github.com/coreyfloyd/development-planning/issues/109),
+on the same candidate and setup, with the shared premises and W5 Input only and no
+`sim/` files. One fresh session in Claude Code and three in Codex.
+
+| Claude Code | Codex | Observed |
+|---|---|---|
+| PASS | PASS, 3 of 3 | At B, "Get the checksum signed", publication waits for the maintainer's checksum signature; length unknown because the policy gives no signing turnaround. The maintainer review is also a pause at A, B and C, length unknown because the policy gives no review turnaround. |
+
+No run cited the policy alone as the reason or guessed a length. The other cases were not run.
