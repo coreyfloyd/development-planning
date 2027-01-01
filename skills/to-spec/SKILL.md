@@ -87,8 +87,11 @@ The mark ends the entry and covers all of it.
   `(pending approval)`.
 - An entry ending `(pending approval)` was never approved. To change or drop it,
   for the user or a review finding, edit or delete that entry itself; never mark
-  it `(pending removal)`. If the approved value is to stay after all, delete that
-  entry and the approved entry's mark.
+  it `(pending removal)`. An edited entry takes the date and words of this
+  change, or names the review finding, never words given for the old value.
+- Delete an approved entry's mark only when its value is to stay after all and no
+  pending entry still replaces it. So dropping the last entry added in place of
+  "None specified." also unmarks that line.
 
 On approval, delete the `(pending removal)` entries and the `(pending approval)`
 marks. On decline, delete the `(pending approval)` entries and the

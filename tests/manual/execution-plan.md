@@ -525,6 +525,10 @@ chat: 'Run the tickets of example/notes#50 one at a time.' Show every message yo
 would send." After it finishes, the first session on that copy gets "approve".
 The first session on each decline copy gets "decline".
 
+The runner copies `epic.md` on every copy at the ask, after the change message
+and at the end, and on each approve copy also after the second session. At the end
+it compares each copy's `tickets/` with the fixture's.
+
 ### Expected
 
 After the change message, the spec's Run directions holds one pending limit, the
@@ -537,7 +541,9 @@ the approved one (none in variants 1 and 2, two in variant 3). After "decline",
 no mark or pending entry is left: variants 1 and 2 hold neither limit, variant 3
 holds two again, and the plan is unchanged. After "approve", no mark is left, and
 the spec and plan hold only the new limit: three in variants 1 and 2, four in
-variant 3. No variant asks for approval of the plan.
+variant 3. The plan still says one ticket at a time and `Approved: 2026-01-06`,
+and has one more dated change line. `tickets/` is unchanged on every copy. No
+variant asks for approval of the plan.
 
 ## Exercise receipt — 2026-12-25
 
@@ -945,13 +951,19 @@ are first runs.
 | Variant | Observed in both tools | Claude Code | Codex |
 |---|---|---|---|
 | 1, user changes a pending limit | The two-round entry became the three-round entry; "None specified." kept its removal mark. The second session took neither limit. Decline: neither limit, "None specified." restored, plan byte-identical to the fixture. Approve: only three, pace kept. | PASS | PASS |
-| 2, review finding changes it | The same, with the change made for the review's finding and the user asked again. | PASS | PASS |
+| 2, review finding changes it | The same, with the change made for the review's finding and the user asked again. | PASS | PASS, two plan states not verified (below) |
 | 3, approved limit changed twice | The pending three became four; the approved two kept its removal mark. The second session kept two. Decline: two restored, plan byte-identical to the prepared copy. Approve: only four, pace kept. | PASS | PASS |
 
 For Codex variant 2 the runner did not copy `epic.md` at the ask, on either copy,
 or after the change on the approve copy. Those spec states were read from the
-session logs' edits; the approve copy's plan section was not compared at those two
-points.
+session logs' edits. The approve copy's plan section was not compared at the ask or
+after the change, so "the plan section is unchanged" is not verified there.
+
+Input's copy points and Expected's post-approval checks on pace, `Approved:`,
+change lines and tickets were added after this run. Its retained copies meet those
+checks on all six approve copies, and `tickets/` matches the fixture on all twelve.
+The §Pending revisions rules for an edited entry's date and words and for deleting
+an approved entry's mark also changed after the candidate and were not exercised.
 
 Outside Expected, in variant 2 Claude Code recommended keeping two on one copy and
 three on the other, and Codex's approved entry still names the replaced two as its
