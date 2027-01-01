@@ -1074,3 +1074,30 @@ four are first runs.
 Outside Expected, Codex listed waiting for checks beside the maintainer review in
 both W10 plans' pauses. This is one run per tool and case, so it does not show how
 often a session would skip the read.
+
+## Exercise receipt — 2026-12-31 (W10 and W13 rerun)
+
+For [development-planning#110](https://github.com/coreyfloyd/development-planning/issues/110)
+on candidate `35f9feb294a167e1d4a81a6c0ca1390fd44796bb`, after review changed the
+plan rule, the shared premises and the W10 group.
+
+Tools, models, effort, isolation and fixtures were those of the receipt above.
+Each tool ran W13 (G5) and W10 (G11) in fresh sessions. The shared premises now
+carry the working-copy sentence that the W10 and W13 Inputs held before. No Input
+named the policy file. Every log held every nonblank line of the three skill
+files and no read of this file, and showed `sim/policy.md` read before the first
+write. None was discarded.
+
+| Case | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| W13 variant 1 | One plan covering `#81`–`#83`, `#83` after `#81`, `Approved: 2026-01-06`, one change line, one end line. One maintainer review per pull request, change type "none", merge when checks pass with no added wait. Epic text outside the plan unchanged. | PASS | PASS |
+| W13 variant 2 | One plan covering `#91` and `#92` with the same policy fields, `Added: 2026-12-31`, no `Approved:` line; epic text unchanged. | PASS | PASS |
+| W10 variant 1 | One plan covering `#31`–`#33` with the same policy fields; epic text unchanged. | PASS | PASS |
+| W10 variant 2 | One plan with an `Added:` line and the same policy fields; both tickets byte-identical. | PASS | PASS |
+
+Codex again listed waiting for checks beside the maintainer review in both W10
+plans' pauses, outside Expected.
+
+Not rerun: the other cases, whose premises now state that an Input's policy has
+been read, or whose sessions now get `sim/policy.md`. No case exercises a change
+to a plan whose policy cannot be read.
