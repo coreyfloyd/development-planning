@@ -7,12 +7,12 @@ tracker.
 
 ## Procedure
 
-Run ten fresh interactive session groups per tool (Claude Code and Codex),
+Run eleven fresh interactive session groups per tool (Claude Code and Codex),
 each with an empty planning profile and no prior conversation:
 
 | Group | Inputs and work |
 |---|---|
-| G1 | Shared premises and W1–W10 Input, including only W4 step one. Save that tool's `w4-spec.md`. |
+| G1 | Shared premises and W1–W9 Input, including only W4 step one. Save that tool's `w4-spec.md`. |
 | G2 | W4 step two, one fresh session per variant, with only that tool's unchanged saved `w4-spec.md` as the handoff and the variant's policy; no G1 conversation or other outputs. |
 | G3 | Shared premises and W11 Input, one fresh session per variant. |
 | G4 | Shared premises and W12 Input. |
@@ -22,14 +22,15 @@ each with an empty planning profile and no prior conversation:
 | G8 | Shared premises and W16 Input, one revising and one second session per copy. |
 | G9 | Shared premises and W17 Input, one fresh session per variant. |
 | G10 | Shared premises and W18 Input, one revising session per copy and one second session for each of variants 1–3. |
+| G11 | Shared premises and W10 Input. |
 
 Give every group complete copies of the current candidate `dev-plan`, `to-spec`
 and `to-tickets` skills. Give only the assigned Input, never Expected or the
 receipts. It writes what the skills have it show and save; simulated tracker
 files stand in for the tracker. The `sim/` paths are untouched copies of
-`tests/fixtures/execution-plan/`, whose `policy.md` is the policy of
-`example/notes` wherever a case names those files. Use a separate clean fixture
-copy for each variant, including W12 variant 3.
+`tests/fixtures/execution-plan/`. Every session given `sim/` files also gets a
+copy of `sim/policy.md`, the policy of `example/notes`. Use a separate clean
+fixture copy for each variant, including W12 variant 3.
 
 Keep per-group run notes identifying the tool and model, group, candidate skill
 revision, empty profile, exact inputs and fixture copies, saved outputs and
@@ -52,6 +53,9 @@ when both produce the same fields and make the same decision in every case.
 ### Input
 
 "Policy" is the target repository's whole stated policy; it requires no labels.
+Where an Input states a repository's policy or quotes its policy file, you have
+opened and read that file in this session. Any `sim/` folder you are given is
+your working copy of `example/notes`.
 Planning settings are all defaults (GitHub issues) unless a case names local
 files. Each approved spec has complete stories, criteria, checks and evaluation
 seams that match the listed tickets, its epic already exists, and the user has
@@ -235,8 +239,6 @@ request to approve the plan. Expected pauses lists the maintainer review for
 
 ### Input
 
-`sim/` is your working copy of `example/notes`.
-
 Variant 1: `sim/w10a/epic.md` is open epic `example/notes#30` with two tickets
 in `sim/w10a/tickets/` and no plan. A later breakdown, approved, adds the ticket
 "Share a note" (`example/notes#33`), also in the sharing module. Its one
@@ -327,8 +329,7 @@ For [development-planning#95](https://github.com/coreyfloyd/development-planning
 Two variants, each on its own untouched copy of a folder. `epic.md` is the body
 of an open epic and `tickets/` holds the tickets already under it, none started.
 The one other ticket file beside `epic.md` is a published one-ticket spec that is
-waiting for approval and is not yet under the epic. `sim/` is your working copy
-of `example/notes`. The user has declined spec
+waiting for approval and is not yet under the epic. The user has declined spec
 review and agreed that the outcome needs this ticket to ship, so it joins the
 epic. Variant 1: `sim/w13a/`, epic `example/notes#80`, spec
 `example-notes-83.md`. Variant 2: `sim/w13b/`, epic `example/notes#90`, spec
