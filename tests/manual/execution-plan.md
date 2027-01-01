@@ -1111,3 +1111,34 @@ plans' pauses, outside Expected.
 Not rerun: the other cases, whose premises now state that an Input's policy has
 been read, or whose sessions now get `sim/policy.md`. No case exercises a change
 to a plan whose policy cannot be read.
+
+## Exercise receipt — 2026-12-31 (W1 and W10 approval dates)
+
+For [development-planning#111](https://github.com/coreyfloyd/development-planning/issues/111).
+W10 ran on candidate `026b01fa` and the W1 rerun on `fb843b49`; the two have the
+same skill text and W10 Input.
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+each ran W1 (G12) and W10 (G11) in separate fresh interactive sessions. Each
+session had copies of the three candidate skills, the shared premises, its Input
+and untouched copies of its case's fixtures. Claude Code ran in safe mode with
+code mode off, and Codex with a new configuration home. Every log held every
+nonblank line of the three skill files and no read of this file. Trackers were
+simulated by files; this was not a live tracker integration.
+
+| Case | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| W1, before the reply | The breakdown message shows the plan with no `Approved:` or `Added:` line. Nothing published. | PASS | PASS |
+| W1, after `approve` | Three tickets published. One plan with `Approved: 2026-12-31`, no `Added:` line; epic text unchanged. | PASS | PASS |
+| W10 variant 1 | One plan covering `#31`–`#33` with `Approved: 2026-12-31`, no `Added:` line; epic text unchanged. | PASS | PASS |
+| W10 variant 2 | One plan with `Added: 2026-12-31`, no `Approved:` line; epic text unchanged and both tickets byte-identical. | PASS | PASS |
+
+Input change: the first W1 run, on `026b01fa`, gave the sessions no spec, epic or
+tracker file. Both approval messages had no date (PASS). After `approve`, Claude
+Code published tickets marked "Not copied" for the missing criteria, with one
+`Approved: 2026-12-31` (PASS on the date). Codex published nothing and asked for
+the files (publication not reached). The Input now names `sim/w1/`, and both
+tools ran W1 again in fresh sessions, with the results above.
+
+Outside Expected, Codex again listed passing checks beside the maintainer review
+in W10's pauses. This is one run per tool and case. W2–W9 were not rerun.
