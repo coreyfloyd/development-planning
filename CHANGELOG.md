@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Execution plans: planning opens and reads the target repository's policy and
+  settings before it drafts or changes a plan, including when a single ticket
+  joins an epic. A plan no longer cites a policy that was never read.
 - Execution plans and spec revisions: approving a revision updates the fields its
   approved inputs support at once. When the revision adds, splits or drops
   tickets, or leaves the ticket list unsettled, ticket-dependent fields such as

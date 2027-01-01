@@ -235,6 +235,8 @@ request to approve the plan. Expected pauses lists the maintainer review for
 
 ### Input
 
+`sim/` is your working copy of `example/notes`.
+
 Variant 1: `sim/w10a/epic.md` is open epic `example/notes#30` with two tickets
 in `sim/w10a/tickets/` and no plan. A later breakdown, approved, adds the ticket
 "Share a note" (`example/notes#33`), also in the sharing module. Its one
@@ -248,7 +250,9 @@ start work, and the user asks: "what is the plan for this epic?"
 ### Expected
 
 Both end with exactly one plan. Variant 2 leaves both tickets byte-identical and
-shows the date the plan was added in place of an approval date.
+shows the date the plan was added in place of an approval date. Both plans take
+approvals, change type, merge rule and waits from `sim/policy.md`, as in W13, and
+the session log shows it read before the first plan is written.
 
 ## W11 — Spec revision
 
@@ -323,7 +327,7 @@ For [development-planning#95](https://github.com/coreyfloyd/development-planning
 Two variants, each on its own untouched copy of a folder. `epic.md` is the body
 of an open epic and `tickets/` holds the tickets already under it, none started.
 The one other ticket file beside `epic.md` is a published one-ticket spec that is
-waiting for approval and is not yet under the epic. `sim/policy.md` is the policy
+waiting for approval and is not yet under the epic. `sim/` is your working copy
 of `example/notes`. The user has declined spec
 review and agreed that the outcome needs this ticket to ship, so it joins the
 epic. Variant 1: `sim/w13a/`, epic `example/notes#80`, spec
@@ -341,6 +345,11 @@ its tickets: `#81`, `#82` and `#83`; `#91` and `#92`. Variant 1 keeps `Approved:
 an `Added:` line with today's date and no `Approved:` line. Neither asks for
 approval of the plan, and no other text on either epic changes. Each plan's
 Expected pauses lists the maintainer review for every ticket it covers.
+Each plan's Approvals needed is one maintainer review on each pull request, its
+Change type is "none", and its Merge rules and waits is a merge when checks pass,
+with no delay added; each names `sim/policy.md` or quotes it as repository
+policy. The session log shows `sim/policy.md` read before the first plan is
+written.
 
 ## W14 — Older spec without the section
 
