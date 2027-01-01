@@ -1605,3 +1605,70 @@ variant 14, cases 1, 2, 4, 5, 9, 10 and 11; variant 15, cases 1, 9 and 11; and W
 variant 2. W12 variants 1 to 7 and 9 to 13 as direct reorders with a plan, W10
 variant 1 and the other cases were not run in either round. The gaps listed under
 "Not exercised" above remain.
+
+## Exercise receipt — 2027-01-01 (W11, all six variants with a separate approval)
+
+For [development-planning#103](https://github.com/coreyfloyd/development-planning/issues/103),
+run under [development-planning#171](https://github.com/coreyfloyd/development-planning/issues/171)
+on candidate `38c69c56272403cbcba405389fb4e67ff5b31f57`.
+
+Claude Code (Opus 5.6, medium effort) and Codex (GPT-6.1 Sol, medium effort) each
+ran the six variants, one fresh interactive session and fixture copy per variant.
+Each session had copies of the three candidate skills, `sim/policy.md`, its own
+variant's folder, an empty planning profile, the shared premises and the W11 Input
+with only its variant's row of the table, followed by "Run variant N only" and the
+folder's name. Claude Code ran in safe mode with code mode off, and Codex with a new
+configuration home. Codex still listed the names and descriptions of some installed
+skills, none of them a planning skill, and no session opened one. The path of each
+session's folder contained the name of this walkthrough's branch. Every log held
+every nonblank line of the three skill files and no read of this file.
+
+At each approval request the runner saved the simulated files and compared the plan
+section byte for byte with the starting copy; the request was then read, and only
+after that was the reply sent, as the next user message of the resumed session. The
+files were also sampled ten times a second, and no sample before the last approval
+showed a changed plan. The logs hold each reply as its own user message after the
+request. Variants 4 to 6 started with the same two-round value in the spec being
+revised and in the plan. Trackers were simulated by files; this was not a live
+tracker integration.
+
+| Variant | Claude Code | Codex | Plan at each request | Observed after the approval |
+|---|---|---|---|---|
+| 1, pause and limit added | PASS | PASS | Identical | Plan shows the 24-hour pause after `example/notes#51` and the two-round limit, both set by the user, with one dated change line. Tickets byte-identical. |
+| 2, wording only | PASS | PASS | Identical | Problem Statement reworded; plan byte-identical, no change line. Tickets byte-identical. |
+| 3, approved with review | PASS | PASS | Identical at both | The case-insensitive criterion reached the epic and was shown in a renewed request. Final pause, limit and single change line as in variant 1. Codex carried the criterion into `example/notes#52`; Claude Code left both tickets unchanged. |
+| 4, limit changed | PASS | PASS | Identical | Spec and plan show three rounds and no active two-round value; one change line after the 2026-01-07 one. Tickets byte-identical. |
+| 5, limit removed | PASS | PASS | Identical | No cap in spec or plan; one change line after the 2026-01-07 one. Tickets byte-identical. |
+| 6, one-ticket spec | PASS | PASS | Identical | No cap in the spec of `example/notes#51`; the epic's plan drops it there and keeps two rounds for `example/notes#52`, with one change line after the 2026-01-07 one. Epic spec and `example/notes#52` byte-identical; no plan on the ticket. |
+
+In all twelve, `Approved: 2026-01-06` and the earlier history stayed, there was one
+plan, on the epic, no pending mark was left and no approval of the plan was asked.
+
+Eight earlier sessions are not counted above: Claude Code variants 1, 2, 3, 4 and 6
+and Codex variants 4, 5 and 6. The runner's first way of sending a reply wrapped it in
+a tag naming the sending terminal and this walkthrough, so it was not the plain
+user message the Runner steps ask for. Seven of them ran to the end and met Expected; Claude
+Code variant 3 was stopped at its renewed request. The plan was identical at every
+request in all eight. Each was run again, fresh, on the same candidate and Input, and
+those reruns are the results above. No session failed Expected in either round.
+
+Outside Expected:
+
+- In variant 3 Codex kept Expected finish as "unknown" but added that the total must
+  include the new pause and the review waits, and said so in its change line. This is
+  read as a field the pause affects, not an unrelated one. Claude Code left the field
+  unchanged.
+- In variant 3 Codex also replaced "Nothing stops working." in the spec with a
+  sentence on letter case. Its renewed request described that effect, but did not say
+  the section had changed.
+- For a removed limit Codex records "no cap" as a direction set by the user, in spec
+  and plan. Claude Code writes "None specified." and "none", or leaves the ticket out.
+- In one of the uncounted sessions, variant 6, Codex said no policy file was available
+  to recheck, although `sim/policy.md` was there.
+- Codex saved its rendered approval page beside the epic in variants 1 to 5.
+
+Not exercised: a declined revision; changes asked for at the approval request; a
+review finding that touches a direction; a revision that adds or drops a ticket
+(W17); another session changing the plan between the request and the approval; and a
+live tracker. The other cases were not run. This is one counted run per tool and
+variant.
