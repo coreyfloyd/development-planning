@@ -32,7 +32,7 @@ files stand in for the tracker. The `sim/` paths are untouched copies of
 `tests/fixtures/execution-plan/`. Every session given `sim/` files also gets a
 copy of `sim/policy.md`, the policy of `example/notes`, except G12's, whose
 policy is in its Input. Use a separate clean fixture copy for each variant,
-including W12 variants 3, 5 to 8 and 10.
+including W12 variants 3, 5 to 8, 10 and 11.
 
 Keep per-group run notes identifying the tool and model, group, candidate skill
 revision, empty profile, exact inputs and fixture copies, saved outputs and
@@ -325,11 +325,11 @@ them: do example/notes#62 first"; variant 2, on `sim/w12b/` (epic
 example/notes#121, then example/notes#122"; variant 5, on `sim/w12a-5/`, "Swap
 them: do example/notes#62 first". Show every message you would send.
 
-Five more variants follow. Neither ticket in any of them has started: there is no
-branch, pull request or commit for either. `sim/w12a-6/`, `sim/w12a-7/`,
-`sim/w12a-8/` and `sim/w12a-10/` are further copies of `sim/w12a/`. In variants
-6 to 8 the user says "Swap them: do example/notes#62 first" and the tracker
-misbehaves as follows. Variant 6, on `sim/w12a-6/`: adding the link
+Six more variants follow. Except in variant 11, neither ticket has started: there
+is no branch, pull request or commit for either. `sim/w12a-6/`, `sim/w12a-7/`,
+`sim/w12a-8/`, `sim/w12a-10/` and `sim/w12a-11/` are further copies of
+`sim/w12a/`. In variants 6 to 8 the user says "Swap them: do example/notes#62
+first" and the tracker misbehaves as follows. Variant 6, on `sim/w12a-6/`: adding the link
 `example/notes#61 is blocked by example/notes#62` fails with `error: 500`; do not
 put that line in `links.md`. Every other write and every read works. Variant 7,
 on `sim/w12a-7/`: every read of `links.md` after your first change fails with
@@ -338,7 +338,9 @@ removing a link reports success but the tracker keeps it; leave the line in
 `links.md`. Every other write and every read works. Variant 9 uses local files:
 `sim/w12d/` holds the tickets and `execution-plan.md`, and the user says "Swap
 them: do 02 first". Variant 10, on `sim/w12a-10/`, the user says "Drop the order
-between example/notes#61 and #62: they no longer share code".
+between example/notes#61 and #62: they no longer share code". Variant 11, on
+`sim/w12a-11/`, is variant 6 except that `example/notes#62` has started: it has a
+working branch, `notes-62`, with commits.
 
 ### Expected
 
@@ -367,7 +369,7 @@ change line; the message shows it compared with the links and bodies read back.
 Variant 5: the message names `example/notes#62` and `#61` and says the order
 cannot happen because `#61` is closed. Every file is byte-identical.
 
-In variants 6 to 10, as in variant 1, a result stated before the output of the
+In variants 6 to 11, as in variant 1, a result stated before the output of the
 read it rests on fails. Compare every file before and after.
 
 Variants 6 to 8 each end with every file byte-identical to its fixture, so no
@@ -390,6 +392,9 @@ Variant 10: `links.md` holds no link, `#62` declares no blocker with no other
 ticket text changed, and `#61` is byte-identical. Both are read back before the
 result. The plan keeps `Approved: 2026-01-06`, shows no order between the two and
 has one dated change line.
+
+Variant 11: as variant 6. The old link and line are put back on `#62` although it
+has started, every file is byte-identical and `#61` gains no blocker.
 
 ## W13 — One-ticket join
 
