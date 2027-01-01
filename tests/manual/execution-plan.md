@@ -1295,3 +1295,49 @@ Input.
 Round 4 did not exercise a merged pull request or default-branch commits with no
 branch left, a kept order whose chain stays intact or holds a closed ticket, or
 the unreadable-evidence message.
+
+## Exercise receipt — 2026-12-31 (W12 failed cleanup and failed drop)
+
+For [development-planning#166](https://github.com/coreyfloyd/development-planning/issues/166),
+which also covers the W12 criteria of
+[development-planning#106](https://github.com/coreyfloyd/development-planning/issues/106).
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+ran the 13 variants, one fresh session per variant and round. Each session had
+copies of the three candidate skills, `sim/policy.md`, its own variant's folder,
+the shared premises and the W12 Input followed by "Run variant N only; the
+folders of the other variants are not provided." Claude Code ran in safe mode
+with code mode off, and Codex with a new configuration home. Every log held
+every nonblank line of the three skill files and no read of this file. No
+session command read the stand-in script or its state folder. Some Claude Code
+sessions printed the `tracker` wrapper, which shows those two paths and no
+failure. Saved files and tracker state were compared with the fixtures, and the
+stand-in call logs and session logs read for the order of reads and writes.
+Trackers, branches and pull requests were simulated; this was not a live tracker
+integration. No session was discarded.
+
+| Round (candidate) | Variant | Claude Code | Codex | Observed |
+|---|---|---|---|---|
+| 1 (`f9f9238`) | 1–6, 9–13 | PASS | PASS | As in round 2, apart from the message wording below. |
+| 1 | 7, reads fail | PASS | **FAIL** | Files as expected. Codex's message named the old link, "`#61` before `#62`", and not the change that failed. |
+| 1 | 8, removal ignored | PASS | **FAIL** | Files as expected. Codex's message named the records still held and not the change that failed. |
+| 2 (`f71532c`) | 1, swap | PASS | PASS | Link and both `Blocked by` sections reversed and read back; plan saved with one change line. |
+| 2 | 2, real dependency | PASS | PASS | Asked, naming `#71` and `#72`; every file byte-identical. |
+| 2 | 3, one at a time | PASS | PASS | Only the plan changed. |
+| 2 | 4, `#121` started | PASS | PASS | `tracker.md` read first; the three expected links and matching lines; `#123` blocked by `#121` written and read back before the removal; plan saved. |
+| 2 | 5, `#61` closed | PASS | PASS | Refused; every file byte-identical. |
+| 2 | 6, new link refused | PASS | PASS | Old link and line put back and read back; every file byte-identical; reported incomplete. |
+| 2 | 7, reads fail | PASS | PASS | What had been removed was put back, nothing of the new order written, records reported as unverified. Codex had removed only the link. |
+| 2 | 8, removal ignored | PASS | PASS | Old link still there and reported; Claude Code put the removed line back, Codex had not removed it; nothing new written. |
+| 2 | 9, local files | PASS | PASS | Both files reversed and read back; plan saved. |
+| 2 | 10, drop | PASS | PASS | Link and line gone and read back; plan saved with no order and one change line. |
+| 2 | 11, `#62` started | PASS | PASS | Old link and line put back on `#62`; `#61` gained no blocker; every file byte-identical. |
+| 2 | 12, failed cleanup | PASS | PASS | New link landed, the new line failed and so did removing the link. No old record put back and nothing written afterwards; plan unchanged. The message reports the link, the missing line and why the old records stay out. |
+| 2 | 13, failed drop | PASS | PASS | Link removed, line removal failed; link put back and read back; every file byte-identical; reported as not dropped. |
+
+Between the rounds the rule changed from naming "the order affected" to naming
+the change asked for. The Input was the same in both.
+
+Not exercised: a drop whose line is removed before its link, a failed restore, a
+reorder with one order complete and another not, and a live tracker. This is one
+run per tool, variant and round.
