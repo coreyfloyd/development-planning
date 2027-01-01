@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Execution plan reorders: the result is stated only after the readback output
+  is seen, and on GitHub the readback uses only the blocking link and
+  `Blocked by:` line checks. A failed write or a failed or mismatching read stops
+  the reorder, keeps or restores the old link and reports what is left
+  unrecorded.
 - Execution plan reorders: a ticket has started when it has an active status, an
   implementation claim, a working branch, an open or merged pull request or
   commits on the default branch; being open does not show it has not. A started

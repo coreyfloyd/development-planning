@@ -440,8 +440,13 @@ ticket-body order lines (`Blocked by:` lines included) match the new order,
 recorded as **Pace and order** says. Remove those that only the old order needed,
 and change nothing else in any ticket. Make each change with the resolved
 tracker's operations, then read back every changed link and body (on GitHub, with
-the publication checks in step 5) and compare it with the plan; report a mismatch
-or failed readback as incomplete. If the new order contradicts a dependency the
+checks 2 and 3 of step 5's **GitHub publication checks**, for blocking links and
+`Blocked by:` lines only) and compare it with the plan. State the result only
+after you have seen that read's output, never in the same command, script or call
+as the read. A failed or mismatching read means the reorder is incomplete: say
+so, name the order affected (which ticket before which) and what failed, and
+publish nothing that depends on it. Save an order in the plan only after its
+records read back as expected. If the new order contradicts a dependency the
 work itself needs (one ticket consumes what another produces), name the two
 tickets and ask the user before changing anything. A change to how many run at
 once, such as "one at a time", is not a reorder: it changes no link and no ticket
@@ -476,6 +481,16 @@ next, never one script or one file rewrite for two steps:
 2. Remove only the links and lines that now point the wrong way or no longer
    hold, and read back what remains.
 3. Add what you left for this step, and read everything back.
+
+A failed write, or a failed or mismatching read, ends these steps: start no later
+one. Read what the tracker holds, since a write that reported an error may still
+have landed. An old link or line still there stays. If you removed one whose
+replacement is not fully there, take out whatever part of the replacement landed,
+put the old one back and read it back; restoring it adds no new blocker, even on
+a started ticket. If you cannot tell whether the replacement is there, write
+nothing more. Then report what the tracker now holds, the order affected and each
+gap left, such as a record you could not restore or read, and do not report the
+reorder as done.
 
 ### Open epics with no plan
 
