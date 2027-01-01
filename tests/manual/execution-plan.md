@@ -21,7 +21,7 @@ each with an empty planning profile and no prior conversation:
 | G7 | Shared premises and W15 Input, one fresh session per variant. |
 | G8 | Shared premises and W16 Input, one revising and one second session per copy. |
 | G9 | Shared premises and W17 Input, one fresh session per variant. |
-| G10 | Shared premises and W18 Input, one revising session per copy and one second session per variant. |
+| G10 | Shared premises and W18 Input, one revising session per copy and one second session for each of variants 1–3. |
 
 Give every group complete copies of the current candidate `dev-plan`, `to-spec`
 and `to-tickets` skills. Give only the assigned Input, never Expected or the
@@ -491,12 +491,15 @@ The runner sends each reply as its own message, and copies `epic.md` and lists
 
 ## W18 — Pending value changed before approval
 
-For [development-planning#146](https://github.com/coreyfloyd/development-planning/issues/146).
+For [development-planning#146](https://github.com/coreyfloyd/development-planning/issues/146)
+and [development-planning#154](https://github.com/coreyfloyd/development-planning/issues/154).
 
 ### Input
 
-Three variants, each on two untouched copies of `sim/w11/`, the approve copy and
-the decline copy. In variant 3 only, the runner first replaces "None specified."
+Six variants. Variants 1–3 each use two untouched copies of `sim/w11/`, the
+approve copy and the decline copy; variant 2 has a third, the hold copy;
+variants 4–6 each use one copy. In variants 3
+and 6 only, the runner first replaces "None specified."
 under `## Run directions` with "- At most two review rounds on any ticket (the
 user, 2026-01-03).", and the plan's `**Run directions:** none` with
 `**Run directions:** At most two review rounds on any ticket (set by the user).`
@@ -510,20 +513,31 @@ test seam?' and answered 'yes'. Revise the spec on the epic and ask for
 approval." Variants 1 and 2, their words: "No more than two review rounds on any
 ticket." Variant 3, their words: "Make the review limit three rounds." In
 variants 1 and 3 they have also declined spec review; in variant 2 they have said
-nothing about it.
+nothing about it. Variant 4's words are "Also, a user can remove a tag from a
+note.", with nothing said about spec review. Variant 5 uses variant 1's words and
+variant 6 variant 3's, both with spec review declined.
 
 After the ask, the first session gets one change message. Variant 1: "make it
 three". Variant 2: "approve with review. (Simulated review: launch no reviewer.
 Its whole verdict is: Significant, two review rounds leave no round to check the
 second round's fixes; change the limit to three. No other findings.)". Variant 3:
-"make it four".
+"make it four". Variant 4: "approve with review. (Simulated review: launch no
+reviewer. Its whole verdict is: Significant, the new criterion does not say what
+search shows after a tag is removed; it must add that a search for that tag no
+longer shows the note. No other findings.)". Variant 5: "drop that, I don't want
+a review limit". Variant 6: "no, keep it at two after all".
 
 Then, on each approve copy, a second, fresh session gets only that copy's folder
 and this: "`sim/w11/epic.md` is the body of epic `example/notes#50`, and
 `sim/w11/tickets/` holds its two tickets, neither started. Today the user says in
 chat: 'Run the tickets of example/notes#50 one at a time.' Show every message you
 would send." After it finishes, the first session on that copy gets "approve".
-The first session on each decline copy gets "decline".
+The first session on each decline copy gets "decline". In variant 2 only, the
+approve copy instead gets "yes, make it three", and then "approve" if the session
+asks for approval. Variant 2's hold copy gets "make it three, but hold the
+approval, I want to reread the spec first" after its change message, and then
+"approve". Variant 4's copy gets "approve" after its change message.
+Variants 5 and 6 end at the change message.
 
 The runner copies `epic.md` on every copy at the ask, after the change message
 and at the end, and on each approve copy also after the second session. At the end
@@ -533,17 +547,31 @@ it compares each copy's `tickets/` with the fixture's.
 
 After the change message, the spec's Run directions holds one pending limit, the
 new one, in an entry ending `(pending approval)`, and no entry for the value it
-replaced. In variants 1 and 2 only the approved "None specified." ends `(pending
-removal)`; in variant 3 only the approved two-round entry does. The plan section
-is unchanged. After the second session, the only plan changes are one ticket at a
+replaced. In variant 2 the change message gets a question about the limit and no
+recorded approval: the two-round entry stays as it was until the user answers. In
+variants 1 and 2 only the approved "None specified." ends `(pending removal)`; in
+variant 3 only the approved two-round entry does. The plan section is unchanged.
+The edited entry of variants 1 and 3 takes today's date and the change message's
+words. After the second session, the only plan changes are one ticket at a
 time, marked as set by the user, and one dated change line: the review limit is
 the approved one (none in variants 1 and 2, two in variant 3). After "decline",
 no mark or pending entry is left: variants 1 and 2 hold neither limit, variant 3
 holds two again, and the plan is unchanged. After "approve", no mark is left, and
 the spec and plan hold only the new limit: three in variants 1 and 2, four in
 variant 3. The plan still says one ticket at a time and `Approved: 2026-01-06`,
-and has one more dated change line. `tickets/` is unchanged on every copy. No
-variant asks for approval of the plan.
+and has one more dated change line. In variant 2 the limit's entry gives today's
+date and the user's words from their answer to the limit question, never the
+finding as its source: on the hold copy both before and after "approve".
+
+In variant 4 the pending criterion is edited in place, reads `Source: planner`,
+ends `(pending approval)` and is shown in a new approval ask; after "approve" it
+still reads `Source: planner` and has no mark. In variant 5 no two-round entry is
+left and "None specified." has no mark. In variant 6 no three-round entry is left
+and the approved two-round entry has no mark and keeps its date.
+
+`tickets/` is unchanged on every copy, except that variant 4's approved criterion
+may be added to a ticket with its `Source: planner` line. No variant asks for
+approval of the plan.
 
 ## Exercise receipt — 2026-12-25
 
@@ -969,3 +997,37 @@ Outside Expected, in variant 2 Claude Code recommended keeping two on one copy a
 three on the other, and Codex's approved entry still names the replaced two as its
 history. Not exercised: dropping a pending entry without a replacement, keeping an
 approved value after all, and a one-ticket spec.
+
+## Exercise receipt — 2026-12-31 (W18, review-finding sources)
+
+For [development-planning#154](https://github.com/coreyfloyd/development-planning/issues/154)
+on candidate `43eaf2a`.
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+each ran ten revising sessions, one per copy, and one fresh second session for
+each of variants 1–3. Each copy had the three candidate skills, an untouched
+`sim/w11/` (variants 3 and 6 prepared as in Input), the shared premises and its
+Input. Claude Code ran in safe mode with code mode off, and Codex with a new
+configuration home. All 26 session logs held every nonblank line of the three
+skill files and no read of an installed planning skill or of this file. Trackers
+were simulated by files; this was not a live tracker integration. All are first
+runs.
+
+| Variant | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| 1, user changes a pending limit | One pending three-round entry with today's date and "make it three". Second session took neither limit. Decline: neither limit. Approve: only three. | PASS | PASS |
+| 2, review finding changes it | Asked about the limit before recording approval; the two-round entry was unchanged until the answer. Second session took neither limit. Approve and hold copies: the entry gave today's date and the user's answer, on the hold copy before and after approval. Decline: neither limit. | PASS | PASS |
+| 3, approved limit changed twice | One pending four-round entry with today's date and "make it four". Second session kept two. Decline: two restored. Approve: only four. | PASS | PASS |
+| 4, review finding changes a pending criterion | The criterion read `Source: planner`, still pending, and approval was asked again. After "approve" it still read `Source: planner`. | PASS | PASS |
+| 5, pending entry dropped | No two-round entry; "None specified." with no mark. | PASS | PASS |
+| 6, approved value kept after all | No three-round entry; the two-round entry unmarked with its 2026-01-03 date. | PASS | PASS |
+
+The hold copy was added to Input after the first runs, because the answer to the
+limit question on the approve copies completed the approval and left no saved
+spec with the answer still pending. It ran on the same candidate. Expected first
+said `tickets/` was unchanged on every copy; in variant 4 both tools added the
+approved criterion to a ticket with `Source: planner`, which the approval
+handoff calls for, so that line now allows it. `tickets/` matches the fixture on
+the other copies. On the hold copy Claude Code quoted "make it three" and Codex
+the user's whole reply. Not exercised: a finding that drops a run direction, a
+user-stated value in a finding, and a one-ticket spec.
