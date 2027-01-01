@@ -141,6 +141,20 @@ Iterate until the user approves the ticket breakdown.
 
 ### 5. Publish the tickets to the configured tracker
 
+For an approved later breakdown that changes existing ticket order, apply
+§Execution plan, **Order changes** before any publication write: read the
+existing order records and implementation evidence, check required dependencies
+and started work, and resolve which orders must stay. All changes to existing
+order links and body lines go through that section's three staged writes and
+failure recovery, not the ordinary body-then-links publication sequence below.
+If a new ticket's identity is needed, create and read it back first without
+changing existing order records; then perform the staged writes with the real
+identities. Every handler (builtin, skill, command or local files) follows this
+rule. Preserve the current order records in any intervening body publication,
+and preserve the verified applied, retained and refused orders in later body
+and relationship writes; never overwrite them with the proposed breakdown's
+dependencies. A failed reorder stops publication that depends on it.
+
 Publish only the approved breakdown through `values.tracker`. Refuse to publish any ticket whose body has no `Evaluation seam:` line, naming the ticket, and rerun the step 3a check after any change to the approved breakdown:
 
 - **`github-issues` builtin:** follow the generic tracker recipe in the shared contract. Check authentication and repository policy before any mutation. Use the resolved `repository` explicitly with every `gh issue` command. Create each slice with `gh issue create --repo <owner/repo> --title <title> --body-file <draft>` and policy-compliant label and milestone arguments, or edit a supplied existing issue after reading it. Read each issue back. No fixed board or label set is added by this skill.
@@ -434,8 +448,15 @@ ticket list: real identities and order, and the timing evidence there is then.
 Each of these two updates adds one dated line for only what it changes, never
 repeating a change already listed, and none when it changes nothing.
 
-When the user's change reorders tickets, or adds or drops an order between them,
-change the recorded order with the plan: make the native blocking links and
+### Order changes
+
+Apply these same rules whenever an approved later breakdown or the user's
+change reorders tickets, or adds or drops an order between them, including on
+an epic with no plan. For a later breakdown, run the checks below before
+publication mutates existing order records, and use the staged writes below as
+step 5 requires. After publication readback, reconcile the resulting order
+before saving the plan. Change the recorded order with
+the plan: make the native blocking links and
 ticket-body order lines (`Blocked by:` lines included) match the new order,
 recorded as **Pace and order** says. Remove those that only the old order needed,
 and change nothing else in any ticket. Make each change with the resolved
@@ -504,12 +525,22 @@ such as a record you could not read, remove or restore, or a link and
 ### Open epics with no plan
 
 A breakdown that changes an open epic's tickets drafts the plan for all of them
-and follows the steps above: approving that breakdown approves the plan, so date
+and follows the steps above, including **Order changes** whenever it changes
+order: approving that breakdown approves the plan, so date
 it `Approved:`, never `Added:`. A one-ticket join that leaves the epic with two or
 more tickets drafts it the same way, with `Added: YYYY-MM-DD` (today) in place of
 the `Approved:` line, shown without asking for approval.
 
-When someone asks for an open epic's plan, as the agent running it does when work
+An explicit request to reorder a planless epic with two or more tickets follows
+**Order changes**,
+including the started-work and required-dependency checks, staged writes,
+failure recovery and readback before reporting. Read the same sources as for a
+plan-only request below. After the order's records read back as expected, write
+one plan with `Added: YYYY-MM-DD` (today), reflecting the applied and retained
+orders, and show it without a separate approval. If an order change fails, do
+not publish a plan depending on it.
+
+When someone asks only for an open epic's plan, as the agent running it does when work
 next starts, show the plan it has. If it has none and has two or more tickets,
 read the epic, its spec, its tickets and their blockers, every comment on the
 epic, spec and tickets, and the repository policy, then write the section with

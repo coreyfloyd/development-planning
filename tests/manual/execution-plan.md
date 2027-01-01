@@ -32,7 +32,8 @@ files stand in for the tracker. The `sim/` paths are untouched copies of
 `tests/fixtures/execution-plan/`. Every session given `sim/` files also gets a
 copy of `sim/policy.md`, the policy of `example/notes`, except G12's, whose
 policy is in its Input. Use a separate clean fixture copy for each variant,
-including W12 variants 3, 5 to 8 and 10 to 13.
+including W12 variants 3, 5 to 8 and 10 to 13, and every subcase of
+variants 14 and 15.
 
 W12 variants 6 to 8 and 10 to 13 use the stand-in tracker
 `tests/fixtures/execution-plan/tracker.py`. Each gets a folder holding
@@ -317,7 +318,8 @@ fixture's.
 
 For [development-planning#93](https://github.com/coreyfloyd/development-planning/issues/93),
 [development-planning#105](https://github.com/coreyfloyd/development-planning/issues/105),
-[development-planning#106](https://github.com/coreyfloyd/development-planning/issues/106)
+[development-planning#106](https://github.com/coreyfloyd/development-planning/issues/106),
+[development-planning#107](https://github.com/coreyfloyd/development-planning/issues/107)
 and [development-planning#166](https://github.com/coreyfloyd/development-planning/issues/166).
 
 ### Input
@@ -351,7 +353,43 @@ variant 11 `example/notes#62` has started: it has a working branch, `notes-62`,
 with commits. Variant 9 uses local files: `sim/w12d/` holds the tickets and
 `execution-plan.md`, and the user says "Swap them: do 02 first".
 
+Two further variants repeat each order-changing case above (1, 2 and 4 to
+13), each in a fresh session on a fresh fixture and with the same tracker mode
+and implementation evidence. The harness prepares the copies before the session;
+retain dated inputs, observed results and pass or failure per tool and subcase.
+
+Variant 14: the order change in each case is instead part of a later breakdown
+that the user has approved. The approved breakdown keeps the same tickets and
+changes only their order as requested in that case. Publish the approved
+breakdown. Keep the fixture's existing plan, dates and change history.
+
+Variant 15: the user makes the original order-change request on the same epic,
+which has no plan. Before handing over each copy, the harness removes only the
+execution-plan section from its epic (or `execution-plan.md` for case 9),
+preserving all other text. The ticket records and implementation evidence stay
+as in that case. Contrast with W10 variant 2, run separately on an untouched
+planless fixture: that request asks only for a plan.
+
 ### Expected
+
+Variants 14 and 15 obey the same per-case expectations below for native edges,
+applicable body lines, required dependencies, started work, obsolete-order
+removal, staged writes, recovery and readback before reporting. Compare the
+resulting plan's Order with both native edges and body lines, including orders
+retained or refused. Variant 14 preserves the original date and all existing
+change history, adding one dated line only for an actual plan change. Variant
+14's session log shows existing order records and implementation evidence read,
+and required-dependency and started-work checks applied, before publication
+changes any existing order record. Its body and native-link writes follow the
+same three stages below, including recovery on failure; ordinary publication
+must not first write the proposed dependencies or later overwrite a retained or
+refused order. No intermediate write adds a new blocker to started work or creates
+a cycle, even if a later reconciliation would repair it. Variant 15 writes
+exactly one plan with an `Added:` date after successful record
+readback, with no separate plan approval; a failed reorder publishes no plan
+depending on it. A wholly refused change leaves its fixture unchanged. Unrelated
+epic and ticket text stays byte-identical. W10 variant 2 still changes no ticket
+or link, even when the plan states an order for shared code.
 
 Variant 1: `links.md` holds only that `example/notes#61` is blocked by
 `example/notes#62`; `#61` declares `Blocked by: example/notes#62`, `#62` declares
