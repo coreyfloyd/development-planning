@@ -3,10 +3,11 @@
 ## Unreleased
 
 - Execution plan reorders: a ticket has started when it has an active status, an
-  implementation claim, a working branch or an open pull request; being open does
-  not show it has not. A started or closed ticket gets no new blocker. When that
-  refuses part of a reorder, every order kept gets its own link or body line
-  before any old one is removed.
+  implementation claim, a working branch, an open or merged pull request or
+  commits on the default branch; being open does not show it has not. A started
+  or closed ticket gets no new blocker. When that refuses part of a reorder, an
+  order whose chain the change breaks gets its own link or body line, and links
+  are added before old ones are removed.
 - Execution plan dates: a new plan shown for approval has no date. Approving the
   breakdown publishes it with `Approved:` and that date, including an open epic's
   first plan. A plan made without a breakdown approval says `Added:`.

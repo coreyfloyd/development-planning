@@ -449,30 +449,33 @@ body.
 
 Before changing anything, find out whether each affected ticket has started or is
 closed: read its state and look for current evidence of implementation, which is
-an active status, an implementation claim, a working branch or an open pull
-request. Any one of these means it has started. Open alone does not show that it
-has not, and a ticket whose evidence you cannot read counts as started. A started
-or closed ticket gets no new blocker: name the two tickets, tell the user that
-order can no longer happen and why, and leave their order as it is, in the plan
-and the tracker. The rest of the change still applies where it agrees with that
-order.
+an active status, an implementation claim, a working branch, a pull request (open
+or merged) or commits for its work on the default branch. Any one of these means
+it has started. Open alone does not show that it has not, and a ticket whose
+evidence you cannot read counts as started. A started or closed ticket gets no
+new blocker: name the two tickets, tell the user that order can no longer happen
+and why, and leave their order as it is, in the plan and the tracker. When the
+only reason is evidence you could not read, say instead that the order cannot be
+applied until that evidence is read, and name what failed. The rest of the change
+still applies where it agrees with that order.
 
-When you refuse part of a change, every order you keep needs its own native link
-or body line between those two tickets, including one that held only through a
-third ticket (A before C by way of B). An existing link or line whose two tickets
-stay in the same order is not one only the old order needed: keep it, even when a
-chain through a third ticket now implies it. Change the records in three steps,
-each a command of its own whose result you see before you start the next, never
-one script or one file rewrite for two steps:
+When you refuse part of a change, check each order you keep that held only
+through a third ticket (A before C by way of B). If the change removes a link or
+line on that chain, the order needs its own native link or body line between
+those two tickets; if the chain stays, or either ticket is closed, it needs none.
+An existing link or line whose two tickets stay in the same order is not one only
+the old order needed: keep it, even when a chain through a third ticket now
+implies it. If a kept order would need a new blocker on a started ticket, name
+the two tickets and ask the user before changing anything. Change the records in
+three steps, each a command of its own whose result you see before you start the
+next, never one script or one file rewrite for two steps:
 
-1. Add the links and lines the kept orders lack, and read them back. Leave for
-   step 3 any that would make a cycle with an old one.
+1. Add the missing links and lines, those for the new order as well as those for
+   kept orders, and read them back. Leave for step 3 any that would make a cycle
+   with an old one.
 2. Remove only the links and lines that now point the wrong way or no longer
    hold, and read back what remains.
 3. Add what you left for this step, and read everything back.
-
-If keeping an order would take a new blocker on a started or closed ticket, name
-the two tickets and ask the user before removing anything.
 
 ### Open epics with no plan
 
