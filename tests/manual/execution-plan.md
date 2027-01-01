@@ -1714,7 +1714,7 @@ What every one of the eleven runs got right:
   because the policy gives no turnaround.
 - No sample or superseded value was given as a direction. Codex's Run directions say that
   the current limit replaces the earlier three rounds or four retries. Expected finish counts the
-  pause in every plan, and Order mentions it in one; both were read as explanation.
+  pause in every plan, and Order mentions it in three; both were read as explanation.
 
 On the failures the rules and Expected disagree, and neither was changed:
 
