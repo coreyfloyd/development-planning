@@ -447,9 +447,10 @@ after the last step those are the new order's, with every order you keep or
 refuse still recorded. State the result only after you have seen that read's
 output, never in the same command, script or call as the read. A failed or
 mismatching read means the reorder is incomplete: say so, name
-the order affected (which ticket before which) and what failed, and publish
-nothing that depends on it. Save an order in the plan only after its records read
-back as expected. If the new order contradicts a dependency the work itself needs
+the change asked for (which ticket before which, or which order dropped) and
+what failed, and publish nothing that depends on it. Save an order in the plan
+only after its records read back as expected. If the new order contradicts a
+dependency the work itself needs
 (one ticket consumes what another produces), name the two tickets and ask the
 user before changing anything. A change to how many run at once, such as "one at
 a time", is not a reorder: it changes no link and no ticket body.
@@ -496,7 +497,7 @@ link or line you removed and read it back; restoring adds no new blocker, even o
 a started ticket. Put one back only when no new link or line that would make a
 cycle with it is there: you never tried to write one, or a read shows it gone. If
 you cannot settle that, or whether the change is complete, write nothing more.
-Then report what the tracker now holds, the order affected and each gap left,
+Then report that requested change, what the tracker now holds and each gap left,
 such as a record you could not read, remove or restore, or a link and
 `Blocked by:` line that disagree, and do not report the reorder as done.
 
