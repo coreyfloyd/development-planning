@@ -31,6 +31,10 @@
   reports, and plan writes take only approved values until the user approves it.
   Changing or dropping a value that is still pending edits or deletes its entry, so
   only an approved value is ever marked for removal.
+- A criterion whose requirement a review finding changes is sourced to the
+  planner unless you stated or accepted the new value, and the next approval ask
+  shows it verbatim. A finding that would add, change or drop a run direction is
+  put to you before approval is recorded, and the entry records your dated answer.
 - An execution plan ends with an end line. Approval records, review notes and
   other text after it stay unchanged when the plan or the spec is updated.
 - `visual-review` lists Live check in the spec section order, after Evaluator

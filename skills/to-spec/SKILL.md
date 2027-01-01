@@ -87,8 +87,9 @@ The mark ends the entry and covers all of it.
   `(pending approval)`.
 - An entry ending `(pending approval)` was never approved. To change or drop it,
   for the user or a review finding, edit or delete that entry itself; never mark
-  it `(pending removal)`. An edited entry takes the date and words of this
-  change, or names the review finding, never words given for the old value.
+  it `(pending removal)`. An edited entry never keeps words given for the old
+  value. One the user changed takes the date and words of that change; for a
+  review finding's change, see §Criterion sources and §Run directions.
 - Delete an approved entry's mark only when its value is to stay after all and no
   pending entry still replaces it. So dropping the last entry added in place of
   "None specified." also unmarks that line.
@@ -113,8 +114,9 @@ approval labels follow the resolved tracker's protocol, never a built-in vocabul
 4. The acceptance criteria: each one not tagged `Source: planner` verbatim, with
    its `Source:` line. Fold those tagged `planner` into one line, `N planner
    criteria`, saying that they are in the ticket and that asking for them lists
-   them; on that request, send them verbatim. A criterion with no `Source:` line
-   is shown verbatim, never folded.
+   them; on that request, send them verbatim. A criterion with no `Source:` line,
+   or changed by a review finding since the last ask, is shown verbatim, never
+   folded.
 5. Anything that stops working today: each case the spec refuses, removes, or restricts, in plain terms; a summary of the new rule is not enough. When nothing stops working, say so.
 6. Each open question as a self-contained decision ask: context, options with tradeoffs, recommendation. Label each option by origin: requester (from what the user said), status quo (how it works today), or new. At least one option is new: a reframe of the problem, not a recombination of what the user said or the status quo.
 7. What approval also accepts, one line each, when there is any: new test seams, new terms, the milestone placement (naming one it creates), and for one ticket the recommended execution mode (AFK or HITL).
@@ -146,9 +148,11 @@ line, in one of two forms. No criterion is written without one.
 
 Take the origin from the grilling handoff's marking, or from a later dated reply
 by the user (a change asked for at approval, an answered open question), which is
-their words too. Never tag a criterion with
-the user's name without their dated words. A `planner` criterion is the minimum
-the user's outcome needs and never widens their scope.
+their words too. A review finding that changes what a criterion requires makes
+it `Source: planner`, unless the user stated or accepted the new value in a dated
+reply; rewording it or its `Check:` alone keeps its source. Never tag a criterion
+with the user's name without their dated words. A `planner` criterion is the
+minimum the user's outcome needs and never widens their scope.
 
 ## Delivery and later checks
 
@@ -180,7 +184,11 @@ override (such as "no soak") the user states for running the work, wherever in
 planning they state it, with the date and their words. Another session may write
 the ticket breakdown from the spec alone, so a direction missing here is lost.
 These are instructions for running the work, not acceptance criteria. State
-"None specified" when the user set none; never add one of your own.
+"None specified" when the user set none; never add one of your own. A review
+finding never adds, changes or drops a direction on its own: ask the user first
+and record no approval until they answer. The answer completes an approval
+already given, as an open question's does. Record their dated answer; the
+reviewer's value is theirs only if they stated or accepted it in a dated reply.
 
 ## Spec Template
 
