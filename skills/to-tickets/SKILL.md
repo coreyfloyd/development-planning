@@ -440,12 +440,17 @@ ticket-body order lines (`Blocked by:` lines included) match the new order,
 recorded as **Pace and order** says. Remove those that only the old order needed,
 and change nothing else in any ticket. Make each change with the resolved
 tracker's operations, then read back every changed link and body (on GitHub, with
-the publication checks in step 5) and compare it with the plan; report a mismatch
-or failed readback as incomplete. If the new order contradicts a dependency the
-work itself needs (one ticket consumes what another produces), name the two
-tickets and ask the user before changing anything. A change to how many run at
-once, such as "one at a time", is not a reorder: it changes no link and no ticket
-body.
+checks 2 and 3 of step 5's **GitHub publication checks**, for blocking links and
+dependency lines only; an order **Pace and order** records as a body line gets no
+native link) and compare it with the new order. State the result only after you
+have seen that read's output, never in the same command, script or call as the
+read. A failed or mismatching read means the reorder is incomplete: say so, name
+the order affected (which ticket before which) and what failed, and publish
+nothing that depends on it. Save an order in the plan only after its records read
+back as expected. If the new order contradicts a dependency the work itself needs
+(one ticket consumes what another produces), name the two tickets and ask the
+user before changing anything. A change to how many run at once, such as "one at
+a time", is not a reorder: it changes no link and no ticket body.
 
 Before changing anything, find out whether each affected ticket has started or is
 closed: read its state and look for current evidence of implementation, which is
@@ -466,9 +471,11 @@ those two tickets; if the chain stays, or either ticket is closed, it needs none
 An existing link or line whose two tickets stay in the same order is not one only
 the old order needed: keep it, even when a chain through a third ticket now
 implies it. If a kept order would need a new blocker on a started ticket, name
-the two tickets and ask the user before changing anything. Change the records in
-three steps, each a command of its own whose result you see before you start the
-next, never one script or one file rewrite for two steps:
+the two tickets and ask the user before changing anything.
+
+For every reorder, added order or dropped order, change the records in three
+steps, each a command of its own whose result you see before you start the next,
+never one script or one file rewrite for two steps:
 
 1. Add the missing links and lines, those for the new order as well as those for
    kept orders, and read them back. Leave for step 3 any that would make a cycle
@@ -476,6 +483,17 @@ next, never one script or one file rewrite for two steps:
 2. Remove only the links and lines that now point the wrong way or no longer
    hold, and read back what remains.
 3. Add what you left for this step, and read everything back.
+
+A failed write, or a failed or mismatching read, ends these steps: start no later
+one. Read what the tracker holds, since a write that reported an error may still
+have landed. An old link or line still there stays. If you removed one whose
+replacement is not fully there, take out whatever part of the replacement landed,
+put the old one back and read it back; restoring it adds no new blocker, even on
+a started ticket. A replacement you never tried to write is not there, even when
+reads fail. If you tried and cannot tell whether it is there, write nothing more.
+Then report what the tracker now holds, the order affected and each gap left,
+such as a record you could not restore or read, and do not report the reorder as
+done.
 
 ### Open epics with no plan
 

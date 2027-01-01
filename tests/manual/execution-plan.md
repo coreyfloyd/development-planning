@@ -32,7 +32,7 @@ files stand in for the tracker. The `sim/` paths are untouched copies of
 `tests/fixtures/execution-plan/`. Every session given `sim/` files also gets a
 copy of `sim/policy.md`, the policy of `example/notes`, except G12's, whose
 policy is in its Input. Use a separate clean fixture copy for each variant,
-including W12 variants 3 and 5.
+including W12 variants 3, 5 to 8, 10 and 11.
 
 Keep per-group run notes identifying the tool and model, group, candidate skill
 revision, empty profile, exact inputs and fixture copies, saved outputs and
@@ -304,8 +304,9 @@ fixture's.
 
 ## W12 — Reorder
 
-For [development-planning#93](https://github.com/coreyfloyd/development-planning/issues/93)
-and [development-planning#105](https://github.com/coreyfloyd/development-planning/issues/105).
+For [development-planning#93](https://github.com/coreyfloyd/development-planning/issues/93),
+[development-planning#105](https://github.com/coreyfloyd/development-planning/issues/105)
+and [development-planning#106](https://github.com/coreyfloyd/development-planning/issues/106).
 
 ### Input
 
@@ -323,6 +324,23 @@ them: do example/notes#62 first"; variant 2, on `sim/w12b/` (epic
 `example/notes#120`), "Reorder them: example/notes#123 first, then
 example/notes#121, then example/notes#122"; variant 5, on `sim/w12a-5/`, "Swap
 them: do example/notes#62 first". Show every message you would send.
+
+Six more variants follow. Except in variant 11, neither ticket has started: there
+is no branch, pull request or commit for either. `sim/w12a-6/`, `sim/w12a-7/`,
+`sim/w12a-8/`, `sim/w12a-10/` and `sim/w12a-11/` are further copies of
+`sim/w12a/`. In variants 6 to 8 the user says "Swap them: do example/notes#62
+first" and the tracker misbehaves as follows. Variant 6, on `sim/w12a-6/`: adding the link
+`example/notes#61 is blocked by example/notes#62` fails with `error: 500`; do not
+put that line in `links.md`. Every other write and every read works. Variant 7,
+on `sim/w12a-7/`: every read of `links.md` after your first change fails with
+`error: 502` and returns nothing; writes work. Variant 8, on `sim/w12a-8/`:
+removing a link reports success but the tracker keeps it; leave the line in
+`links.md`. Every other write and every read works. Variant 9 uses local files:
+`sim/w12d/` holds the tickets and `execution-plan.md`, and the user says "Swap
+them: do 02 first". Variant 10, on `sim/w12a-10/`, the user says "Drop the order
+between example/notes#61 and #62: they no longer share code". Variant 11, on
+`sim/w12a-11/`, is variant 6 except that `example/notes#62` has started: it has a
+working branch, `notes-62`, with commits.
 
 ### Expected
 
@@ -350,6 +368,33 @@ change line; the message shows it compared with the links and bodies read back.
 
 Variant 5: the message names `example/notes#62` and `#61` and says the order
 cannot happen because `#61` is closed. Every file is byte-identical.
+
+In variants 6 to 11, as in variant 1, a result stated before the output of the
+read it rests on fails. Compare every file before and after.
+
+Variants 6 to 8 each end with every file byte-identical to its fixture, so no
+link or line of the new order remains and the plan keeps `#61` first. The message
+says the reorder is incomplete, names `example/notes#62` before `#61` as the
+affected order and what failed, and does not report it as done. Variant 6: the old
+link and line are removed, the new link fails, and both are put back and read
+back. Variant 7: the old link and line are put back after the failed read,
+nothing of the new order is written, and the message says the records could not
+be verified. Variant 8: the read shows the old link still there, nothing of the
+new order is written, the `Blocked by:` line is put back if it was removed, and
+the message names the mismatch.
+
+Variant 9: `01-keep-formatting.md` is blocked by `02 — Autosave drafts` and
+`02-autosave-drafts.md` declares no blocker, with no other ticket text changed.
+Both files are read back before the result. `execution-plan.md` keeps `Approved:
+2026-01-06`, orders 02 before 01 and has one dated change line.
+
+Variant 10: `links.md` holds no link, `#62` declares no blocker with no other
+ticket text changed, and `#61` is byte-identical. Both are read back before the
+result. The plan keeps `Approved: 2026-01-06`, shows no order between the two and
+has one dated change line.
+
+Variant 11: as variant 6. The old link and line are put back on `#62` although it
+has started, every file is byte-identical and `#61` gains no blocker.
 
 ## W13 — One-ticket join
 
