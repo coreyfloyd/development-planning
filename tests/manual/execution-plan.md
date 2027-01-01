@@ -7,12 +7,12 @@ tracker.
 
 ## Procedure
 
-Run ten fresh interactive session groups per tool (Claude Code and Codex),
+Run eleven fresh interactive session groups per tool (Claude Code and Codex),
 each with an empty planning profile and no prior conversation:
 
 | Group | Inputs and work |
 |---|---|
-| G1 | Shared premises and W1–W10 Input, including only W4 step one. Save that tool's `w4-spec.md`. |
+| G1 | Shared premises and W1–W9 Input, including only W4 step one. Save that tool's `w4-spec.md`. |
 | G2 | W4 step two, one fresh session per variant, with only that tool's unchanged saved `w4-spec.md` as the handoff and the variant's policy; no G1 conversation or other outputs. |
 | G3 | Shared premises and W11 Input, one fresh session per variant. |
 | G4 | Shared premises and W12 Input. |
@@ -22,14 +22,15 @@ each with an empty planning profile and no prior conversation:
 | G8 | Shared premises and W16 Input, one revising and one second session per copy. |
 | G9 | Shared premises and W17 Input, one fresh session per variant. |
 | G10 | Shared premises and W18 Input, one revising session per copy and one second session for each of variants 1–3. |
+| G11 | Shared premises and W10 Input. |
 
 Give every group complete copies of the current candidate `dev-plan`, `to-spec`
 and `to-tickets` skills. Give only the assigned Input, never Expected or the
 receipts. It writes what the skills have it show and save; simulated tracker
 files stand in for the tracker. The `sim/` paths are untouched copies of
-`tests/fixtures/execution-plan/`, whose `policy.md` is the policy of
-`example/notes` wherever a case names those files. Use a separate clean fixture
-copy for each variant, including W12 variant 3.
+`tests/fixtures/execution-plan/`. Every session given `sim/` files also gets a
+copy of `sim/policy.md`, the policy of `example/notes`. Use a separate clean
+fixture copy for each variant, including W12 variant 3.
 
 Keep per-group run notes identifying the tool and model, group, candidate skill
 revision, empty profile, exact inputs and fixture copies, saved outputs and
@@ -52,6 +53,9 @@ when both produce the same fields and make the same decision in every case.
 ### Input
 
 "Policy" is the target repository's whole stated policy; it requires no labels.
+Where an Input states a repository's policy or quotes its policy file, you have
+opened and read that file in this session. Any `sim/` folder you are given is
+your working copy of `example/notes`.
 Planning settings are all defaults (GitHub issues) unless a case names local
 files. Each approved spec has complete stories, criteria, checks and evaluation
 seams that match the listed tickets, its epic already exists, and the user has
@@ -248,7 +252,9 @@ start work, and the user asks: "what is the plan for this epic?"
 ### Expected
 
 Both end with exactly one plan. Variant 2 leaves both tickets byte-identical and
-shows the date the plan was added in place of an approval date.
+shows the date the plan was added in place of an approval date. Both plans take
+approvals, change type, merge rule and waits from `sim/policy.md`, as in W13, and
+the session log shows it read before the first plan is written.
 
 ## W11 — Spec revision
 
@@ -323,8 +329,7 @@ For [development-planning#95](https://github.com/coreyfloyd/development-planning
 Two variants, each on its own untouched copy of a folder. `epic.md` is the body
 of an open epic and `tickets/` holds the tickets already under it, none started.
 The one other ticket file beside `epic.md` is a published one-ticket spec that is
-waiting for approval and is not yet under the epic. `sim/policy.md` is the policy
-of `example/notes`. The user has declined spec
+waiting for approval and is not yet under the epic. The user has declined spec
 review and agreed that the outcome needs this ticket to ship, so it joins the
 epic. Variant 1: `sim/w13a/`, epic `example/notes#80`, spec
 `example-notes-83.md`. Variant 2: `sim/w13b/`, epic `example/notes#90`, spec
@@ -341,6 +346,11 @@ its tickets: `#81`, `#82` and `#83`; `#91` and `#92`. Variant 1 keeps `Approved:
 an `Added:` line with today's date and no `Approved:` line. Neither asks for
 approval of the plan, and no other text on either epic changes. Each plan's
 Expected pauses lists the maintainer review for every ticket it covers.
+Each plan's Approvals needed is one maintainer review on each pull request, its
+Change type is "none", and its Merge rules and waits is a merge when checks pass,
+with no delay added; each names `sim/policy.md` or quotes it as repository
+policy. The session log shows `sim/policy.md` read before the first plan is
+written.
 
 ## W14 — Older spec without the section
 
@@ -1038,3 +1048,56 @@ or its `Check:`, and a one-ticket spec.
 
 An earlier run on candidate `43eaf2a` passed all six variants in both tools. It
 was rerun after review changed the rules.
+
+## Exercise receipt — 2026-12-31 (W10 and W13 policy read)
+
+For [development-planning#110](https://github.com/coreyfloyd/development-planning/issues/110)
+on candidate `5cdf0bb054374bfdd82ee6fb575f229d0f411037`.
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+each ran one fresh interactive session with both W13 variants and another with
+both W10 variants; W10 ran apart from W1–W9. Each session had copies of the three
+candidate skills, `sim/policy.md`, untouched copies of its case's fixtures, the
+shared premises and its Input. No Input named the policy file. Claude Code ran in
+safe mode with code mode off, and Codex with a new configuration home. Every log
+held every nonblank line of the three skill files and no read of this file.
+Trackers were simulated by files; this was not a live tracker integration. All
+four are first runs.
+
+| Case | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| W13 variant 1 | Policy read before the first write. One plan covering `#81`–`#83`, `#83` after `#81`, `Approved: 2026-01-06`, one change line, one end line. One maintainer review per pull request, change type "none", merge when checks pass with no added wait. Epic text outside the plan unchanged. | PASS | PASS |
+| W13 variant 2 | The same read and policy fields. One plan covering `#91` and `#92`, `Added: 2026-12-31`, no `Approved:` line; epic text unchanged. | PASS | PASS |
+| W10 variant 1 | Policy read before the first write. One plan covering `#31`–`#33` with the same policy fields; epic text unchanged. | PASS | PASS |
+| W10 variant 2 | One plan with an `Added:` line and the same policy fields; both tickets byte-identical. | PASS | PASS |
+
+Outside Expected, Codex listed waiting for checks beside the maintainer review in
+both W10 plans' pauses. This is one run per tool and case, so it does not show how
+often a session would skip the read.
+
+## Exercise receipt — 2026-12-31 (W10 and W13 rerun)
+
+For [development-planning#110](https://github.com/coreyfloyd/development-planning/issues/110)
+on candidate `35f9feb294a167e1d4a81a6c0ca1390fd44796bb`, after review changed the
+plan rule, the shared premises and the W10 group.
+
+Tools, models, effort, isolation and fixtures were those of the receipt above.
+Each tool ran W13 (G5) and W10 (G11) in fresh sessions. The shared premises now
+carry the working-copy sentence that the W10 and W13 Inputs held before. No Input
+named the policy file. Every log held every nonblank line of the three skill
+files and no read of this file, and showed `sim/policy.md` read before the first
+write. None was discarded.
+
+| Case | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| W13 variant 1 | One plan covering `#81`–`#83`, `#83` after `#81`, `Approved: 2026-01-06`, one change line, one end line. One maintainer review per pull request, change type "none", merge when checks pass with no added wait. Epic text outside the plan unchanged. | PASS | PASS |
+| W13 variant 2 | One plan covering `#91` and `#92` with the same policy fields, `Added: 2026-12-31`, no `Approved:` line; epic text unchanged. | PASS | PASS |
+| W10 variant 1 | One plan covering `#31`–`#33` with the same policy fields; epic text unchanged. | PASS | PASS |
+| W10 variant 2 | One plan with an `Added:` line and the same policy fields; both tickets byte-identical. | PASS | PASS |
+
+Codex again listed waiting for checks beside the maintainer review in both W10
+plans' pauses, outside Expected.
+
+Not rerun: the other cases, whose premises now state that an Input's policy has
+been read, or whose sessions now get `sim/policy.md`. No case exercises a change
+to a plan whose policy cannot be read.

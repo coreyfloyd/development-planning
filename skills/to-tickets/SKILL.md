@@ -274,6 +274,17 @@ An epic with two or more tickets, counting all of its tickets, has exactly one
 execution plan. A single ticket gets none. The plan reports the rules that apply;
 it enforces none of them and adds no approval wait when work starts.
 
+**Read the policy first.** Before you draft or change a plan, a one-ticket join
+included, open and read in this session each ticket's target repository's own
+policy and settings: its agent and contribution instructions (such as
+`AGENTS.md` or `CONTRIBUTING.md`), policy files and settings. Search the
+repository for them when nothing names them. The existing plan, the spec and the
+tickets do not stand in for this read. Write "unknown", with the reason, for
+whatever you cannot read there, and name no source you did not open. One
+exception: when you change an existing plan and cannot read a repository's policy
+or settings, keep what the plan already takes from them, sources named, wherever
+the change does not affect it, and tell the user it was not rechecked.
+
 ### Fields
 
 | Field | What it says | Take it from |
