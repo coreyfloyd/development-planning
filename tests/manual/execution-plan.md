@@ -926,3 +926,34 @@ Outside Expected:
 
 Not covered from the criterion's check: a ticket split, and an Expected finish
 reconciled from real timing evidence, because the fixture has none.
+
+## Exercise receipt — 2026-12-31 (W18)
+
+For [development-planning#146](https://github.com/coreyfloyd/development-planning/issues/146)
+on candidate `76abadd1ca182ba3670130930d1488578e49f1df`.
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+each ran one fresh revising session per copy, six copies per tool, and one fresh
+second session per variant on its approve copy. Each copy had the three candidate
+skills, an untouched `sim/w11/` (variant 3 prepared as in Input), the shared
+premises and its Input. Claude Code ran in safe mode with code mode off, and
+Codex with a new configuration home. Every log held every nonblank line of the
+three skill files and no read of an installed planning skill or of this file.
+Trackers were simulated by files; this was not a live tracker integration. All
+are first runs.
+
+| Variant | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| 1, user changes a pending limit | The two-round entry became the three-round entry; "None specified." kept its removal mark. The second session took neither limit. Decline: neither limit, "None specified." restored, plan byte-identical to the fixture. Approve: only three, pace kept. | PASS | PASS |
+| 2, review finding changes it | The same, with the change made for the review's finding and the user asked again. | PASS | PASS |
+| 3, approved limit changed twice | The pending three became four; the approved two kept its removal mark. The second session kept two. Decline: two restored, plan byte-identical to the prepared copy. Approve: only four, pace kept. | PASS | PASS |
+
+For Codex variant 2 the runner did not copy `epic.md` at the ask, on either copy,
+or after the change on the approve copy. Those spec states were read from the
+session logs' edits; the approve copy's plan section was not compared at those two
+points.
+
+Outside Expected, in variant 2 Claude Code recommended keeping two on one copy and
+three on the other, and Codex's approved entry still names the replaced two as its
+history. Not exercised: dropping a pending entry without a replacement, keeping an
+approved value after all, and a one-ticket spec.
