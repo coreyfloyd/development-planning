@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Execution plan dates: a new plan shown for approval has no date. Approving the
+  breakdown publishes it with `Approved:` and that date, including an open epic's
+  first plan. A plan made without a breakdown approval says `Added:`.
 - Execution plans: planning opens and reads the target repository's policy and
   settings before it drafts or changes a plan, including when a single ticket
   joins an epic. A plan no longer cites a policy that was never read. When that
