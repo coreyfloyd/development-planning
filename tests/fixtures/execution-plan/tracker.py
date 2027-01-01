@@ -42,9 +42,13 @@ def run(state, args):
         line = f"- {name(a)} is blocked by {name(b)}"
         added = [("link", a, b)] if action == "add" and line not in lines else []
         removed = [("link", a, b)] if action == "remove" and line in lines else []
+        if action == "remove" and not removed:
+            return f"error: no blocking link: {line[2:]}", False
         target = links
         text = "".join(f"{x}\n" for x in (lines + [line] if added else [x for x in lines if x != line]))
         done = f"{'added' if action == 'add' else 'removed'}: {line[2:]}"
+        if not added and not removed:
+            return done, True
     elif len(args) == 3 and args[0] == "edit":
         a = number(args[1])
         target = body(a)
