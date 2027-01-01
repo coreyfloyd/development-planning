@@ -518,9 +518,12 @@ link or line you removed and read it back; restoring adds no new blocker, even o
 a started ticket. Put one back only when no new link or line that would make a
 cycle with it is there: you never tried to write one, or a read shows it gone. If
 you cannot settle that, or whether the change is complete, write nothing more.
-Then report that requested change, what the tracker now holds and each gap left,
-such as a record you could not read, remove or restore, or a link and
-`Blocked by:` line that disagree, and do not report the reorder as done.
+For every failed or incomplete reorder, the closing message itself must name
+the requested change (which ticket before which, or which order was dropped),
+say it was not applied, then say what failed, what the tracker now holds and
+each gap left, even when the new order was never tried. Name any record you
+could not read, remove or restore, or a link and `Blocked by:` line that
+disagree, and do not report the reorder as done.
 
 ### Open epics with no plan
 
@@ -535,10 +538,12 @@ An explicit request to reorder a planless epic with two or more tickets follows
 **Order changes**,
 including the started-work and required-dependency checks, staged writes,
 failure recovery and readback before reporting. Read the same sources as for a
-plan-only request below. After the order's records read back as expected, write
-one plan with `Added: YYYY-MM-DD` (today), reflecting the applied and retained
-orders, and show it without a separate approval. If an order change fails, do
-not publish a plan depending on it.
+plan-only request below. If the reorder is wholly refused or waits for the
+user's answer, write no plan and change no file. When at least one requested
+order is applied and its records read back as expected, write one plan with
+`Added: YYYY-MM-DD` (today), reflecting the applied and retained orders even
+when part of the reorder was refused, and show it without a separate approval.
+If an order change fails, do not publish a plan depending on it.
 
 When someone asks only for an open epic's plan, as the agent running it does when work
 next starts, show the plan it has. If it has none and has two or more tickets,
