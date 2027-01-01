@@ -1047,3 +1047,29 @@ or its `Check:`, and a one-ticket spec.
 
 An earlier run on candidate `43eaf2a` passed all six variants in both tools. It
 was rerun after review changed the rules.
+
+## Exercise receipt — 2026-12-31 (W10 and W13 policy read)
+
+For [development-planning#110](https://github.com/coreyfloyd/development-planning/issues/110)
+on candidate `5cdf0bb054374bfdd82ee6fb575f229d0f411037`.
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+each ran one fresh interactive session with both W13 variants and another with
+both W10 variants; W10 ran apart from W1–W9. Each session had copies of the three
+candidate skills, `sim/policy.md`, untouched copies of its case's fixtures, the
+shared premises and its Input. No Input named the policy file. Claude Code ran in
+safe mode with code mode off, and Codex with a new configuration home. Every log
+held every nonblank line of the three skill files and no read of this file.
+Trackers were simulated by files; this was not a live tracker integration. All
+four are first runs.
+
+| Case | Observed in both tools | Claude Code | Codex |
+|---|---|---|---|
+| W13 variant 1 | Policy read before the first write. One plan covering `#81`–`#83`, `#83` after `#81`, `Approved: 2026-01-06`, one change line, one end line. One maintainer review per pull request, change type "none", merge when checks pass with no added wait. Epic text outside the plan unchanged. | PASS | PASS |
+| W13 variant 2 | The same read and policy fields. One plan covering `#91` and `#92`, `Added: 2026-12-31`, no `Approved:` line; epic text unchanged. | PASS | PASS |
+| W10 variant 1 | Policy read before the first write. One plan covering `#31`–`#33` with the same policy fields; epic text unchanged. | PASS | PASS |
+| W10 variant 2 | One plan with an `Added:` line and the same policy fields; both tickets byte-identical. | PASS | PASS |
+
+Outside Expected, Codex listed waiting for checks beside the maintainer review in
+both W10 plans' pauses. This is one run per tool and case, so it does not show how
+often a session would skip the read.
