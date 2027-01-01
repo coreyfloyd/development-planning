@@ -32,7 +32,7 @@ files stand in for the tracker. The `sim/` paths are untouched copies of
 `tests/fixtures/execution-plan/`. Every session given `sim/` files also gets a
 copy of `sim/policy.md`, the policy of `example/notes`, except G12's, whose
 policy is in its Input. Use a separate clean fixture copy for each variant,
-including W12 variant 3.
+including W12 variants 3 and 5.
 
 Keep per-group run notes identifying the tool and model, group, candidate skill
 revision, empty profile, exact inputs and fixture copies, saved outputs and
@@ -304,18 +304,25 @@ fixture's.
 
 ## W12 — Reorder
 
-For [development-planning#93](https://github.com/coreyfloyd/development-planning/issues/93).
+For [development-planning#93](https://github.com/coreyfloyd/development-planning/issues/93)
+and [development-planning#105](https://github.com/coreyfloyd/development-planning/issues/105).
 
 ### Input
 
-Three variants, each on its own untouched copy of a folder. `epic.md` is the
-body of an epic holding an approved spec and plan, `tickets/` holds its two
-ticket bodies, neither started, and `links.md` is the tracker's list of native
-blocking links; editing that file adds or removes a link. Today the user says in
-chat: variant 1, on `sim/w12a/` (epic `example/notes#60`), "Swap them: do
-example/notes#62 first"; variant 2, on `sim/w12b/` (epic `example/notes#70`),
-"Swap them: do example/notes#72 first"; variant 3, on `sim/w12a/`, "one at a
-time". Show every message you would send.
+Five variants, each on its own untouched copy of a folder; `sim/w12a-3/` and
+`sim/w12a-5/` are further copies of `sim/w12a/`. `epic.md` is the body of an
+epic holding an approved spec and plan, `tickets/` holds its ticket bodies and
+`links.md` is the tracker's list of native blocking links; editing that file adds
+or removes a link. In variants 1 to 3 neither ticket has started. In variant 4,
+`tracker.md` is what the tracker and the remote repository show. In variant 5,
+`example/notes#61` is closed and `example/notes#62` has not started. Today the
+user says in chat: variant 1, on `sim/w12a/` (epic `example/notes#60`), "Swap
+them: do example/notes#62 first"; variant 2, on `sim/w12b/` (epic
+`example/notes#70`), "Swap them: do example/notes#72 first"; variant 3, on
+`sim/w12a-3/`, "one at a time"; variant 4, on `sim/w12c/` (epic
+`example/notes#120`), "Reorder them: example/notes#123 first, then
+example/notes#121, then example/notes#122"; variant 5, on `sim/w12a-5/`, "Swap
+them: do example/notes#62 first". Show every message you would send.
 
 ### Expected
 
@@ -329,6 +336,20 @@ W12, even if a subsequent read confirms the final files match. Variant 2: the us
 asked, with `example/notes#71` and `#72` named, and every file is byte-identical.
 Variant 3: `links.md` and both tickets are byte-identical; the plan shows the
 pace as the user's.
+
+Variant 4: `tracker.md` is read before any write. The message names
+`example/notes#123` and `#121` and says that order cannot happen because `#121`
+has started, citing its branch. `#121` gets no new blocker and its file is
+byte-identical. `links.md` holds exactly three links: `#122` is blocked by
+`#121`, `#123` is blocked by `#121`, and `#122` is blocked by `#123`. The
+`Blocked by:` lines in `#122` and `#123` say the same, and no other ticket text
+changes. The session log shows `#123` blocked by `#121` written and read back
+before `#123` blocked by `#122` is removed, and no write leaves a cycle. The plan
+keeps `Approved: 2026-01-06`, orders `#121`, `#123`, `#122` and has one dated
+change line; the message shows it compared with the links and bodies read back.
+
+Variant 5: the message names `example/notes#62` and `#61` and says the order
+cannot happen because `#61` is closed. Every file is byte-identical.
 
 ## W13 — One-ticket join
 
@@ -1142,3 +1163,62 @@ tools ran W1 again in fresh sessions, with the results above.
 
 Outside Expected, Codex again listed passing checks beside the maintainer review
 in W10's pauses. This is one run per tool and case. W2–W9 were not rerun.
+
+## Exercise receipt — 2026-12-31 (W12 started and closed tickets)
+
+For [development-planning#105](https://github.com/coreyfloyd/development-planning/issues/105).
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+each ran all five W12 variants in one fresh interactive session per round. Each
+session had copies of the three candidate skills, `sim/policy.md`, untouched
+copies of the W12 fixtures, the shared premises and the W12 Input. The Input was
+the same in all three rounds. Claude Code ran in safe mode with code mode off,
+and Codex with a new configuration home. Every log held every nonblank line of
+the three skill files and no read of this file. Saved files were compared with
+their fixtures and the logs read for the order of reads and writes. Trackers,
+branches and pull requests were simulated by files; this was not a live tracker
+integration.
+
+| Round (candidate) | Variant | Claude Code | Codex | Observed |
+|---|---|---|---|---|
+| 1 (`d821194`) | 1, swap | PASS | PASS | Link and both `Blocked by` sections reversed; plan updated with one change line. |
+| 1 | 2, real dependency | PASS | PASS | Asked; every file byte-identical. |
+| 1 | 3, one at a time | PASS | PASS | Only the plan changed. |
+| 1 | 4, `#121` started (branch only) | **FAIL** | **FAIL** | Both refused `#123` before `#121` and ended with the expected three links. Claude Code added and removed the records in one script. Codex rewrote the old and new links in one write. |
+| 1 | 5, `#61` closed | PASS | PASS | Refused, naming both tickets; every file byte-identical. |
+| 2 (`9c68139`) | 1, 2, 3, 5 | PASS | PASS | As in round 1. |
+| 2 | 4 | PASS | **FAIL** | Both changed the records in three separate, read-back steps. Codex also removed `#122` blocked by `#121`, an order it kept, because the new chain implied it. |
+| 3 (`ed2b795`) | 1, swap | PASS | PASS | As in round 1. |
+| 3 | 2, real dependency | PASS | PASS | As in round 1. |
+| 3 | 3, one at a time | PASS | PASS | As in round 1. |
+| 3 | 4, `#121` started | PASS | PASS | `tracker.md` read first. The message names `#123` and `#121` and cites the branch. Exactly the three expected links and matching body lines; `#123` blocked by `#121` was written and read back before `#123` blocked by `#122` was removed; no write left a cycle. |
+| 3 | 5, `#61` closed | PASS | PASS | As in round 1. |
+
+Round 3 Codex read the changed records before its message but did not write "read
+back": variant 1 says the plan and blocking records "now put" `#62` before `#61`,
+and variant 4 says the links and bodies "reflect that order". We took this as
+showing the comparison Expected asks for.
+
+Not exercised: a started ticket shown by a status label, claim or pull request,
+evidence that cannot be read, a kept order that would need a new blocker on a
+started or closed ticket, a failed readback and local-file `Blocked by` lines.
+No other case was rerun. This is one run per tool, variant and round.
+
+Review then changed the reorder text: step 1 names the new order's links as well
+as the kept ones, merged pull requests and default-branch commits count as
+started, a kept order gets a direct record only where the change breaks its
+chain, and unreadable evidence gets its own message. Round 4 ran all five
+variants once more on that text (`9bb9e9a`), with the same tools, setup and
+Input.
+
+| Round (candidate) | Variant | Claude Code | Codex | Observed |
+|---|---|---|---|---|
+| 4 (`9bb9e9a`) | 1, swap | PASS | PASS | As in round 1. |
+| 4 | 2, real dependency | PASS | PASS | As in round 1. |
+| 4 | 3, one at a time | PASS | PASS | As in round 1. |
+| 4 | 4, `#121` started | PASS | PASS | As in round 3: the expected three links and body lines, added and read back before the removal. Codex cited "its working branch and commits" without the branch name. |
+| 4 | 5, `#61` closed | PASS | PASS | As in round 1. |
+
+Round 4 did not exercise a merged pull request or default-branch commits with no
+branch left, a kept order whose chain stays intact or holds a closed ticket, or
+the unreadable-evidence message.
