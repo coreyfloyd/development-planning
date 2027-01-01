@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.16 — 2027-01-01
 
 - Execution plan reorders: the result is stated only after the readback output
   is seen, and on GitHub the readback uses only the blocking link and
