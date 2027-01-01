@@ -87,8 +87,9 @@ The mark ends the entry and covers all of it.
   `(pending approval)`.
 - An entry ending `(pending approval)` was never approved. To change or drop it,
   for the user or a review finding, edit or delete that entry itself; never mark
-  it `(pending removal)`. An edited entry takes the date and words of this
-  change, or names the review finding, never words given for the old value.
+  it `(pending removal)`. An entry the user changed takes the date and words of
+  that change, never words given for the old value. For a review finding's
+  change, see §Criterion sources and §Run directions.
 - Delete an approved entry's mark only when its value is to stay after all and no
   pending entry still replaces it. So dropping the last entry added in place of
   "None specified." also unmarks that line.
@@ -146,9 +147,10 @@ line, in one of two forms. No criterion is written without one.
 
 Take the origin from the grilling handoff's marking, or from a later dated reply
 by the user (a change asked for at approval, an answered open question), which is
-their words too. Never tag a criterion with
-the user's name without their dated words. A `planner` criterion is the minimum
-the user's outcome needs and never widens their scope.
+their words too. A criterion that a review finding changes is `Source: planner`,
+unless the user stated the new value. Never tag a criterion with the user's name
+without their dated words. A `planner` criterion is the minimum the user's
+outcome needs and never widens their scope.
 
 ## Delivery and later checks
 
@@ -180,7 +182,9 @@ override (such as "no soak") the user states for running the work, wherever in
 planning they state it, with the date and their words. Another session may write
 the ticket breakdown from the spec alone, so a direction missing here is lost.
 These are instructions for running the work, not acceptance criteria. State
-"None specified" when the user set none; never add one of your own.
+"None specified" when the user set none; never add one of your own. A review
+finding never changes or drops a direction on its own: ask the user first, then
+record their dated answer, never the reviewer's value as theirs.
 
 ## Spec Template
 
