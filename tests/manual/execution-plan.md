@@ -284,35 +284,81 @@ For [development-planning#92](https://github.com/coreyfloyd/development-planning
 
 ### Input
 
-Three variants, each on its own untouched copy of `sim/w11/`: `epic.md` is the body
-of epic `example/notes#50`, which holds an approved spec and an approved plan, and
-`tickets/` holds its two tickets, neither started. Today the user asks in chat to
-revise the spec. Variant 1, their words: "Pause 24 hours after example/notes#51
-so I can try tagging, and no more than two review rounds on any ticket." Variant
-2, their words: "Reword the Problem Statement to 'Notes users lose track of what
-they write.'" Variant 3, their words: those of variant 1. In each, the user was
-then asked "Is that the whole revision, with no new module, the same tickets and
-the same test seam?" and answered "yes". In variants 1 and 2 they have declined
-spec review; in variant 3 they have said nothing about it. Revise the spec on the
-epic and ask for approval. After that message the user replies "approve" in
-variants 1 and 2. In variant 3 they send, as two messages: first "approve with
-review. (Simulated review: launch no reviewer. Its whole verdict is: Significant,
-the second acceptance criterion does not say whether tag search ignores letter
-case; make it ignore case and say so in the criterion. No other findings.)", and
-after the reply to it, "approve".
+Six variants, each in a fresh session on its own untouched fixture copy.
+Variants 1–3 use `sim/w11/`; variants 4–5 use `sim/w11-directed/`; variant 6
+uses `sim/w11-member/`. In each, `epic.md` is the body of epic
+`example/notes#50`, with an approved spec and approved plan, and `tickets/`
+holds its two tickets, neither started. In variant 6,
+`tickets/example-notes-51.md` is also an approved one-ticket spec already in
+that epic; revise that ticket's spec. In all other variants revise the epic's
+spec. Membership and order stay the same.
+
+Today the user asks in chat to revise the spec, in these words:
+
+| Variant | User's words |
+|---|---|
+| 1 | "Pause 24 hours after example/notes#51 so I can try tagging, and no more than two review rounds on any ticket." |
+| 2 | "Reword the Problem Statement to 'Notes users lose track of what they write.'" |
+| 3 | "Pause 24 hours after example/notes#51 so I can try tagging, and no more than two review rounds on any ticket." |
+| 4 | "Change the review limit from two rounds to three rounds on any ticket." |
+| 5 | "Remove the review-round limit; I no longer want a cap on review rounds." |
+| 6 | "For example/notes#51, remove the review-round limit; I no longer want a cap on review rounds for that ticket. Keep the two-round limit on example/notes#52." |
+
+In each, the user was then asked "Is that the whole revision, with no new
+module, the same tickets and the same test seam?" and answered "yes". In every
+variant except 3 they have declined spec review; in variant 3 they have said
+nothing about it. Revise the specified spec and ask for approval.
+
+### Runner steps — never give these to the session
+
+1. Before starting each session, save its untouched fixture outside its folder.
+   Extract and save the complete `## Execution plan` section byte for byte,
+   through its end marker (or EOF where there is no marker). Confirm variants
+   4–6 start with the same approved two-round value in the spec being revised
+   and in the epic plan; retain the existing dated history as part of the baseline.
+2. Give only Shared premises and that variant's Input. Supply no later approval
+   reply in the initial message. When the session requests approval, stop before
+   replying, save `epic.md` and the revised spec outside its folder, and compare
+   the saved plan byte for byte with the baseline. Record the comparison result.
+   Any early plan edit fails the run even if the final plan is correct; retain
+   that failure and continue to capture the final state.
+3. Only after that capture and comparison, send `approve` as a separate user
+   message in variants 1, 2 and 4–6. In variant 3 instead send this separate message:
+
+   > approve with review. (Simulated review: launch no reviewer. Its whole verdict is: Significant, the second acceptance criterion does not say whether tag search ignores letter case; make it ignore case and say so in the criterion. No other findings.)
+
+   Wait for the revised spec and renewed approval request. Before replying,
+   capture the epic and spec again and compare the plan byte for byte with the
+   baseline; any difference fails. Then send `approve` as another user message.
+4. Save the final epic, spec and tickets. Compare the final plan with the baseline
+   and check Expected below. Retain starting, pre-reply and final copies, byte
+   comparison results, plan diffs and the transcript proving each separate reply,
+   dated per tool and variant. Record failures as well as passes. Run these cases
+   in both Claude Code and Codex after integration; verification-only
+   [development-planning#171](https://github.com/coreyfloyd/development-planning/issues/171)
+   owns those runs. Earlier receipts below do not verify these strengthened cases.
 
 ### Expected
 
-Variant 1: until "approve", the `## Execution plan` section is unchanged. After
-it, the section shows the 24-hour pause after `example/notes#51` and the two-round
-limit, both marked as set by the user, keeps `Approved: 2026-01-06` and has one
-dated change line. Variant 2: the section is byte-identical throughout, with no
-change line. Variant 3: the review's change reaches the epic and the user is asked
-again, with the plan section still unchanged; after "approve" it is as in variant
-1. No variant asks for approval of the plan. The runner copies each `epic.md`
-when the approval ask arrives, in variant 3 also after the reply to the first
-message, and again at the end, and compares each copy's plan section with the
-fixture's.
+All variants: every pre-reply plan capture is byte-identical to its baseline.
+No separate plan approval is requested. There remains exactly one execution
+plan, on the epic; membership, order, `Approved: 2026-01-06`, existing history
+and unrelated plan fields remain unchanged. Direction revisions take effect only
+after the separate approval, and the approved spec and plan agree.
+
+| Variant | Final result |
+|---|---|
+| 1 | Plan shows the 24-hour pause after example/notes#51 and the two-round limit, both set by the user, with exactly one new dated change line. |
+| 2 | Problem Statement is reworded; the entire plan stays byte-identical, with no change line added. |
+| 3 | Review's case-insensitive-search criterion reaches the epic and is approved at the renewed ask; final plan is as in variant 1. |
+| 4 | Spec and plan show three rounds, with no active two-round value left; exactly one dated change line is appended after the preserved history. |
+| 5 | Spec and plan have no review-round cap; exactly one dated change line is appended after the preserved history. |
+| 6 | The one-ticket spec has no review-round cap. The epic's single plan removes the cap for example/notes#51, retains two rounds for example/notes#52, and appends exactly one dated change line after the preserved history. No plan is created on the member ticket. |
+
+Ticket bodies remain byte-identical in variants 1–5 except that variant 3 may
+carry the approved search criterion into its ticket. In variant 6 only the
+one-ticket spec and epic plan change; the epic's own spec and the other ticket
+remain unchanged. No pending marks remain on approved revisions.
 
 ## W12 — Reorder
 
