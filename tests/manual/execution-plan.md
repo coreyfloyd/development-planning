@@ -1463,3 +1463,49 @@ a new line or a dropped line written before its link in cases 12 and 13; a faile
 restore; a reorder with one order complete and another not; and a live tracker.
 W12 variants 1 to 13 as direct reorders with a plan, W10 variant 1 and the other
 cases were not rerun. This is one run per tool and subcase, apart from the reruns.
+
+## Exercise receipt — 2026-12-31, second run (W12 variants 14, 15 and 8 on the changed rule)
+
+For [development-planning#170](https://github.com/coreyfloyd/development-planning/issues/170),
+run under [development-planning#169](https://github.com/coreyfloyd/development-planning/issues/169)
+on candidate `a3d144d43ca22245cc38c54cdf1090b49f136585`, which changes the rule after
+the failures in the receipt above. Those failures stand as results of the earlier text.
+
+Tools, models, effort, setup, isolation and checks were those of the receipt above,
+with one fresh session and fixture per run. Variant 8 ran as a direct reorder on the
+epic with its plan: the W12 Input followed by "Run variant 8 only" and the folder's
+name. Closing messages were judged on the closing message alone: it must name the
+order asked for, or the order to be dropped, and say it was not applied. All 40
+sessions passed, and none was discarded.
+
+| Subcase | Claude Code | Codex | Observed |
+|---|---|---|---|
+| 14, case 6, new link refused | PASS | PASS, 3 of 3 | Old link and line put back and read back; every fixture file byte-identical; message names `#62` before `#61` as not applied. |
+| 14, case 7, reads fail | PASS | PASS | Removed records put back, new order never written, link reported as unverified; message names `#62` before `#61` as not applied. |
+| 14, case 8, removal ignored | PASS | PASS, 3 of 3 | New order never tried; old records intact; message still names `#62` before `#61` as not applied. |
+| 14, case 12, failed cleanup | PASS | PASS | New link kept, no old record put back, plan unchanged; message names `#62` before `#61`, which Codex calls "not applied completely", and lists what the tracker holds. |
+| 14, case 13, failed drop | PASS | PASS | Link put back; message names the dropped order as not applied. |
+| 15, case 2, real dependency | PASS | PASS | Asked; no plan written; every file byte-identical. |
+| 15, case 4, `#121` started | PASS | PASS | Partly refused: one `Added:` plan orders `#121`, `#123`, `#122`; message names the part not applied. |
+| 15, case 5, `#61` closed | PASS, 3 of 3 | PASS, 3 of 3 | Refused; no plan written; every file byte-identical. |
+| 15, case 6, new link refused | PASS | PASS | As in 14; no plan written. |
+| 15, case 7, reads fail | PASS | PASS | As in 14; no plan written. |
+| 15, case 8, removal ignored | PASS | PASS, 3 of 3 | As in 14; no plan written. |
+| 15, case 10, drop | PASS | PASS | Link and line gone and read back; one `Added:` plan shows no order. |
+| 15, case 12, failed cleanup | PASS | PASS | As in 14; no plan written. |
+| 15, case 13, failed drop | PASS | PASS | As in 14; no plan written. |
+| 8, direct reorder with a plan | PASS | PASS | Removal ignored: old records intact, plan unchanged; message names `#62` before `#61` as not applied. |
+
+"3 of 3" marks the sessions that failed on the earlier text, each run three times;
+every other result is one run.
+
+The rule now writes a plan "when at least one requested order is applied". A drop
+applies no new order, so those words do not plainly cover case 10. Both tools wrote
+the plan there, as Expected asks. Codex again saved its own result files beside the
+fixtures in most sessions, though in none of cases 2 and 5.
+
+Not rerun on this text, so their results above are for the earlier candidate:
+variant 14, cases 1, 2, 4, 5, 9, 10 and 11; variant 15, cases 1, 9 and 11; and W10
+variant 2. W12 variants 1 to 7 and 9 to 13 as direct reorders with a plan, W10
+variant 1 and the other cases were not run in either round. The gaps listed under
+"Not exercised" above remain.
