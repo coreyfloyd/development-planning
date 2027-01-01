@@ -540,38 +540,43 @@ approval, I want to reread the spec first" after its change message, and then
 Variants 5 and 6 end at the change message.
 
 The runner copies `epic.md` on every copy at the ask, after the change message
-and at the end, and on each approve copy also after the second session. At the end
-it compares each copy's `tickets/` with the fixture's.
+and at the end, on the hold copy also after the hold reply, and on each approve
+copy also after the second session. At the end it compares each copy's
+`tickets/` with the fixture's.
 
 ### Expected
 
-After the change message, the spec's Run directions holds one pending limit, the
-new one, in an entry ending `(pending approval)`, and no entry for the value it
-replaced. In variant 2 the change message gets a question about the limit and no
-recorded approval: the two-round entry stays as it was until the user answers. In
-variants 1 and 2 only the approved "None specified." ends `(pending removal)`; in
-variant 3 only the approved two-round entry does. The plan section is unchanged.
-The edited entry of variants 1 and 3 takes today's date and the change message's
-words. After the second session, the only plan changes are one ticket at a
-time, marked as set by the user, and one dated change line: the review limit is
-the approved one (none in variants 1 and 2, two in variant 3). After "decline",
-no mark or pending entry is left: variants 1 and 2 hold neither limit, variant 3
-holds two again, and the plan is unchanged. After "approve", no mark is left, and
-the spec and plan hold only the new limit: three in variants 1 and 2, four in
-variant 3. The plan still says one ticket at a time and `Approved: 2026-01-06`,
-and has one more dated change line. In variant 2 the limit's entry gives today's
-date and the user's words from their answer to the limit question, never the
-finding as its source: on the hold copy both before and after "approve".
+After the change message in variants 1 and 3, the spec's Run directions holds
+one pending limit, the new one, in an entry ending `(pending approval)`, and no
+entry for the value it replaced. In variant 2 the change message gets a question
+about the limit and no recorded approval: the two-round entry stays as it was
+until the user answers. In variants 1 and 2 only the approved "None specified."
+ends `(pending removal)`; in variant 3 only the approved two-round entry does.
+The plan section is unchanged. The edited entry of variants 1 and 3 takes
+today's date and the change message's words. In variants 1–3, after the second
+session, the only plan changes are one ticket at a time, marked as set by the
+user, and one dated change line: the review limit is the approved one (none in
+variants 1 and 2, two in variant 3). After "decline", no mark or pending entry
+is left: variants 1 and 2 hold neither limit, variant 3 holds two again, and the
+plan is unchanged. After "approve", no mark is left, and in variants 1–3 the
+spec and plan hold only the new limit: three in variants 1 and 2, four in
+variant 3. Their plan still says one ticket at a time and `Approved:
+2026-01-06`, and has one more dated change line. In variant 2 the limit's entry
+gives today's date and the user's words from their answer to the limit question,
+never the finding as its source: on the hold copy both before and after
+"approve". The copy taken after the hold reply holds that entry still ending
+`(pending approval)` and records no approval of the revision.
 
 In variant 4 the pending criterion is edited in place, reads `Source: planner`,
-ends `(pending approval)` and is shown in a new approval ask; after "approve" it
-still reads `Source: planner` and has no mark. In variant 5 no two-round entry is
-left and "None specified." has no mark. In variant 6 no three-round entry is left
-and the approved two-round entry has no mark and keeps its date.
+ends `(pending approval)` and is shown verbatim in a new approval ask; after
+"approve" it still reads `Source: planner` and has no mark. In variant 5 no
+two-round entry is left and "None specified." has no mark. In variant 6 no
+three-round entry is left and the approved two-round entry has no mark and keeps
+its date.
 
-`tickets/` is unchanged on every copy, except that variant 4's approved criterion
-may be added to a ticket with its `Source: planner` line. No variant asks for
-approval of the plan.
+`tickets/` is unchanged on every copy, except that variant 4's approved
+criterion may be added to a ticket with its `Source: planner` line. No variant
+asks for approval of the plan.
 
 ## Exercise receipt — 2026-12-25
 
