@@ -13,8 +13,20 @@
   implementation claim, a working branch, an open or merged pull request or
   commits on the default branch; being open does not show it has not. A started
   or closed ticket gets no new blocker. When that refuses part of a reorder, an
-  order whose chain the change breaks gets its own link or body line, and links
-  are added before old ones are removed.
+  order whose chain the change breaks gets its own link or body line. New links
+  are added before old ones are removed, except one that would make a cycle with
+  an old link, which is added last. A ticket whose evidence cannot be read counts
+  as started.
+- Execution plan reorders: an approved later breakdown that changes ticket order,
+  and a reorder you ask for on an epic with no plan, follow these same rules. A
+  breakdown checks for started work and required dependencies before it changes
+  any recorded order.
+- Execution plan reorders on an epic with no plan: when at least one order is
+  applied, the epic gets one plan showing the applied and kept orders. When the
+  whole reorder is refused or waits for your answer, no plan is written.
+- Execution plan reorders: when one fails or is incomplete, the closing message
+  names the order you asked for, says it was not applied, then says what failed
+  and what the tracker now holds.
 - Execution plan dates: a new plan shown for approval has no date. Approving the
   breakdown publishes it with `Approved:` and that date, including an open epic's
   first plan. A plan made without a breakdown approval says `Added:`.
@@ -27,12 +39,13 @@
   approved inputs support at once. When the revision adds, splits or drops
   tickets, or leaves the ticket list unsettled, ticket-dependent fields such as
   Order and Expected finish wait for the approved breakdown and any tickets it
-  publishes.
+  publishes, even when one ticket remains.
 - Existing-systems check for every addition: planning asks whether an existing
   system can do 90% of the work before anything is added, not only for a module,
   service, controller, store or process. One shared rule covers the first
-  direction, the interview, the spec and the review. A duplicate of an existing
-  feature must be revised.
+  direction, the interview, the spec and the review. A spec that adds anything has
+  an `Existing systems` section, with the search result when nothing overlaps. A
+  duplicate of an existing feature must be revised.
 - Measurement, data collection, audit and reporting code, one-off scripts
   included, must name the data sources that already exist and what each records.
   Review rejects collecting data that is already recorded.
@@ -44,10 +57,12 @@
   timing information is missing. A required review or approval that progress must
   wait for is listed as an expected pause as well as an approval.
 - Execution plans for older specs with no `Run directions` section take the
-  user's pauses, pace and limits from the whole spec and its comments. Drafting
-  an open epic's plan on request reads every comment on the epic, spec and tickets.
+  user's pauses, pace and limits from the whole spec and its comments. Every plan
+  also takes those you set later in a comment on the epic, spec or tickets.
+  Drafting an open epic's plan on request reads all of those comments.
 - Spec writes leave the execution plan unchanged while approval is pending. An
-  approved revision's changes are applied to the plan in the same pass.
+  approved revision's changes are applied to the plan in the same pass, except
+  those that wait for a breakdown.
 - A revision of an approved spec marks the unapproved values an execution plan
   reports, and plan writes take only approved values until the user approves it.
   Changing or dropping a value that is still pending edits or deletes its entry, so
@@ -60,8 +75,6 @@
   other text after it stay unchanged when the plan or the spec is updated.
 - `visual-review` lists Live check in the spec section order, after Evaluator
   Rubric.
-- The execution plan walkthrough states its session groups and run notes, and
-  corrects one earlier Codex result from pass to fail.
 - Default notices reach you: every planning default is listed once, above the
   questions in the first ask that waits for your answer, including an ask relayed
   by a launching agent, and each such ask names its step.
