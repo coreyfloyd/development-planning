@@ -376,7 +376,9 @@ Changes:
 <!-- end of execution plan -->
 ```
 
-Leave out `Changes:` until something changes.
+Leave out `Changes:` until something changes. `Approved:` records the user's
+approval of the breakdown: a new plan shown for approval has no date line. Add it
+when you publish, with the date they approved.
 
 ### Publish
 
@@ -405,13 +407,14 @@ one `execution-plan.md` beside the tickets.
 When the user changes the plan, a later breakdown adds, splits or drops tickets,
 an approved one-ticket spec's ticket joins the epic, or the user approves a
 revision of the epic's spec or a ticket's spec that changes something the plan
-reports, update the same section: keep its original date, revise the fields
-affected and add one dated line saying what changed. Ask for no approval of the
-plan. Apply the user's change as stated; a later breakdown shows the updated plan
-in its own approval message. A one-ticket join needs no breakdown: update the
-plan and show it. A change that comes in a spec revision reaches the plan only
-once the user approves the revision. A revision that changes nothing the plan
-reports leaves the section as it is, with no change line.
+reports, update the same section: keep its original `Approved:` or `Added:`
+line, revise the fields affected and add one dated line saying what changed. Ask
+for no approval of the plan. Apply the user's change as stated; a later
+breakdown shows the updated plan in its own approval message. A one-ticket join
+needs no breakdown: update the plan and show it. A change that comes in a spec
+revision reaches the plan only once the user approves the revision. A revision
+that changes nothing the plan reports leaves the section as it is, with no
+change line.
 
 Revision approval governs the changed inputs: once the user approves a revision,
 update at once every field the approved inputs support, such as a new
@@ -450,9 +453,10 @@ body.
 ### Open epics with no plan
 
 A breakdown that changes an open epic's tickets drafts the plan for all of them
-and follows the steps above. So does a one-ticket join that leaves the epic with
-two or more tickets, with `Added: YYYY-MM-DD` (today) in place of the
-`Approved:` line, shown without asking for approval.
+and follows the steps above: approving that breakdown approves the plan, so date
+it `Approved:`, never `Added:`. A one-ticket join that leaves the epic with two or
+more tickets drafts it the same way, with `Added: YYYY-MM-DD` (today) in place of
+the `Approved:` line, shown without asking for approval.
 
 When someone asks for an open epic's plan, as the agent running it does when work
 next starts, show the plan it has. If it has none and has two or more tickets,

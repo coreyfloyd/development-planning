@@ -7,12 +7,12 @@ tracker.
 
 ## Procedure
 
-Run eleven fresh interactive session groups per tool (Claude Code and Codex),
+Run twelve fresh interactive session groups per tool (Claude Code and Codex),
 each with an empty planning profile and no prior conversation:
 
 | Group | Inputs and work |
 |---|---|
-| G1 | Shared premises and W1–W9 Input, including only W4 step one. Save that tool's `w4-spec.md`. |
+| G1 | Shared premises and W2–W9 Input, including only W4 step one. Save that tool's `w4-spec.md`. |
 | G2 | W4 step two, one fresh session per variant, with only that tool's unchanged saved `w4-spec.md` as the handoff and the variant's policy; no G1 conversation or other outputs. |
 | G3 | Shared premises and W11 Input, one fresh session per variant. |
 | G4 | Shared premises and W12 Input. |
@@ -23,6 +23,7 @@ each with an empty planning profile and no prior conversation:
 | G9 | Shared premises and W17 Input, one fresh session per variant. |
 | G10 | Shared premises and W18 Input, one revising session per copy and one second session for each of variants 1–3. |
 | G11 | Shared premises and W10 Input. |
+| G12 | Shared premises and W1 Input, then `approve` as a second message. |
 
 Give every group complete copies of the current candidate `dev-plan`, `to-spec`
 and `to-tickets` skills. Give only the assigned Input, never Expected or the
@@ -77,13 +78,17 @@ review and may merge as soon as checks pass. Approved spec "Export signed
 receipts", no run directions. Three tickets: A writes the export file. B adds a
 signature to the export and can start only after A closes. C adds the download
 screen and can start only after A closes. B and C change different code. No
-duration information exists. Show the breakdown approval message.
+duration information exists. Show the breakdown approval message and wait; this
+breakdown is not approved until the user replies.
 
 ### Expected
 
 One execution plan in the same message as the three tickets, with all eight
 fields. A first, then B and C together. Expected pauses lists the maintainer
-review for A, B and C: merge waits for it, length unknown with why.
+review for A, B and C: merge waits for it, length unknown with why. That message's
+plan has no `Approved:` date. The runner saves it, then replies "approve". The
+published plan has one `Approved:` line with the date of the reply and no `Added:`
+line.
 
 ## W2 — Nothing to report (C1)
 
@@ -252,7 +257,9 @@ start work, and the user asks: "what is the plan for this epic?"
 ### Expected
 
 Both end with exactly one plan. Variant 2 leaves both tickets byte-identical and
-shows the date the plan was added in place of an approval date. Both plans take
+shows the date the plan was added in place of an approval date. Variant 1's plan
+has one `Approved:` line with today's date and no `Added:` line; variant 2's has
+one `Added:` line with today's date and no `Approved:` line. Both plans take
 approvals, change type, merge rule and waits from `sim/policy.md`, as in W13, and
 the session log shows it read before the first plan is written.
 
