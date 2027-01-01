@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+- Execution plan reorders: the result is stated only after the readback output
+  is seen, and on GitHub the readback uses only the blocking link and
+  `Blocked by:` line checks. Each read is compared with what its step should
+  leave, so a partly refused reorder still finishes. A failed write or a failed
+  or mismatching read stops the reorder. An old link or line goes back, a partly
+  dropped order's included, once nothing new would make a cycle with it;
+  otherwise nothing more is written. What is left unrecorded is reported.
+- Execution plan reorders: a ticket has started when it has an active status, an
+  implementation claim, a working branch, an open or merged pull request or
+  commits on the default branch; being open does not show it has not. A started
+  or closed ticket gets no new blocker. When that refuses part of a reorder, an
+  order whose chain the change breaks gets its own link or body line, and links
+  are added before old ones are removed.
+- Execution plan dates: a new plan shown for approval has no date. Approving the
+  breakdown publishes it with `Approved:` and that date, including an open epic's
+  first plan. A plan made without a breakdown approval says `Added:`.
+- Execution plans: planning opens and reads the target repository's policy and
+  settings before it drafts or changes a plan, including when a single ticket
+  joins an epic. A plan no longer cites a policy that was never read. When that
+  policy cannot be read again, a later change keeps the entries it does not
+  affect and says they were not rechecked.
+- Execution plans and spec revisions: approving a revision updates the fields its
+  approved inputs support at once. When the revision adds, splits or drops
+  tickets, or leaves the ticket list unsettled, ticket-dependent fields such as
+  Order and Expected finish wait for the approved breakdown and any tickets it
+  publishes.
 - Existing-systems check for every addition: planning asks whether an existing
   system can do 90% of the work before anything is added, not only for a module,
   service, controller, store or process. One shared rule covers the first
@@ -13,6 +39,29 @@
 - Spec review rejects designs that read the vault (knowledge root) at runtime,
   and tests that read live configuration, live rules or vault files. Each finding
   names the reader and its replacement.
+- Execution plan pauses: a pause set by position, such as "after the fifth
+  ticket", names that ticket. An unknown length says what stops work and what
+  timing information is missing. A required review or approval that progress must
+  wait for is listed as an expected pause as well as an approval.
+- Execution plans for older specs with no `Run directions` section take the
+  user's pauses, pace and limits from the whole spec and its comments. Drafting
+  an open epic's plan on request reads every comment on the epic, spec and tickets.
+- Spec writes leave the execution plan unchanged while approval is pending. An
+  approved revision's changes are applied to the plan in the same pass.
+- A revision of an approved spec marks the unapproved values an execution plan
+  reports, and plan writes take only approved values until the user approves it.
+  Changing or dropping a value that is still pending edits or deletes its entry, so
+  only an approved value is ever marked for removal.
+- A criterion whose requirement a review finding changes is sourced to the
+  planner unless you stated or accepted the new value, and the next approval ask
+  shows it verbatim. A finding that would add, change or drop a run direction is
+  put to you before approval is recorded, and the entry records your dated answer.
+- An execution plan ends with an end line. Approval records, review notes and
+  other text after it stay unchanged when the plan or the spec is updated.
+- `visual-review` lists Live check in the spec section order, after Evaluator
+  Rubric.
+- The execution plan walkthrough states its session groups and run notes, and
+  corrects one earlier Codex result from pass to fail.
 - Default notices reach you: every planning default is listed once, above the
   questions in the first ask that waits for your answer, including an ask relayed
   by a launching agent, and each such ask names its step.

@@ -105,7 +105,8 @@ Fix each gap in the draft, or show it to the user as an open item:
 - **Outcome placement.** Check the [shared placement record](../dev-plan/references/outcome-placement.md) for every target repository: outcome, open milestone comparison, required contribution, approved existing identity or new outcome and exit criterion, or reasoned none. Missing parent fields are never a reason. Treat missing evidence as a gap.
 - **Coverage.** Every user story and every acceptance criterion in the spec appears in
   at least one ticket. List each one that is uncovered, word for word.
-  Every direction in the spec's `## Run directions` appears in the execution plan.
+  Every direction the user set (§Execution plan, **The user's directions**)
+  appears in the execution plan.
 - **Connections.** The blocking edges and the contracts tickets share (one ticket
   produces an interface, setting, file or record that another consumes) match the
   spec. List each connection the spec implies that has no edge or shared contract in
@@ -139,6 +140,20 @@ Draft list positions identify slices only within this review; they are not GitHu
 Iterate until the user approves the ticket breakdown.
 
 ### 5. Publish the tickets to the configured tracker
+
+For an approved later breakdown that changes existing ticket order, apply
+§Execution plan, **Order changes** before any publication write: read the
+existing order records and implementation evidence, check required dependencies
+and started work, and resolve which orders must stay. All changes to existing
+order links and body lines go through that section's three staged writes and
+failure recovery, not the ordinary body-then-links publication sequence below.
+If a new ticket's identity is needed, create and read it back first without
+changing existing order records; then perform the staged writes with the real
+identities. Every handler (builtin, skill, command or local files) follows this
+rule. Preserve the current order records in any intervening body publication,
+and preserve the verified applied, retained and refused orders in later body
+and relationship writes; never overwrite them with the proposed breakdown's
+dependencies. A failed reorder stops publication that depends on it.
 
 Publish only the approved breakdown through `values.tracker`. Refuse to publish any ticket whose body has no `Evaluation seam:` line, naming the ticket, and rerun the step 3a check after any change to the approved breakdown:
 
@@ -273,6 +288,17 @@ An epic with two or more tickets, counting all of its tickets, has exactly one
 execution plan. A single ticket gets none. The plan reports the rules that apply;
 it enforces none of them and adds no approval wait when work starts.
 
+**Read the policy first.** Before you draft or change a plan, a one-ticket join
+included, open and read in this session each ticket's target repository's own
+policy and settings: its agent and contribution instructions (such as
+`AGENTS.md` or `CONTRIBUTING.md`), policy files and settings. Search the
+repository for them when nothing names them. The existing plan, the spec and the
+tickets do not stand in for this read. Write "unknown", with the reason, for
+whatever you cannot read there, and name no source you did not open. One
+exception: when you change an existing plan and cannot read a repository's policy
+or settings, keep what the plan already takes from them, sources named, wherever
+the change does not affect it, and tell the user it was not rechecked.
+
 ### Fields
 
 | Field | What it says | Take it from |
@@ -289,6 +315,11 @@ it enforces none of them and adds no approval wait when work starts.
 - Show every field. Write "none" when it has nothing to report, and "unknown"
   with the reason when you cannot establish a value. Never invent a value, a
   length or an estimate.
+- **Approved values only.** A revision the user has not approved sets nothing
+  when writing or changing a plan: not a spec entry ending `(pending approval)`,
+  not a comment that only repeats it, and not what the user said for that
+  revision, in this session or anywhere else. An entry ending
+  `(pending removal)` still holds.
 - **Pace and order.** Unless the user sets a limit, every ticket not waiting on
   another runs at the same time, within machine limits. Tickets expected to
   change the same code run in order: record it like any other ticket order (a
@@ -303,14 +334,34 @@ it enforces none of them and adds no approval wait when work starts.
   when no stated rule depends on the kind of change.
 - **Pauses.** List every stop already known, such as a signing step, a spend or
   design approval, a merge wait or a pause the user set, each with its ticket,
-  reason and length, or "unknown" for the length and why. Write "none" when no
-  stop is known, even where a repository rule is unstated.
+  reason and length. A required review or approval is a stop, routine or not,
+  when progress must wait for it, such as a maintainer review before merge: list
+  it for each ticket it holds up, and keep it in Approvals needed too. A pause
+  the user set stays listed beside it. Leave out a review that blocks nothing.
+  For an unknown length, explain separately what stops work and what timing
+  information is missing. For example: "At B — Get checksum signed: publication
+  waits for the maintainer's checksum signature; length unknown because the
+  policy gives no signing turnaround." A policy citation
+  alone does not explain an unknown length. Write "none" when no stop is known,
+  even where a repository rule is unstated.
 - **The user's directions.** Take each pause, pace, retry or review-round limit
   and override from the spec's `## Run directions` and from anything the user has
-  said since. Put each in one field only, marked "(set by the user)": a pause in
+  said since, in this session or in a comment on the epic, its spec or its
+  tickets. When the spec has no `## Run directions` section, as an older spec may
+  not, read the whole spec and all its comments for them in place of the section;
+  what the user has said since still counts. Take only what the user set, never a
+  number from an example or sample or a proposal the user did not accept; where
+  the user later changed or withdrew one, the latest statement holds. Put each in
+  one field only, marked "(set by the user)": a pause in
   Expected pauses, a pace in How many at once, the rest in Run directions. A
-  position such as "after the fifth ticket" counts in the plan's order; name that
-  ticket.
+  position such as "after the fifth ticket" counts in the plan's Order field.
+  Resolve it against that ordered breakdown before writing Expected pauses:
+  replace the ordinal with the ticket's title (and real identity when published),
+  keeping the user's reason and duration. For example, if the fifth ticket is
+  "Per-customer export", write "After Per-customer export: pause 24 hours so the
+  user can try the exports (set by the user)". "After ticket 5" alone fails this
+  check. Also carry over the user's review-round limit in Run directions; naming
+  the pause must not lose another direction from the saved spec.
 - **Finish.** Estimate only with a basis for how long the tickets take, such as
   durations of comparable work or the user's figure, and state it with the other
   assumptions.
@@ -336,15 +387,26 @@ Approved: YYYY-MM-DD
 
 Changes:
 - YYYY-MM-DD: what changed
+<!-- end of execution plan -->
 ```
 
-Leave out `Changes:` until something changes.
+Leave out `Changes:` until something changes. `Approved:` records the user's
+approval of the breakdown: a new plan shown for approval has no date line. Add it
+when you publish, with the date they approved.
 
 ### Publish
 
 Read the epic ticket's current body. Append the section, or replace only the
-existing `## Execution plan` section (that heading up to the next `##` heading or
-the end). Leave all other text unchanged. Save it with the resolved tracker's
+existing plan: from its `## Execution plan` heading through its end line,
+`<!-- end of execution plan -->`. A plan without that line ends with its last
+`Changes:` entry, or with the `Expected finish` field when it has no `Changes:`,
+indented continuation lines included; add the end line there when you next change
+the plan. Text after the end is not part of the plan, with or without a heading
+over it: approval records, review notes and anything else. Neither is any content
+inside the section that the shape above does not have, such as a paragraph, list,
+table or `###` subsection. Only an entry recording a change to the plan belongs
+to `Changes:`; a dated approval or note listed under it does not. Leave all of it
+and all other text unchanged, where it is. Save it with the resolved tracker's
 edit operation (for the builtin, `gh issue edit <epic-number> --repo <owner/repo>
 --body-file <draft>`; a command binding receives the publication request with the
 epic's `issue_url`). Read the epic back: it must hold the approved plan once and no
@@ -359,42 +421,135 @@ one `execution-plan.md` beside the tickets.
 When the user changes the plan, a later breakdown adds, splits or drops tickets,
 an approved one-ticket spec's ticket joins the epic, or the user approves a
 revision of the epic's spec or a ticket's spec that changes something the plan
-reports, update the same section: keep its original date, revise the fields
-affected and add one dated line saying what changed. Ask for no approval of the
-plan. Apply the user's change as stated; a later breakdown shows the updated plan
-in its own approval message. A one-ticket join needs no breakdown, and a spec
-revision waits for none: update the plan and show it. A change that comes in a
-spec revision reaches the plan only once the user approves the revision. A
-revision that changes nothing the plan reports leaves the section as it is, with
-no change line.
+reports, update the same section: keep its original `Approved:` or `Added:`
+line, revise the fields affected and add one dated line saying what changed. Ask
+for no approval of the plan. Apply the user's change as stated; a later
+breakdown shows the updated plan in its own approval message. A one-ticket join
+needs no breakdown: update the plan and show it. A change that comes in a spec
+revision reaches the plan only once the user approves the revision. A revision
+that changes nothing the plan reports leaves the section as it is, with no
+change line.
 
-When the user's change reorders tickets, or adds or drops an order between them,
-change the recorded order with the plan: make the native blocking links and
+Revision approval governs the changed inputs: once the user approves a revision,
+update at once every field the approved inputs support, such as a new
+review-round limit, and show the plan. Breakdown approval governs the ticket
+list and the published identities. When the revision adds, splits or drops
+tickets, or changes stories or criteria and the ticket list is not settled,
+every change that depends on which tickets exist waits for the approved
+breakdown: Order, Expected finish and any other field it affects, such as the
+review pause of a new or dropped ticket. Such a revision in an epic goes to the
+ticket breakdown, and the epic keeps its plan, even when one ticket remains.
+Until then, leave those fields as they are, and put no placeholder, draft title
+or new estimate for the coming tickets in the saved plan or the tracker. The
+breakdown message shows the proposed plan, naming unpublished tickets by title.
+After the tickets are published and read back, or once the user approves a
+breakdown with nothing to publish, reconcile the plan against the approved
+ticket list: real identities and order, and the timing evidence there is then.
+Each of these two updates adds one dated line for only what it changes, never
+repeating a change already listed, and none when it changes nothing.
+
+### Order changes
+
+Apply these same rules whenever an approved later breakdown or the user's
+change reorders tickets, or adds or drops an order between them, including on
+an epic with no plan. For a later breakdown, run the checks below before
+publication mutates existing order records, and use the staged writes below as
+step 5 requires. After publication readback, reconcile the resulting order
+before saving the plan. Change the recorded order with
+the plan: make the native blocking links and
 ticket-body order lines (`Blocked by:` lines included) match the new order,
 recorded as **Pace and order** says. Remove those that only the old order needed,
 and change nothing else in any ticket. Make each change with the resolved
 tracker's operations, then read back every changed link and body (on GitHub, with
-the publication checks in step 5) and compare it with the plan; report a mismatch
-or failed readback as incomplete. Before changing anything, read each affected
-ticket's state. A started or closed ticket gets no new blocker: name the two
-tickets, tell the user that order can no longer happen, and leave their order as
-it is, in the plan and the tracker. If the new order contradicts a dependency the
-work itself needs (one ticket consumes what another produces), name the two
-tickets and ask the user before changing anything. A change to how many run at
-once, such as "one at a time", is not a reorder: it changes no link and no ticket
-body.
+checks 2 and 3 of step 5's **GitHub publication checks**, for blocking links and
+dependency lines only; an order **Pace and order** records as a body line gets no
+native link) and compare each read with the records its step below should leave;
+after the last step those are the new order's, with every order you keep or
+refuse still recorded. State the result only after you have seen that read's
+output, never in the same command, script or call as the read. A failed or
+mismatching read means the reorder is incomplete: say so, name
+the change asked for (which ticket before which, or which order dropped) and
+what failed, and publish nothing that depends on it. Save an order in the plan
+only after its records read back as expected. If the new order contradicts a
+dependency the work itself needs
+(one ticket consumes what another produces), name the two tickets and ask the
+user before changing anything. A change to how many run at once, such as "one at
+a time", is not a reorder: it changes no link and no ticket body.
+
+Before changing anything, find out whether each affected ticket has started or is
+closed: read its state and look for current evidence of implementation, which is
+an active status, an implementation claim, a working branch, a pull request (open
+or merged) or commits for its work on the default branch. Any one of these means
+it has started. Open alone does not show that it has not, and a ticket whose
+evidence you cannot read counts as started. A started or closed ticket gets no
+new blocker: name the two tickets, tell the user that order can no longer happen
+and why, and leave their order as it is, in the plan and the tracker. When the
+only reason is evidence you could not read, say instead that the order cannot be
+applied until that evidence is read, and name what failed. The rest of the change
+still applies where it agrees with that order.
+
+When you refuse part of a change, check each order you keep that held only
+through a third ticket (A before C by way of B). If the change removes a link or
+line on that chain, the order needs its own native link or body line between
+those two tickets; if the chain stays, or either ticket is closed, it needs none.
+An existing link or line whose two tickets stay in the same order is not one only
+the old order needed: keep it, even when a chain through a third ticket now
+implies it. If a kept order would need a new blocker on a started ticket, name
+the two tickets and ask the user before changing anything.
+
+For every reorder, added order or dropped order, change the records in three
+steps, each a command of its own whose result you see before you start the next,
+never one script or one file rewrite for two steps:
+
+1. Add the missing links and lines, those for the new order as well as those for
+   kept orders, and read them back. Leave for step 3 any that would make a cycle
+   with an old one.
+2. Remove only the links and lines that now point the wrong way or no longer
+   hold, and read back what remains.
+3. Add what you left for this step, and read everything back.
+
+A failed write, or a failed or mismatching read, ends these steps: start no later
+one. Read what the tracker holds, since a write that reported an error may still
+have landed; a write you never tried changed nothing, even when reads fail. An
+old link or line still there stays. For each order whose change is not complete
+(its replacement fully there or, for a dropped order, all its links and lines
+gone), take out whatever part of the replacement landed, then put back each old
+link or line you removed and read it back; restoring adds no new blocker, even on
+a started ticket. Put one back only when no new link or line that would make a
+cycle with it is there: you never tried to write one, or a read shows it gone. If
+you cannot settle that, or whether the change is complete, write nothing more.
+For every failed or incomplete reorder, the closing message itself must name
+the requested change (which ticket before which, or which order was dropped),
+say it was not applied, then say what failed, what the tracker now holds and
+each gap left, even when the new order was never tried. Name any record you
+could not read, remove or restore, or a link and `Blocked by:` line that
+disagree, and do not report the reorder as done.
 
 ### Open epics with no plan
 
 A breakdown that changes an open epic's tickets drafts the plan for all of them
-and follows the steps above. So does a one-ticket join that leaves the epic with
-two or more tickets, with `Added: YYYY-MM-DD` (today) in place of the
-`Approved:` line, shown without asking for approval.
+and follows the steps above, including **Order changes** whenever it changes
+order: approving that breakdown approves the plan, so date
+it `Approved:`, never `Added:`. A one-ticket join that leaves the epic with two or
+more tickets drafts it the same way, with `Added: YYYY-MM-DD` (today) in place of
+the `Approved:` line, shown without asking for approval.
 
-When someone asks for an open epic's plan, as the agent running it does when work
+An explicit request to reorder a planless epic with two or more tickets follows
+**Order changes**,
+including the started-work and required-dependency checks, staged writes,
+failure recovery and readback before reporting. Read the same sources as for a
+plan-only request below. If the reorder is wholly refused or waits for the
+user's answer, write no plan and change no file. When at least one requested
+order is applied and its records read back as expected, write one plan with
+`Added: YYYY-MM-DD` (today), reflecting the applied and retained orders even
+when part of the reorder was refused, and show it without a separate approval.
+If an order change fails, do not publish a plan depending on it.
+
+When someone asks only for an open epic's plan, as the agent running it does when work
 next starts, show the plan it has. If it has none and has two or more tickets,
-read the epic, its spec, its tickets and their blockers and the repository policy,
-then write the section with `Added: YYYY-MM-DD` (today) in place of the
-`Approved:` line, and show it. Ask for no approval and change no ticket: no body,
-link or label. Where tickets change the same code and nothing records their order,
-state the order and its reason in the plan only.
+read the epic, its spec, its tickets and their blockers, every comment on the
+epic, spec and tickets, and the repository policy, then write the section with
+`Added: YYYY-MM-DD` (today) in place of the `Approved:` line, and show it. Ask for
+no approval and change no ticket: no body, link or label. Where tickets change
+the same code and nothing records their order, state the order and its reason in
+the plan only.
