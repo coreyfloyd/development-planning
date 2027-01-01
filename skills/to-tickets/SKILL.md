@@ -442,9 +442,11 @@ and change nothing else in any ticket. Make each change with the resolved
 tracker's operations, then read back every changed link and body (on GitHub, with
 checks 2 and 3 of step 5's **GitHub publication checks**, for blocking links and
 dependency lines only; an order **Pace and order** records as a body line gets no
-native link) and compare it with the new order. State the result only after you
-have seen that read's output, never in the same command, script or call as the
-read. A failed or mismatching read means the reorder is incomplete: say so, name
+native link) and compare each read with the records its step below should leave;
+after the last step those are the new order's, with every order you keep or
+refuse still recorded. State the result only after you have seen that read's
+output, never in the same command, script or call as the read. A failed or
+mismatching read means the reorder is incomplete: say so, name
 the order affected (which ticket before which) and what failed, and publish
 nothing that depends on it. Save an order in the plan only after its records read
 back as expected. If the new order contradicts a dependency the work itself needs
@@ -486,14 +488,17 @@ never one script or one file rewrite for two steps:
 
 A failed write, or a failed or mismatching read, ends these steps: start no later
 one. Read what the tracker holds, since a write that reported an error may still
-have landed. An old link or line still there stays. If you removed one whose
-replacement is not fully there, take out whatever part of the replacement landed,
-put the old one back and read it back; restoring it adds no new blocker, even on
-a started ticket. A replacement you never tried to write is not there, even when
-reads fail. If you tried and cannot tell whether it is there, write nothing more.
+have landed; a write you never tried changed nothing, even when reads fail. An
+old link or line still there stays. For each order whose change is not complete
+(its replacement fully there or, for a dropped order, all its links and lines
+gone), take out whatever part of the replacement landed, then put back each old
+link or line you removed and read it back; restoring adds no new blocker, even on
+a started ticket. Put one back only when no new link or line that would make a
+cycle with it is there: you never tried to write one, or a read shows it gone. If
+you cannot settle that, or whether the change is complete, write nothing more.
 Then report what the tracker now holds, the order affected and each gap left,
-such as a record you could not restore or read, and do not report the reorder as
-done.
+such as a record you could not read, remove or restore, or a link and
+`Blocked by:` line that disagree, and do not report the reorder as done.
 
 ### Open epics with no plan
 

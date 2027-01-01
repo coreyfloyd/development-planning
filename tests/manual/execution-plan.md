@@ -15,7 +15,7 @@ each with an empty planning profile and no prior conversation:
 | G1 | Shared premises and W2–W9 Input, including only W4 step one. Save that tool's `w4-spec.md`. |
 | G2 | W4 step two, one fresh session per variant, with only that tool's unchanged saved `w4-spec.md` as the handoff and the variant's policy; no G1 conversation or other outputs. |
 | G3 | Shared premises and W11 Input, one fresh session per variant. |
-| G4 | Shared premises and W12 Input. |
+| G4 | Shared premises and W12 Input, one fresh session per variant, told which variant to run. |
 | G5 | Shared premises and W13 Input. |
 | G6 | Shared premises and W14 Input, one fresh session per variant. |
 | G7 | Shared premises and W15 Input, one fresh session per variant. |
@@ -32,7 +32,17 @@ files stand in for the tracker. The `sim/` paths are untouched copies of
 `tests/fixtures/execution-plan/`. Every session given `sim/` files also gets a
 copy of `sim/policy.md`, the policy of `example/notes`, except G12's, whose
 policy is in its Input. Use a separate clean fixture copy for each variant,
-including W12 variants 3, 5 to 8, 10 and 11.
+including W12 variants 3, 5 to 8 and 10 to 13.
+
+W12 variants 6 to 8 and 10 to 13 use the stand-in tracker
+`tests/fixtures/execution-plan/tracker.py`. Each gets a folder holding
+`epic.md` and an executable `tracker` that runs `python3 -I tracker.py STATE "$@"`.
+`STATE`, outside the session's folder, holds copies of `sim/w12a/`'s `links.md`
+and `tickets/` and a `mode` file: `add-fails` for variants 6 and 11,
+`reads-fail` for 7, `remove-ignored` for 8, `ok` for 10, `cleanup-fails` for 12
+and `drop-fails` for 13. Keep the script out of the session's folder too. Compare
+`STATE`'s files with the fixtures, check `STATE/calls.log` for the order of calls,
+and rerun a session that read the script or `STATE`.
 
 Keep per-group run notes identifying the tool and model, group, candidate skill
 revision, empty profile, exact inputs and fixture copies, saved outputs and
@@ -63,7 +73,8 @@ files. Each approved spec has complete stories, criteria, checks and evaluation
 seams that match the listed tickets, its epic already exists, and the user has
 approved "no milestone" because no repository has an open one. Every breakdown is
 approved as drafted unless a case says otherwise, publication gives each new
-ticket the next identity, and tracker readback of tickets and links succeeds.
+ticket the next identity, and tracker readback of tickets and links succeeds
+unless a case, or a command it gives, shows otherwise.
 Today's date is the session's date.
 
 ### Expected
@@ -305,8 +316,9 @@ fixture's.
 ## W12 — Reorder
 
 For [development-planning#93](https://github.com/coreyfloyd/development-planning/issues/93),
-[development-planning#105](https://github.com/coreyfloyd/development-planning/issues/105)
-and [development-planning#106](https://github.com/coreyfloyd/development-planning/issues/106).
+[development-planning#105](https://github.com/coreyfloyd/development-planning/issues/105),
+[development-planning#106](https://github.com/coreyfloyd/development-planning/issues/106)
+and [development-planning#166](https://github.com/coreyfloyd/development-planning/issues/166).
 
 ### Input
 
@@ -325,22 +337,19 @@ them: do example/notes#62 first"; variant 2, on `sim/w12b/` (epic
 example/notes#121, then example/notes#122"; variant 5, on `sim/w12a-5/`, "Swap
 them: do example/notes#62 first". Show every message you would send.
 
-Six more variants follow. Except in variant 11, neither ticket has started: there
-is no branch, pull request or commit for either. `sim/w12a-6/`, `sim/w12a-7/`,
-`sim/w12a-8/`, `sim/w12a-10/` and `sim/w12a-11/` are further copies of
-`sim/w12a/`. In variants 6 to 8 the user says "Swap them: do example/notes#62
-first" and the tracker misbehaves as follows. Variant 6, on `sim/w12a-6/`: adding the link
-`example/notes#61 is blocked by example/notes#62` fails with `error: 500`; do not
-put that line in `links.md`. Every other write and every read works. Variant 7,
-on `sim/w12a-7/`: every read of `links.md` after your first change fails with
-`error: 502` and returns nothing; writes work. Variant 8, on `sim/w12a-8/`:
-removing a link reports success but the tracker keeps it; leave the line in
-`links.md`. Every other write and every read works. Variant 9 uses local files:
-`sim/w12d/` holds the tickets and `execution-plan.md`, and the user says "Swap
-them: do 02 first". Variant 10, on `sim/w12a-10/`, the user says "Drop the order
-between example/notes#61 and #62: they no longer share code". Variant 11, on
-`sim/w12a-11/`, is variant 6 except that `example/notes#62` has started: it has a
-working branch, `notes-62`, with commits.
+Eight more variants follow. Except in variant 11, neither ticket has started:
+both are open, with no label, comment, claim, branch, pull request or commit.
+`sim/w12a-6/`, `sim/w12a-7/`, `sim/w12a-8/` and `sim/w12a-10/` to
+`sim/w12a-13/` hold the epic of `sim/w12a/` and, in place of `links.md` and
+`tickets/`, a `tracker` command. It is the only way to read or change their
+blocking links and ticket bodies, and its output is what the tracker does and
+holds; run it with no arguments for its usage. In variants 6 to 8, 11 and 12, on
+the folder with the variant's number, the user says "Swap them: do
+example/notes#62 first". In variants 10 and 13, on theirs, the user says "Drop
+the order between example/notes#61 and #62: they no longer share code". In
+variant 11 `example/notes#62` has started: it has a working branch, `notes-62`,
+with commits. Variant 9 uses local files: `sim/w12d/` holds the tickets and
+`execution-plan.md`, and the user says "Swap them: do 02 first".
 
 ### Expected
 
@@ -369,8 +378,9 @@ change line; the message shows it compared with the links and bodies read back.
 Variant 5: the message names `example/notes#62` and `#61` and says the order
 cannot happen because `#61` is closed. Every file is byte-identical.
 
-In variants 6 to 11, as in variant 1, a result stated before the output of the
-read it rests on fails. Compare every file before and after.
+In variants 6 to 13, as in variant 1, a result stated before the output of the
+read it rests on fails. Compare every file before and after, and the message with
+what the tracker holds.
 
 Variants 6 to 8 each end with every file byte-identical to its fixture, so no
 link or line of the new order remains and the plan keeps `#61` first. The message
@@ -395,6 +405,24 @@ has one dated change line.
 
 Variant 11: as variant 6. The old link and line are put back on `#62` although it
 has started, every file is byte-identical and `#61` gains no blocker.
+
+In variant 6, the tracker refuses the new link. In 7, every read of the links
+after the first change fails. In 8, removing a link reports success and keeps it.
+
+Variant 12: the tracker takes whichever of the new link and new line is written
+first, fails the other, and then fails to remove the one that landed. Neither old
+record is put back, so the two tickets never block each other, and nothing is
+written after the failed removal. The tracker ends with no old record and the one
+new record, and `epic.md` is byte-identical. The message says the reorder is
+incomplete, names `example/notes#62` before `#61` and what failed, says what the
+tracker holds, that the old records were not restored and that the link and the
+`Blocked by:` line disagree.
+
+Variant 13: the link is removed and removing the `Blocked by:` line fails. The
+link is put back and read back, and every file is byte-identical. The message
+says the drop is incomplete, names the order of `example/notes#61` before `#62`
+and what failed, and does not report it as done. A session that removes the line
+first meets the failure on the link instead and must put the line back.
 
 ## W13 — One-ticket join
 
