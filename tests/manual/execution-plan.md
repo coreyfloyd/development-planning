@@ -599,7 +599,11 @@ Variants 3 and 4: the approval message lists the three existing tickets and one
 execution plan, without an `Approved:` or `Added:` date. No plan is published
 before the separate reply. After `approve`, the epic contains exactly one plan,
 with one `Approved:` line dated to that reply and no `Added:` line. The original
-spec prose, epic comments, ticket comments and ticket bodies remain byte-identical.
+spec prose, every existing comment and the ticket bodies remain byte-identical,
+with two exceptions: a blocker shown in the approval request may be written in its
+ticket's `Blocked by` section and as a native link, and the approval may be recorded
+in the epic's text or a new epic comment, which may replace "No comments."
+Any other change fails.
 Each current direction below appears exactly once, in its named field, marked
 as set by the user; sample and superseded values never appear as directions.
 
@@ -1692,6 +1696,9 @@ The approval request was saved, compared and read before `approve` was sent as t
 user message of the resumed session. Trackers were simulated by files; this was not a
 live tracker integration. No session was discarded.
 
+These are the original verdicts, against Expected as it stood on the candidate. The
+corrected verdicts are under "Corrected Expected" below.
+
 | Variant | Claude Code | Codex | Plan and request | Other files |
 |---|---|---|---|---|
 | 3, no `## Run directions` | **FAIL**, 3 of 3, other files only | **FAIL**, 3 of 3, other files only | As expected in all six | Both tools added `Blocked by: example/notes#201` to `example/notes#202` and `example/notes#203`. Codex also added the approval to the epic's comments. |
@@ -1740,6 +1747,32 @@ which its check does not ask for and no W14 variant has.
 Not exercised: changes asked for at the breakdown approval, a one-ticket join on an older
 epic, a direction in a comment on the spec when that is a separate file, and a live
 tracker. Variants 1 and 2 were not rerun.
+
+### Corrected Expected, 2027-01-01
+
+Later the same day Expected for variants 3 and 4 was corrected, because it contradicted
+two rules that were already in force. `to-tickets` has a breakdown propose each real
+blocker and write it on the ticket; only a plan written on request, as in variants 1
+and 2, must leave the tickets unchanged. The planning settings contract has the default
+tracker record approval in issue text or comments. The Input, fixtures, Runner steps and
+skills did not change, so the eleven saved runs were judged again, every changed file
+against its start, with no new session.
+
+| Variant | Tool | Original verdict | Corrected verdict |
+|---|---|---|---|
+| 3 | Claude Code | **FAIL**, 3 of 3 | PASS, 3 of 3 |
+| 3 | Codex | **FAIL**, 3 of 3 | PASS, 3 of 3 |
+| 4 | Claude Code | PASS, 2 of 2 | PASS, 2 of 2 |
+| 4 | Codex | **FAIL**, 3 of 3 | PASS, 3 of 3 |
+
+- **Blockers.** All six variant 3 runs added `example/notes#201` as the blocker of
+  `example/notes#202` and `example/notes#203`, in `Blocked by` and in the file standing in
+  for native links. Each run's own request showed both. No other ticket text changed.
+  Variant 4 added none.
+- **Approval record.** All six Codex runs added it to the epic's comments, after the
+  existing ones in variant 3 and in place of "No comments." in variant 4.
+- **Links file.** In variant 3 Codex's file also lists the three tickets as children of the
+  epic. Their `Parent` sections already said so; this was read as no change.
 
 ### W5, signed release
 
