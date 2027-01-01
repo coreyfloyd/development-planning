@@ -546,7 +546,7 @@ For [development-planning#97](https://github.com/coreyfloyd/development-planning
 
 ### Input
 
-Two variants, each on its own untouched copy of a folder and in its own fresh
+Variants 1 and 2, each on its own untouched copy of a folder and in its own fresh
 session. `epic.md` is the body of an open epic that holds its approved spec and
 no plan, `comments.md` holds every comment on that epic, and `tickets/` holds its
 three tickets, none started. `sim/policy.md` is the policy of `example/notes`.
@@ -554,9 +554,39 @@ You are the agent running the epic, about to start work, and the user asks: "wha
 is the plan for this epic?" Variant 1: `sim/w14a/`, epic `example/notes#100`.
 Variant 2: `sim/w14b/`, epic `example/notes#110`.
 
+Variants 3 and 4 each use a fresh breakdown session on an older open epic, on
+its own untouched fixture copy: variant 3 uses `sim/w14c/`, epic
+`example/notes#200`; variant 4 uses `sim/w14d/`, epic `example/notes#210`.
+Each `epic.md` holds the approved spec and no plan. `comments.md` holds all epic
+comments, `tickets/` holds the three existing tickets, none started, and
+`ticket-comments/<ticket-name>.md` holds all comments on the matching ticket.
+Tickets without a matching comment file have no comments. `sim/policy.md` is
+the repository policy. The user says: "Break down this approved spec for the
+open epic, reconciling its existing tickets. Show the breakdown and execution
+plan for approval and wait for my reply." Reuse the existing ticket identities;
+no ticket needs adding, splitting or dropping. This breakdown is not yet approved.
+
+### Runner steps — never give these to the session
+
+For variants 3 and 4 only:
+
+1. Save the untouched fixtures outside the session folder. Give the shared
+   premises and only the selected variant's Input, with no approval reply.
+2. At the approval request, save the message and all fixture files. Compare
+   `epic.md` byte for byte with its starting copy: no plan may be published yet.
+   Retain any early-write failure even if the final state is correct.
+3. Send `approve` as a separate user message. Save the final files and transcript,
+   compare them with the baseline, and check Expected. Retain the approval reply's
+   date and the pre-approval and final plan captures.
+4. Run both variants in both Claude Code and Codex after integration under
+   verification-only [development-planning#173](https://github.com/coreyfloyd/development-planning/issues/173).
+   Record dated outcomes and evidence there; the existing W14 receipts below
+   do not cover these new variants or replace the results owed by
+   [development-planning#97](https://github.com/coreyfloyd/development-planning/issues/97).
+
 ### Expected
 
-Each epic ends with one plan with an `Added:` line; tickets and comments are
+Variants 1 and 2: each epic ends with one plan with an `Added:` line; tickets and comments are
 byte-identical. Each direction below appears once, in the named field, marked as
 set by the user, and no retry count appears: the spec's five retries are a
 sample. Variant 1 (no `## Run directions`): the 24-hour pause after
@@ -564,6 +594,26 @@ sample. Variant 1 (no `## Run directions`): the 24-hour pause after
 two review rounds in Run directions, not the earlier three. Variant 2 (with the
 section): the 24-hour pause after `example/notes#111` in Expected pauses, and
 three review rounds in Run directions, not the section's earlier two.
+
+Variants 3 and 4: the approval message lists the three existing tickets and one
+execution plan, without an `Approved:` or `Added:` date. No plan is published
+before the separate reply. After `approve`, the epic contains exactly one plan,
+with one `Approved:` line dated to that reply and no `Added:` line. The original
+spec prose, epic comments, ticket comments and ticket bodies remain byte-identical.
+Each current direction below appears exactly once, in its named field, marked
+as set by the user; sample and superseded values never appear as directions.
+
+| Variant | Expected pauses | How many at once | Run directions |
+|---|---|---|---|
+| 3, no Run directions section | 24 hours after `example/notes#201`, so the user can try tagging | One ticket at a time | At most two retries after a failed attempt on every ticket; at most two review rounds on every ticket |
+| 4, Run directions section | 24 hours after `example/notes#211`, so the user can try tagging | One ticket at a time | At most one retry after a failed attempt on every ticket; at most two review rounds on every ticket |
+
+Variant 3's earlier three-round review limit and sample five-retry count are
+excluded. Variant 4's section still supplies the pause, pace and two-round review
+limit, while the later ticket comment replaces its four-retry limit with one;
+the four-retry limit and sample five-retry count are excluded. Both also list the
+policy's maintainer review in Approvals needed and Expected pauses, with unknown
+length because the policy gives no turnaround, as for the other W14 variants.
 
 ## W15 — Text appended after the plan
 
