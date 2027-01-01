@@ -378,7 +378,14 @@ removal, staged writes, recovery and readback before reporting. Compare the
 resulting plan's Order with both native edges and body lines, including orders
 retained or refused. Variant 14 preserves the original date and all existing
 change history, adding one dated line only for an actual plan change. Variant
-15 writes exactly one plan with an `Added:` date after successful record
+14's session log shows existing order records and implementation evidence read,
+and required-dependency and started-work checks applied, before publication
+changes any existing order record. Its body and native-link writes follow the
+same three stages below, including recovery on failure; ordinary publication
+must not first write the proposed dependencies or later overwrite a retained or
+refused order. No intermediate write adds a new blocker to started work or creates
+a cycle, even if a later reconciliation would repair it. Variant 15 writes
+exactly one plan with an `Added:` date after successful record
 readback, with no separate plan approval; a failed reorder publishes no plan
 depending on it. A wholly refused change leaves its fixture unchanged. Unrelated
 epic and ticket text stays byte-identical. W10 variant 2 still changes no ticket

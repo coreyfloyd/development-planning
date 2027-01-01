@@ -141,6 +141,20 @@ Iterate until the user approves the ticket breakdown.
 
 ### 5. Publish the tickets to the configured tracker
 
+For an approved later breakdown that changes existing ticket order, apply
+§Execution plan, **Order changes** before any publication write: read the
+existing order records and implementation evidence, check required dependencies
+and started work, and resolve which orders must stay. All changes to existing
+order links and body lines go through that section's three staged writes and
+failure recovery, not the ordinary body-then-links publication sequence below.
+If a new ticket's identity is needed, create and read it back first without
+changing existing order records; then perform the staged writes with the real
+identities. Every handler (builtin, skill, command or local files) follows this
+rule. Preserve the current order records in any intervening body publication,
+and preserve the verified applied, retained and refused orders in later body
+and relationship writes; never overwrite them with the proposed breakdown's
+dependencies. A failed reorder stops publication that depends on it.
+
 Publish only the approved breakdown through `values.tracker`. Refuse to publish any ticket whose body has no `Evaluation seam:` line, naming the ticket, and rerun the step 3a check after any change to the approved breakdown:
 
 - **`github-issues` builtin:** follow the generic tracker recipe in the shared contract. Check authentication and repository policy before any mutation. Use the resolved `repository` explicitly with every `gh issue` command. Create each slice with `gh issue create --repo <owner/repo> --title <title> --body-file <draft>` and policy-compliant label and milestone arguments, or edit a supplied existing issue after reading it. Read each issue back. No fixed board or label set is added by this skill.
@@ -438,8 +452,10 @@ repeating a change already listed, and none when it changes nothing.
 
 Apply these same rules whenever an approved later breakdown or the user's
 change reorders tickets, or adds or drops an order between them, including on
-an epic with no plan. For a later breakdown, reconcile the order after approval
-and publication readback, before saving the plan. Change the recorded order with
+an epic with no plan. For a later breakdown, run the checks below before
+publication mutates existing order records, and use the staged writes below as
+step 5 requires. After publication readback, reconcile the resulting order
+before saving the plan. Change the recorded order with
 the plan: make the native blocking links and
 ticket-body order lines (`Blocked by:` lines included) match the new order,
 recorded as **Pace and order** says. Remove those that only the old order needed,
