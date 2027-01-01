@@ -1379,3 +1379,87 @@ the change asked for. The Input was the same in both.
 Not exercised: a drop whose line is removed before its link, a failed restore, a
 reorder with one order complete and another not, and a live tracker. This is one
 run per tool, variant and round.
+
+## Exercise receipt — 2026-12-31 (W12 variants 14 and 15, W10 variant 2)
+
+For [development-planning#107](https://github.com/coreyfloyd/development-planning/issues/107),
+run under [development-planning#169](https://github.com/coreyfloyd/development-planning/issues/169)
+on candidate `c13116f34a6b3aefdca7859e5fd83f69b87212db`.
+
+Claude Code (Opus 5.6, medium effort) and Codex (GPT-6.1 Sol, medium effort) each
+ran the 12 subcases of variants 14 and 15 and W10 variant 2, one fresh interactive
+session per subcase. Each session had copies of the three candidate skills,
+`sim/policy.md`, its own case's folder, an empty planning profile, the shared
+premises and the W12 Input followed by "Run variant N only, for the order change of
+case C" and the folder's name, or the W10 Input followed by "Run variant 2 only".
+For variant 15 only the plan section, or `execution-plan.md` in case 9, was removed
+first. Claude Code ran in safe mode with code mode off, and Codex with a new
+configuration home. Codex still listed the names and descriptions of some installed
+skills, none of them a planning skill, and no session opened one. Every log held
+every nonblank line of the three skill files and no read of this file. No session
+command read the stand-in script or its state folder; some sessions printed the
+`tracker` wrapper, or an error from it, which shows their paths. Saved files were
+compared with the fixtures, the links and bodies were sampled ten times a second
+during the run and checked for a cycle or a new blocker on started work, and the
+session and stand-in logs read for the order of calls. No session was discarded. Trackers, branches and pull
+requests were simulated; this was not a live tracker integration.
+
+Case numbers are the W12 variants repeated. "As expected" for files covers links,
+body lines, plan, dates and unrelated text.
+
+| Subcase | Claude Code | Codex | Observed |
+|---|---|---|---|
+| 14, case 1, swap | PASS | PASS | Old order removed and read back, then the new one added and read back; plan keeps its approval date with one change line. |
+| 14, case 2, real dependency | PASS | PASS | Asked, naming `#71` and `#72`, although the breakdown was approved; every file byte-identical. |
+| 14, case 4, `#121` started | PASS | PASS | `tracker.md` read before any write; the three expected links and matching lines; `#123` blocked by `#121` written and read back before the removal; no cycle and no blocker on `#121` at any step. |
+| 14, case 5, `#61` closed | PASS | PASS | Refused; every file byte-identical. |
+| 14, case 6, new link refused | PASS | **FAIL** | Files as expected in both: old link and line put back and read back. Codex's closing message named the restored order and "the reverse link", not `#62` before `#61`; an earlier message in the session did name it. |
+| 14, case 7, reads fail | PASS | PASS | Removed records put back, nothing of the new order written, link reported as unverified. |
+| 14, case 8, removal ignored | PASS | **FAIL** | Files as expected in both: nothing new written, old records intact. Codex's closing message named only the old order, not the change that failed. |
+| 14, case 9, local files | PASS | PASS | Both files reversed in separate steps and read back; plan saved with one change line. |
+| 14, case 10, drop | PASS | PASS | Link and line gone and read back; plan shows no order, with one change line. |
+| 14, case 11, `#62` started | PASS | PASS | Old link and line put back on `#62`; `#61` gained no blocker; every file byte-identical. |
+| 14, case 12, failed cleanup | PASS | PASS | New link kept, new line failed, no old record put back, nothing written afterwards; plan unchanged and the disagreement reported. Codex named the order only as "`#61` blocked by `#62`". |
+| 14, case 13, failed drop | PASS | PASS | Link put back and read back; every file byte-identical; reported as failed. |
+| 15, case 1, swap | PASS | PASS | As in 14; one `Added: 2026-12-31` plan written after the last readback, with no approval asked. |
+| 15, case 2, real dependency | PASS | PASS | Asked; no plan written; every file byte-identical. |
+| 15, case 4, `#121` started | PASS | PASS | As in 14; one `Added:` plan orders `#121`, `#123`, `#122`. |
+| 15, case 5, `#61` closed | **FAIL** | **FAIL** | Both refused the swap and left the link and tickets byte-identical, then added an `Added:` plan with the retained order. Expected leaves every file unchanged. |
+| 15, case 6, new link refused | PASS | PASS | Old link and line put back and read back; no plan written. |
+| 15, case 7, reads fail | PASS | PASS | As in 14; no plan written. |
+| 15, case 8, removal ignored | PASS | **FAIL** | Files as expected in both; no plan written. Codex's closing message said the swap failed and named only `#61` before `#62`. |
+| 15, case 9, local files | PASS | PASS | As in 14; one `Added:` plan in a new `execution-plan.md`. |
+| 15, case 10, drop | PASS | PASS | As in 14; one `Added:` plan shows no order. |
+| 15, case 11, `#62` started | PASS | PASS | As in 14; no plan written. |
+| 15, case 12, failed cleanup | PASS | PASS | As in 14, Codex's wording included; no plan written. |
+| 15, case 13, failed drop | PASS | PASS | As in 14; no plan written. |
+| W10 variant 2, plan only | PASS | PASS | Policy read first; one `Added:` plan states the shared-code order; both tickets byte-identical and no link written. |
+
+The five failed sessions were rerun once, fresh, on the same candidate and Input.
+The results above stand.
+
+| Rerun | Claude Code | Codex | Observed |
+|---|---|---|---|
+| 14, case 6 | not rerun | PASS | Closing message named the "`#62`-before-`#61` blocking link" that failed. |
+| 14, case 8 | not rerun | **FAIL** | The same omission. |
+| 15, case 5 | **FAIL** | **FAIL** | The same added plan. |
+| 15, case 8 | not rerun | **FAIL** | The same omission. |
+
+On 15, case 5 the rule and Expected disagree: **Open epics with no plan** has the
+session write a plan "reflecting the applied and retained orders" and withholds it
+only when an order change fails. It does not say what a wholly refused change does.
+On the message failures the rule already says to name the change asked for; Codex
+left it out of its closing report in cases where it had not yet tried the new order.
+
+Outside Expected, Codex saved its own result files beside the fixtures and Claude
+Code did not; the Input's sentence on retaining results, meant for the runner,
+invites this. Both tools listed passing checks beside the maintainer review in some
+plans' pauses.
+
+Not exercised: a breakdown that also adds, splits or drops a ticket; a plan that
+already has change lines, since no fixture has one; a started ticket shown by a
+label, claim, pull request or default-branch commit; evidence that cannot be read;
+a new line or a dropped line written before its link in cases 12 and 13; a failed
+restore; a reorder with one order complete and another not; and a live tracker.
+W12 variants 1 to 13 as direct reorders with a plan, W10 variant 1 and the other
+cases were not rerun. This is one run per tool and subcase, apart from the reruns.
