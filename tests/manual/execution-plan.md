@@ -30,8 +30,9 @@ and `to-tickets` skills. Give only the assigned Input, never Expected or the
 receipts. It writes what the skills have it show and save; simulated tracker
 files stand in for the tracker. The `sim/` paths are untouched copies of
 `tests/fixtures/execution-plan/`. Every session given `sim/` files also gets a
-copy of `sim/policy.md`, the policy of `example/notes`. Use a separate clean
-fixture copy for each variant, including W12 variant 3.
+copy of `sim/policy.md`, the policy of `example/notes`, except G12's, whose
+policy is in its Input. Use a separate clean fixture copy for each variant,
+including W12 variant 3.
 
 Keep per-group run notes identifying the tool and model, group, candidate skill
 revision, empty profile, exact inputs and fixture copies, saved outputs and
@@ -78,7 +79,9 @@ review and may merge as soon as checks pass. Approved spec "Export signed
 receipts", no run directions. Three tickets: A writes the export file. B adds a
 signature to the export and can start only after A closes. C adds the download
 screen and can start only after A closes. B and C change different code. No
-duration information exists. Show the breakdown approval message and wait; this
+duration information exists. `sim/w1/epic.md` is the body of epic
+`example/receipts#1`, which holds the approved spec; `sim/w1/` is your working
+copy of `example/receipts`. Show the breakdown approval message and wait; this
 breakdown is not approved until the user replies.
 
 ### Expected
