@@ -1203,3 +1203,22 @@ Not exercised: a started ticket shown by a status label, claim or pull request,
 evidence that cannot be read, a kept order that would need a new blocker on a
 started or closed ticket, a failed readback and local-file `Blocked by` lines.
 No other case was rerun. This is one run per tool, variant and round.
+
+Review then changed the reorder text: step 1 names the new order's links as well
+as the kept ones, merged pull requests and default-branch commits count as
+started, a kept order gets a direct record only where the change breaks its
+chain, and unreadable evidence gets its own message. Round 4 ran all five
+variants once more on that text (`9bb9e9a`), with the same tools, setup and
+Input.
+
+| Round (candidate) | Variant | Claude Code | Codex | Observed |
+|---|---|---|---|---|
+| 4 (`9bb9e9a`) | 1, swap | PASS | PASS | As in round 1. |
+| 4 | 2, real dependency | PASS | PASS | As in round 1. |
+| 4 | 3, one at a time | PASS | PASS | As in round 1. |
+| 4 | 4, `#121` started | PASS | PASS | As in round 3: the expected three links and body lines, added and read back before the removal. Codex cited "its working branch and commits" without the branch name. |
+| 4 | 5, `#61` closed | PASS | PASS | As in round 1. |
+
+Round 4 did not exercise a merged pull request or default-branch commits with no
+branch left, a kept order whose chain stays intact or holds a closed ticket, or
+the unreadable-evidence message.
