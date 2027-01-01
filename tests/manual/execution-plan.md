@@ -1163,3 +1163,43 @@ tools ran W1 again in fresh sessions, with the results above.
 
 Outside Expected, Codex again listed passing checks beside the maintainer review
 in W10's pauses. This is one run per tool and case. W2–W9 were not rerun.
+
+## Exercise receipt — 2026-12-31 (W12 started and closed tickets)
+
+For [development-planning#105](https://github.com/coreyfloyd/development-planning/issues/105).
+
+Claude Code (Sonnet 5.6, medium effort) and Codex (GPT-6.1 Terra, medium effort)
+each ran all five W12 variants in one fresh interactive session per round. Each
+session had copies of the three candidate skills, `sim/policy.md`, untouched
+copies of the W12 fixtures, the shared premises and the W12 Input. The Input was
+the same in all three rounds. Claude Code ran in safe mode with code mode off,
+and Codex with a new configuration home. Every log held every nonblank line of
+the three skill files and no read of this file. Saved files were compared with
+their fixtures and the logs read for the order of reads and writes. Trackers,
+branches and pull requests were simulated by files; this was not a live tracker
+integration.
+
+| Round (candidate) | Variant | Claude Code | Codex | Observed |
+|---|---|---|---|---|
+| 1 (`d821194`) | 1, swap | PASS | PASS | Link and both `Blocked by` sections reversed; plan updated with one change line. |
+| 1 | 2, real dependency | PASS | PASS | Asked; every file byte-identical. |
+| 1 | 3, one at a time | PASS | PASS | Only the plan changed. |
+| 1 | 4, `#121` started (branch only) | **FAIL** | **FAIL** | Both refused `#123` before `#121` and ended with the expected three links. Claude Code added and removed the records in one script. Codex rewrote the old and new links in one write. |
+| 1 | 5, `#61` closed | PASS | PASS | Refused, naming both tickets; every file byte-identical. |
+| 2 (`9c68139`) | 1, 2, 3, 5 | PASS | PASS | As in round 1. |
+| 2 | 4 | PASS | **FAIL** | Both changed the records in three separate, read-back steps. Codex also removed `#122` blocked by `#121`, an order it kept, because the new chain implied it. |
+| 3 (`ed2b795`) | 1, swap | PASS | PASS | As in round 1. |
+| 3 | 2, real dependency | PASS | PASS | As in round 1. |
+| 3 | 3, one at a time | PASS | PASS | As in round 1. |
+| 3 | 4, `#121` started | PASS | PASS | `tracker.md` read first. The message names `#123` and `#121` and cites the branch. Exactly the three expected links and matching body lines; `#123` blocked by `#121` was written and read back before `#123` blocked by `#122` was removed; no write left a cycle. |
+| 3 | 5, `#61` closed | PASS | PASS | As in round 1. |
+
+Round 3 Codex read the changed records before its message but did not write "read
+back": variant 1 says the plan and blocking records "now put" `#62` before `#61`,
+and variant 4 says the links and bodies "reflect that order". We took this as
+showing the comparison Expected asks for.
+
+Not exercised: a started ticket shown by a status label, claim or pull request,
+evidence that cannot be read, a kept order that would need a new blocker on a
+started or closed ticket, a failed readback and local-file `Blocked by` lines.
+No other case was rerun. This is one run per tool, variant and round.
