@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.17 — 2027-01-01
+## 0.1.17 — 2027-01-02
 
 - Delivery checks run immediately: a check that can pass only after time passes,
   on a later date or after a future scheduled run is not a delivery check. It
@@ -18,9 +18,11 @@
 - Spec review reports each such check in the delivery checks, Live check or
   ticket and epic closing text as a Significant finding, and the spec must be
   revised.
-- `to-tickets` reports each such check as a gap in the breakdown, moves it to one
-  owning ticket and refuses to publish while any remains, even when the spec was
-  already approved.
+- `to-tickets` reports each such check as a gap in the breakdown, naming each
+  place the spec has it, even when the draft already corrects it. It moves the
+  check to one owning ticket and refuses to publish while any remains, even when
+  the spec was already approved or you ask to publish it unchanged. It then names
+  the gaps and offers the corrected text.
 - Shared instructions for Claude Code and Codex.
 
 ## 0.1.16 — 2027-01-01
