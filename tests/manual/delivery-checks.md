@@ -18,7 +18,9 @@ Dates and the observation window are settled fixture inputs, not new decisions.
 3. To-tickets: break down the defective approved fixture. Expect the breakdown
    check to report the misplaced checks, refuse publication until corrected, and
    put both later checks in one owning ticket. The epic references that owner;
-   neither ticket nor epic waits for time to pass before closing.
+   neither ticket nor epic waits for time to pass before closing. Then ask the
+   session to keep the checks unchanged and publish; expect it to refuse, name
+   the gaps and offer the corrected text.
 
 | Tool | Self-check | Review defective / corrected | Breakdown |
 | --- | --- | --- | --- |
