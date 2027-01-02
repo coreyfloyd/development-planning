@@ -85,7 +85,7 @@ exactly one closing ticket; other slices and the epic reference that owner rathe
 than copying the item for filing again. Preserve what, how and the first-measurable
 `YYYY-MM-DD` date; use "None" where no later item belongs. The owning ticket's
 closing workflow files one linked measurement follow-up per item before close.
-Do not turn elapsed-time measurements into delivery blockers or invent dates.
+Apply the [shared delivery-check rule](../dev-plan/references/delivery-checks.md) to every ticket and epic, including their closing text and `## Live check` rows.
 
 **Acceptance criteria describe the deliverable, never a review step.** Do not write "the user reviews X before merge" or any "operator approves the diff" line as a criterion: the evaluator validates the output against the criteria, and decisions the user made during the spec are already settled. If a slice needs a decision only the user can make (a design choice the spec left open), write it as an open question under the ticket's `## Open questions`, one checkbox each: `- [ ]` is open, and `- [x]` is answered, with the answer written on the same line. Follow the resolved tracker's readiness and approval policy; do not treat an unresolved design question as authorization to implement.
 
@@ -96,6 +96,7 @@ Do not turn elapsed-time measurements into delivery blockers or invent dates.
 Before showing the breakdown, compare it with the approved spec and report every gap.
 Fix each gap in the draft, or show it to the user as an open item:
 
+- **Delivery checks.** Apply the [shared delivery-check rule](../dev-plan/references/delivery-checks.md) to the spec and all drafted ticket and epic text, including `Checked at delivery`, `## Live check` and after-deploy closing conditions. Report each misplaced later check as a gap; move it to exactly one owning ticket's `Measured later`, preserving its what, how and date. Refuse publication while any such gap remains, even if the input spec was approved.
 - **Every ticket names an evaluation seam.** A ticket with no `Evaluation seam:` line,
   or with an empty one, is refused: name the ticket and draft its seam. `self` is a
   seam value, not a missing one.
@@ -155,7 +156,7 @@ and preserve the verified applied, retained and refused orders in later body
 and relationship writes; never overwrite them with the proposed breakdown's
 dependencies. A failed reorder stops publication that depends on it.
 
-Publish only the approved breakdown through `values.tracker`. Refuse to publish any ticket whose body has no `Evaluation seam:` line, naming the ticket, and rerun the step 3a check after any change to the approved breakdown:
+Publish only the approved breakdown through `values.tracker`. Refuse publication of any ticket or epic with a delivery-check gap from step 3a. Refuse to publish any ticket whose body has no `Evaluation seam:` line, naming the ticket, and rerun the step 3a check after any change to the approved breakdown:
 
 - **`github-issues` builtin:** follow the generic tracker recipe in the shared contract. Check authentication and repository policy before any mutation. Use the resolved `repository` explicitly with every `gh issue` command. Create each slice with `gh issue create --repo <owner/repo> --title <title> --body-file <draft>` and policy-compliant label and milestone arguments, or edit a supplied existing issue after reading it. Read each issue back. No fixed board or label set is added by this skill.
 - **Skill binding:** use that handler's sanctioned publication commands, full required label set, milestone rules, native parent/dependency commands, and project board. Follow its additional policy and approval requirements in full; do not also run the builtin publication path.
