@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.1.17 — 2027-01-02
+
+- Delivery checks run immediately: a check that can pass only after time passes,
+  on a later date or after a future scheduled run is not a delivery check. It
+  goes under `Measured later` with what to measure, how and the first date it can
+  be measured, and never keeps a ticket or epic open. At close, the one ticket
+  that owns it files a linked follow-up. One shared rule covers the spec, the
+  review and the tickets, including epic closing text and after-deploy closing
+  conditions. A condition you settled for when a cutover may happen stays in the
+  migration section.
+- `to-spec` moves such a check to `Measured later` before it shows you the spec.
+- Live check rows for a scheduled job no longer wait for a run after the deploy.
+  `Measure` is a completed run started now where that is safe, otherwise the next
+  run time. The first natural scheduled run goes under `Measured later` with its
+  date.
+- Spec review reports each such check in the delivery checks, Live check or
+  ticket and epic closing text as a Significant finding, and the spec must be
+  revised.
+- `to-tickets` reports each such check as a gap in the breakdown, naming each
+  place the spec has it, even when the draft already corrects it. It moves the
+  check to one owning ticket and refuses to publish while any remains, even when
+  the spec was already approved or you ask to publish it unchanged. It then names
+  the gaps and offers the corrected text.
+- Shared instructions for Claude Code and Codex.
+
 ## 0.1.16 — 2027-01-01
 
 - Execution plan reorders: the result is stated only after the readback output
