@@ -96,7 +96,7 @@ Apply the [shared delivery-check rule](../dev-plan/references/delivery-checks.md
 Before showing the breakdown, compare it with the approved spec and report every gap.
 Fix each gap in the draft, or show it to the user as an open item:
 
-- **Delivery checks.** Apply the [shared delivery-check rule](../dev-plan/references/delivery-checks.md) to the spec and all drafted ticket and epic text, including `Checked at delivery`, `## Live check` and after-deploy closing conditions. Report each misplaced later check as a gap; move it to exactly one owning ticket's `Measured later`, preserving its what, how and date. Refuse publication while any such gap remains, even if the input spec was approved.
+- **Delivery checks.** Apply the [shared delivery-check rule](../dev-plan/references/delivery-checks.md) to the spec and all drafted ticket and epic text, including `Checked at delivery`, `## Live check` and after-deploy closing conditions. Report each misplaced later check as a gap, naming each place the spec has it (`Checked at delivery`, `## Live check`, closing text), even when the draft already corrects it; "no gaps" means the spec had none. Move it to exactly one owning ticket's `Measured later`, preserving its what, how and date. Refuse publication while any such gap remains, even if the input spec was approved or the user asks to publish it unchanged: name the gaps and offer the corrected text.
 - **Every ticket names an evaluation seam.** A ticket with no `Evaluation seam:` line,
   or with an empty one, is refused: name the ticket and draft its seam. `self` is a
   seam value, not a missing one.
