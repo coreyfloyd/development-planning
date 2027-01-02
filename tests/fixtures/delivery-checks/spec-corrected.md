@@ -13,18 +13,19 @@
 
 ### Measured later
 
-- Seven-day record: inspect the summary log for seven consecutive daily entries
-  during the settled window 2027-02-01 through 2027-02-07; first measurable
+- Seven-day record: inspect the summary log for a summary entry on each date
+  from 2027-02-01 through 2027-02-07; first measurable
   2027-02-08. The summary ticket owns the measurement follow-up.
-- First natural scheduled run: inspect its summary log; first measurable
+- First natural scheduled run: inspect the summary log for a summary entry dated
+  2027-02-02 that the schedule started, not a person; first measurable
   2027-02-02. The summary ticket owns the measurement follow-up.
 
 ## Live check
 
 - Adds: Daily summary job
   Read: Inspect the schedule on the node.
-  Measure: Inspect the completed log of a safe invocation started now; if unsafe,
-    inspect the next run time. Natural-run observation is in Measured later.
+  Measure: Inspect the completed log of a safe invocation started now.
+    Natural-run observation is in Measured later.
 
 ## Epic closing condition
 
